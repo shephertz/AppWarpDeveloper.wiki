@@ -32,7 +32,7 @@ Once inside AppHQ console, click on the _**App Create**_ tab on the left as show
 
 ![AppHQ sign up](https://dl.dropboxusercontent.com/u/61084350/AppHQ/AppHqStep1.png)
 
-Enter your applications name and select the desired _**App Type**_ For AppWarp, select "Warp Cloud API App" as shown below.
+Enter your applications name and select the desired _**App Type**_ For AppWarp, select "Warp Cloud API App" as shown below. Click next at the bottom of the screen.
 
 ![AppHQ sign up](https://dl.dropboxusercontent.com/u/61084350/AppHQ/AppHqStep2.png)
 
