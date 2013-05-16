@@ -1,0 +1,408 @@
+[![](https://dl.dropboxusercontent.com/u/61084350/SignUp.png)](https://apphq.shephertz.com/register?appwarp=true) [![](https://dl.dropboxusercontent.com/u/61084350/SignIn.png)](https://apphq.shephertz.com/) [![](https://dl.dropboxusercontent.com/u/61084350/DownloadSDK.png)](https://github.com/shephertz/AppWarp_JAVA_SDK_JAR/)
+
+[![](https://dl.dropboxusercontent.com/u/61084350/GetStarted.png)](https://github.com/shephertz/AppWarp_JAVA_SDK_JAR/wiki/Getting-Started) [![](https://dl.dropboxusercontent.com/u/61084350/ViewSample.png)](https://github.com/shephertz/AppWarp_JAVA_SDK_JAR/tree/master/Sample) [![](https://dl.dropboxusercontent.com/u/61084350/FAQ.png)](https://github.com/shephertz/AppWarp_JAVA_SDK_JAR/wiki/FAQ)
+
+**The individual methods available from WarpClient have been explained below.**
+
+* [initialize](Reference#initialize)
+* [connectWithUserName](Reference#connectwithusername)
+* [disconnect](Reference#disconnect)
+* [joinLobby](Reference#joinlobby)
+* [leaveLobby](Reference#leavelobby) 
+* [subscribeLobby](Reference#subscribelobby)
+* [unsubscribeLobby](Reference#unsubscribelobby)
+* [joinRoom](Reference#joinroom)
+* [leaveRoom](Reference#leaveroom)
+* [createRoom](Reference#createroom)
+* [deleteRoom](Reference#deleteroom)
+* [subscribeRoom](Reference#subscriberoom)
+* [unsubscribeRoom](Reference#unsubscriberoom)
+* [sendChat](Reference#sendchat)
+* [sendUpdatePeers](Reference#sendupdatePeers)
+* [getLiveRoomInfo](Reference#getliveroominfo)
+* [getLiveUserInfo](Reference#getliveuserinfo)
+* [getLiveLobbyInfo](Reference#getlivelobbyinfo)
+* [setCustomUserData](Reference#setcustomuserdata)
+* [setCustomRoomData](Reference#setcustomroomdata)
+* [getOnlineUsers](Reference#getonlineusers)
+* [getAllRooms](Reference#getallrooms)
+* [addZoneRequestListener](Reference#addzonerequestlistener)
+* [addRoomRequestListener](Reference#addroomrequestlistener)
+* [addLobbyRequestListener](Reference#addlobbyrequestlistener)
+* [addNotificationListener](Reference#addnotificationlistener)
+* [addConnectionRequestListener](Reference#addconnectionrequestlistener)
+
+#initialize
+```javascript
+   public static void initialize(String apiKey, String privateKey)
+```
+Initializes the singleton instance of WarpClient with the developer credentials
+
+**Parameters**
+
+```
+apiKey - The Application key given when the application was created.
+secretKey - The secret key corresponding to the application key given when the application was created.
+```
+
+**Returns**
+
+`void`
+
+#connectWithUserName
+```javascript
+  public void connectWithUserName(String username)
+```
+Initiates your connection with the WARP server. The result of the operation is provided in the onConnectDone callback of the ConnectionListener.
+
+**Parameters**
+
+`username - Username of the player`
+
+**Returns**
+
+`void`
+
+#disconnect
+```javascript
+    public void disconnect()
+```
+Disconnects the connection with the WARP server. The result for this request will be provided in the onDisconnectDone callback of the ConnectionListener
+
+**Parameters**
+
+**Returns**
+
+`void`
+
+#joinLobby
+```javascript
+   public void joinLobby()
+```
+Sends a join lobby request to the server. Result of the request is provided in the onJoinLobbyDone callback of the LobbyListener
+
+**Parameters**
+
+**Returns**
+
+`void`
+
+# leaveLobby
+```javascript
+    public void leaveLobby()
+```
+Sends a leave lobby request to the server. Result of the request is provided in the onLeaveLobbyDone callback of the LobbyListener
+
+**Parameters**
+
+**Returns**
+
+`void`
+
+#subscribeLobby
+```javascript
+    public void subscribeLobby()
+```
+Sends a subscribe lobby request to the server. Result of the request is provided in the onSubscribeLobbyDone callback of the LobbyListener
+
+**Parameters**
+
+**Returns**
+
+`void`
+
+#unsubscribeLobby
+```javascript
+    public void unsubscribeLobby()
+```
+Sends a unsubscribe lobby request to the server. Result of the request is provided in the onUnsubscribeLobbyDone callback of the LobbyListener
+
+**Parameters**
+
+**Returns**
+
+`void`
+
+#joinRoom
+```javascript
+    public void joinRoom(String roomId)
+```
+Sends a join room request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
+
+**Parameters**
+
+`roomId - Id of the room to be joined`
+
+**Returns**
+
+`void`
+
+#leaveRoom
+```javascript
+    public void leaveRoom(String roomId)
+```
+Sends a leave room request to the server. Result of the request is provided in the onLeaveRoomDone callback of the RoomListener
+
+**Parameters**
+
+`roomId - Id of the room to be left`
+
+**Returns**
+
+`void`
+
+#createRoom
+```javascript
+    public void createRoom(String name,String owner, String maxUsers)
+```
+Sends a create room request to the server with the given parameters. Result of the request is provided in the onCreateRoomDone callback of the ZoneListener.
+
+**Parameters**
+
+```
+name - name of the room
+owner - administrator of the room
+maxUsers - number of maximum users allowed in the room
+```
+
+**Returns**
+
+`void`
+
+#deleteRoom
+```javascript
+    public void deleteRoom(String roomId)
+```
+Sends a delete room request to the server. Result of the request is provided in the onDeleteRoomDone callback of the ZoneListener.
+
+**Parameters**
+
+`roomId - Id of the room to be deleted`
+
+**Returns**
+
+`void`
+
+#subscribeRoom
+```javascript
+    public void subscribeRoom(String roomId)
+```
+Sends a subscribe room request to the server. Result of the request is provided in the onSubscribeRoomDone callback of the RoomListener.
+
+**Parameters**
+
+`roomId - Id of the room to be subscribed`
+
+**Returns**
+
+'void'
+
+#unsubscribeRoom
+```javascript
+    public void unsubscribeRoom(String roomId)
+```
+Sends a unsubscribe room request to the server. Result of the request is provided in the onUnsubscribeRoomDone callback of the RoomListener.
+
+**Parameters**
+
+`roomId - Id of the room to be subscribed`
+
+**Returns**
+
+`void`
+
+#sendChat
+```javascript
+    public void sendChat(String message)
+```
+Sends a chat message to room in which the user is currently joined. Result of the request is provided in the onSendChatDone callback of the ChatListener
+
+**Parameters**
+
+`message - message to be send`
+
+**Returns**
+
+`void`
+
+#sendupdatePeers
+```javascript
+    public void sendUpdatePeers(byte[] update)
+```
+Sends a custom update message to room in which the user is currently joined. Result of the request is provided in the onSendUpdateDone callback of the UpdateListener.
+
+**Parameters**
+
+`update - binary data to be send`
+
+**Returns**
+
+`void`
+
+#getLiveRoomInfo
+```javascript
+    public void getLiveRoomInfo(String roomId)
+```
+Retrieves live information of the room from the server. Result is provided in the onGetLiveRoomInfo callback of the RoomListener.
+
+**Parameters**
+
+`roomId - Id of the room`
+
+**Returns**
+
+`void`
+
+#getLiveUserInfo
+```javascript
+    public void getLiveUserInfo(String username)
+```
+Retrieves live information of the user from the server. Result is provided in the onGetLiveUserInfo callback of the ZoneListener.
+
+**Parameters**
+
+`username - user who's information is requested`
+
+**Returns**
+
+`void`
+
+#getLiveLobbyInfo
+```javascript
+    public void getLiveLobbyInfo()
+```
+Retrieves live information of the lobby from the server. Result is provided in the onGetLiveLobbyInfo callback of the LobbyListener.
+
+**Parameters**
+
+**Returns**
+
+`void`
+
+#setCustomUserData
+```javascript
+    public void setCustomUserData(String userName, String customData)
+```
+Updates the custom data associated with the given user on the server. Result is provided in the onSetCustomUserDataDone callback of the ZoneListener.
+
+**Parameters**
+
+```
+userName - user for whom custom data has to be update
+customData - custom data that will be set for the user
+```
+
+**Returns**
+
+`void`
+
+#setCustomRoomData
+```javascript
+   public void setCustomRoomData(String roomId, String customRoomData)
+```
+Updates the custom data associated with the given room on the server. Result is provided in the onSetCustomRoomDataDone callback of the RoomListener.
+
+**Parameters**
+
+```
+roomId - Id of the room
+customRoomData - custom data that will be set for the room
+```
+
+**Returns**
+
+`void`
+
+#getOnlineUsers
+```javascript
+    public void getOnlineUsers()
+```
+Retrieves usernames of all the users connected to the server. Result is provided in the onGetOnlineUsers callback of the ZoneListener.
+
+**Parameters**
+
+**Returns**
+
+`void`
+
+#getAllRooms
+```javascript
+    public void getAllRooms()
+```
+Retrieves room ids of all the live rooms on the server. Result is provided in the onGetAllRoomsDone callback of the ZoneListener.
+
+**Parameters**
+
+**Returns**
+
+`void`
+
+#addZoneRequestListener
+```javascript
+  public void addZoneRequestListener(ZoneRequestListener listener)
+```
+add your listener object on which callbacks will be invoked when a response from the server is received for Zone level requests like create/deleteRoom, User requests etc.
+
+**Parameters**
+
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
+
+#addRoomRequestListener
+```javascript
+   public void addRoomRequestListener(RoomRequestListener listener)
+```
+add your listener object on which callbacks will be invoked when a response from the server is received for Room requests like join/leaveRoom, subscribe/unsubscribeRoom and getLiveRoomInfo
+
+**Parameters**
+
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
+
+#addLobbyRequestListener
+```javascript
+public void addLobbyRequestListener(LobbyRequestListener listener)
+```
+add your listener object on which callbacks will be invoked when a response from the server is received for Lobby requests like join/leaveLobby, subscribe/unsubscribeLobby and getLiveLobbyInfo
+
+**Parameters**
+
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
+
+#addNotificationListener
+```javascript
+  public void addNotificationListener(NotifyListener listener)
+```
+add your listener object on which callbacks will be invoked when a notification is received from the server for any resource that has been subscribed to.
+
+**Parameters**
+
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
+
+#addConnectionRequestListener
+```javascript
+   public void addConnectionRequestListener(ConnectionRequestListener listener)
+```
+add your listener object on which callbacks will be invoked when a response from the server is received for connect, joinZone and disconnect APIs.
+
+**Parameters**
+
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
