@@ -1,6 +1,6 @@
 ### [Getting your API Key and Secret Key](Using-AppHQ)
 ### [Basic Concepts](Basic-Concepts)
 ### [Using  SDK](Objective-C-Getting-Started)
-### [Java API Guide](Objective-C-API-Reference)
+### [iOS API Guide](Objective-C-API-Reference)
 ### [Download iOS SDK](https://github.com/shephertz/AppWarp_iOS_SDK_Framework/)
 ### [View Complete Sample](https://github.com/shephertz/Cocos2DSamples)
