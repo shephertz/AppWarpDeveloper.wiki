@@ -3,6 +3,7 @@
 ### AppWarp Java Family SDK Guide
 
 [**How to get your API and Secret Key**](Using-AppHQ)
+
 [**AppWarp Concepts**](Basic-Concepts)
 
 **WarpClient** provides an interface for applications to interact with the cloud services. It allows client side applications to connect, subscribe and manage server side rooms, lobbies and users. The APIs are developed to be used asynchronously, which means you simply add the corresponding request listeners to the WarpClient instance to receive responses and updates. This page describes to how to set up your connection with the cloud server and introduces API usage. For a complete API reference, please visit [this page](Java-API-Reference).
