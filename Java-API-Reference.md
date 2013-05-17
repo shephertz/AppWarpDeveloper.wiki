@@ -1,5 +1,4 @@
-
-**The individual methods available from WarpClient have been explained below.**
+The individual methods available from WarpClient have been explained below.
 
 * [initialize](Java-API-Reference#initialize)
 * [connectWithUserName](Java-API-Reference#connectwithusername)
