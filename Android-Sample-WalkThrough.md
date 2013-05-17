@@ -1,4 +1,3 @@
-
 This is a walk through of the classic Tic Tac Toe Android game developed using AppWarp and App42 SDK together.
 
 Add the following to your application manifest.
@@ -214,5 +213,42 @@ Once a room is created, we can go ahead and join it as in the previous option of
 
 **Game Activity**
 
+In this screen we utilize the customRoomData and updatePeers api. We save the game board state as customRoomData and use updatePeers to send a trigger when a player whose turn it is updates the board.
+
+```java
+	@Override
+	public void onCreate(Bundle savedInstanceState) { 
+		super.onCreate(savedInstanceState);
+		setContentView(R.layout.game);						
+                Intent intent = getIntent();
+                localUserName = intent.getStringExtra(Constants.IntentUserName);
+		gameRoomId = intent.getStringExtra(Constants.IntentGameRoomId);
+		AsyncApp42ServiceApi.getMyWarpClient().addRoomRequestListener(this);
+		AsyncApp42ServiceApi.getMyWarpClient().addNotificationListener(this);	
+		AsyncApp42ServiceApi.getMyWarpClient().subscribeRoom(gameRoomId);
+	}
+```
+
+In the onCreate method we register the activity as a room request listener and notification listener to receive the updatePeer triggers. We also need to subscribe the room in order for the server to send notifications to us from this room.
+
+```java
+	public static JSONObject buildNewGameJSON(String username){
+		// prepare the gameObj myself as I'm the one who joined first.
+		JSONObject gameObject = new JSONObject();
+
+		try {
+			gameObject.put(Constants.GameFirstUserKey, username);
+			gameObject.put(Constants.GameSecondUserKey, "");
+			gameObject.put(Constants.GameStateKey, Constants.GameStateIdle);					
+			gameObject.put(Constants.GameBoardKey, Constants.GameEmptyBoard);			
+			gameObject.put(Constants.GameWinnerKey, "");
+			gameObject.put(Constants.GameNextMoveKey, username);
+		} catch (JSONException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return gameObject;		
+	}
+```
 
 [**View Source Code**](https://github.com/shephertz/AppWarp_Android_SDK_JAR/tree/master/Sample)
