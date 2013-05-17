@@ -1,1 +1,0 @@
-https://github.com/shephertz/AppWarp_Android_SDK_JAR/tree/master/Sample
