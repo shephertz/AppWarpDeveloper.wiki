@@ -1,6 +1,3 @@
-[![](https://dl.dropboxusercontent.com/u/61084350/SignUp.png)](https://apphq.shephertz.com/register?appwarp=true) [![](https://dl.dropboxusercontent.com/u/61084350/SignIn.png)](https://apphq.shephertz.com/) [![](https://dl.dropboxusercontent.com/u/61084350/DownloadSDK.png)](https://github.com/shephertz/AppWarp_JAVA_SDK_JAR/)
-
-[![](https://dl.dropboxusercontent.com/u/61084350/GetStarted.png)](https://github.com/shephertz/AppWarp_JAVA_SDK_JAR/wiki/Getting-Started) [![](https://dl.dropboxusercontent.com/u/61084350/ViewSample.png)](https://github.com/shephertz/AppWarp_JAVA_SDK_JAR/tree/master/Sample) [![](https://dl.dropboxusercontent.com/u/61084350/FAQ.png)](https://github.com/shephertz/AppWarp_JAVA_SDK_JAR/wiki/FAQ)
 
 **The individual methods available from WarpClient have been explained below.**
 
