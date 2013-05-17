@@ -1,7 +1,5 @@
 [![](http://appwarp.shephertz.com/images/appwarp_logo.png)](https://github.com/shephertz/AppWarp_JAVA_SDK_JAR/wiki/Reference)
 
-### AppWarp Java Family SDK Guide
-
 [**How to get your API and Secret Key**](Using-AppHQ)
 
 [**AppWarp Concepts**](Basic-Concepts)
