@@ -1,5 +1,3 @@
-[**AppWarp Home**](http://appwarp.shephertz.com)
-
 [**How to get your API and Secret Key**](Using-AppHQ)
 
 [**Read AppWarp Concepts**](Basic-Concepts)
