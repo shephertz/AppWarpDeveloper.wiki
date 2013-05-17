@@ -6,7 +6,7 @@
 
 In order to use the various functions available, you will have to initialize and connect the instance of WarpClient. WarpClient is initialized by passing the apiKey and secretKey which you received after creating an app from AppHq (App42 management console). 
 
-[**Getting your apikey and secret key**](https://github.com/shephertz/AppWarp_JAVA_SDK_JAR/wiki/Using-AppHQ) 
+[**Getting your apikey and secret key**](Using-AppHQ) 
 
 ```html
    	WarpClient.initialize("Your API Key", "Your Secret Key"); 
