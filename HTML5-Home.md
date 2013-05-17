@@ -2,5 +2,5 @@
 ### [Basic Concepts](Basic-Concepts)
 ### [Using  SDK](Javascript-Getting-Started)
 ### [Javascript API Guide](Javascript-API-Reference)
-### [Download Javascript SDK](https://github.com/shephertz/AppWarp_iOS_SDK_Framework/)
+### [Download Javascript SDK](https://github.com/shephertz/AppWarp_JS_HTML5_SDK/)
 ### [View Complete Sample](https://github.com/shephertz/AppWarp_JS_HTML5_SDK/tree/master/HTML5Game)
