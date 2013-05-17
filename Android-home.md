@@ -7,4 +7,4 @@ Develop realtime multiplayer games on Android using AppWarp SDK.
 *  [Using Android Java SDK](Java-Getting-Started)
 *  [Android Java API Reference](Java-API-Reference)
 *  [Download SDK](https://github.com/shephertz/AppWarp_Android_SDK_JAR/)
-*  [Complete Sample Walkthrough](https://github.com/shephertz/AppWarp_Android_SDK_JAR/tree/master/Sample)
+*  [Complete Sample Walkthrough](Android-Sample-WalkThrough)
