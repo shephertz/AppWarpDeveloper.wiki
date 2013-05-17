@@ -1,1 +1,6 @@
-https://github.com/shephertz/Tutorials_WP_7_8
+### [Getting your API Key and Secret Key](Using-AppHQ)
+### [Basic Concepts](Basic-Concepts)
+### [Using  SDK](C%23-Getting-Started)
+### [C# API Guide](C%23-API-Reference)
+### [Download WP DLL References](https://github.com/shephertz/AppWarp_WP7_SDK_DLL)
+### [View Complete Sample](https://github.com/shephertz/Tutorials_WP_7_8)
