@@ -1,6 +1,6 @@
-This is a walk through of the classic Tic Tac Toe Android game developed using AppWarp and App42 SDK together.
+We will use the classic Tic Tac Toe Android game developed using AppWarp and App42 SDK together as an example.
 
-Lets [**browse through the source code**](https://github.com/shephertz/AppWarp_Android_SDK_JAR/tree/master/Sample) and walkthrough some of the key concepts in building this simple game.
+Lets <a href="https://github.com/shephertz/AppWarp_Android_SDK_JAR/tree/master/Sample" target="_blank">browse through the source code</a> and walkthrough some of the key concepts in building this simple game.
 
 First add the following to your application manifest.
 
