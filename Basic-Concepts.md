@@ -31,11 +31,11 @@ This is where all the game play happens. AppWarp SDK provides APIs to join/leave
 
 There are two kinds of rooms in appwarp cloud (differ in their lifetime).
 
-1. **Static room**
+* **Static room**
 
 These are the rooms that the developer can create from inside [AppHQ](http://apphq.shephertz.com) console (developer dashboard). Such rooms will **never get automatically destroyed** unless the developer deletes them through the console. These are particularly useful when you have a fixed number of rooms in your game.
 
-2. **Dynamic room**
+* **Dynamic room**
 
 These are the rooms that are created by invoking the create room client SDK api. Such rooms **will automatically get destroyed** when the last joined user in such a room will leave. Or if a room is created and no one joins it for 60 seconds.
 
