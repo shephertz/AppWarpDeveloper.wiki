@@ -3,7 +3,7 @@
 * [**WarpClient Listeners**](Java-API-Reference#warpclient-listeners)
 * [**WarpClient Event Result Codes**](Java-API-Reference#warpclient-event-result-codes)
 
-### WarpClient APIs
+## WarpClient APIs
 * [initialize](Java-API-Reference#initialize)
 * [connectWithUserName](Java-API-Reference#connectwithusername)
 * [disconnect](Java-API-Reference#disconnect)
@@ -407,7 +407,7 @@ add your listener object on which callbacks will be invoked when a response from
 
 `void`
 
-### WarpClient Events
+## WarpClient Events
 * [AllRoomsEvent](Java-API-Reference#allroomsevent)
 * [AllUsersEvent](Java-API-Reference#allusersevent)
 * [ChatEvent](Java-API-Reference#chatevent)
@@ -531,7 +531,7 @@ byte[] update
 boolean isUDP
 ```
 
-### WarpClient Listeners
+## WarpClient Listeners
 * [ConnectionRequestListener](Java-API-Reference#connectionrequestlistener)
 * [RoomRequestListener](Java-API-Reference#roomrequestlistener)
 * [ZoneRequestListener](Java-API-Reference#zonerequestlistener)
@@ -741,7 +741,7 @@ boolean isUDP
     public void onUserChangeRoomProperty(RoomData event, String username, Hashtable properties);
 ```
 
-### WarpClient Event Result Codes
+## WarpClient Event Result Codes
 ```java
     public static final byte SUCCESS = 0;    
     public static final byte AUTH_ERROR = 1;    
