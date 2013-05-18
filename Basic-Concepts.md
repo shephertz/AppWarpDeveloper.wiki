@@ -23,19 +23,19 @@ This is a prerequisite to your game play. It establishes an authenticated sessio
 
 This is where all the game play happens. AppWarp SDK provides APIs to join/leave, subscribe/unsubscribe, edit room properties etc. A user can at a time be present only in one room. So if a user joins a room and then requests to join another room - it will be removed from the former. The number of users in a room and other meta information about a room can be retrieved using the getLiveRoomInfo api. A room has three required static properties that are required at the time of its creation.
 
-The **maxUsers** property of a room determines how many users a room can accomodate concurrently. If a room is full, and a user tries to join it, the room join request will fail.
- 
-The **room name** property can be used by developers to give a user friendly display name associated with the room. 
+1. **maxUsers** property of a room determines how many users a room can accomodate concurrently. If a room is full, and a user tries to join it, the room join request will fail.
+  
+2. **room name** property can be used by developers to give a user friendly display name associated with the room. 
 
-The **room owner** property of a room can be used by developers to manage access to a room based on the locally connected user. For example only if the current user is the same as the owner of a room - allow it to delete the room. The implementation and usage of this room owner property is up to the developer.
+3. **room owner** property of a room can be used by developers to manage access to a room based on the locally connected user. For example only if the current user is the same as the owner of a room - allow it to delete the room. The implementation and usage of this room owner property is up to the developer.
 
 There are two kinds of rooms in appwarp cloud (differ in their lifetime).
 
-**1. Static room**
+**Static room**
 
 These are the rooms that the developer can create from inside [AppHQ](http://apphq.shephertz.com) console (developer dashboard). Such rooms will **never get automatically destroyed** unless the developer deletes them through the console. These are particularly useful when you have a fixed number of rooms in your game.
 
-**2. Dynamic room**
+**Dynamic room**
 
 These are the rooms that are created by invoking the create room client SDK api. Such rooms **will automatically get destroyed** when the last joined user in such a room will leave. Or if a room is created and no one joins it for 60 seconds.
 
