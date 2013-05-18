@@ -1,6 +1,8 @@
 This is a walk through of the classic Tic Tac Toe Android game developed using AppWarp and App42 SDK together.
 
-Add the following to your application manifest.
+[**View Source Code**](https://github.com/shephertz/AppWarp_Android_SDK_JAR/tree/master/Sample)
+
+First add the following to your application manifest.
 
 ``<uses-permission android:name="android.permission.INTERNET"></uses-permission>``
 
@@ -231,6 +233,8 @@ In this screen we utilize the customRoomData and updatePeers api. We save the ga
 
 In the onCreate method we register the activity as a room request listener and notification listener to receive the updatePeer triggers. We also need to subscribe the room in order for the server to send notifications to us from this room.
 
+The customRoomData set describes the current state of the game board. We construct this JSON once and then once set keep updating as the game goes on. Here is a Util method which constructs the JSON. 
+
 ```java
 	public static JSONObject buildNewGameJSON(String username){
 		// prepare the gameObj myself as I'm the one who joined first.
@@ -248,6 +252,34 @@ In the onCreate method we register the activity as a room request listener and n
 			e.printStackTrace();
 		}
 		return gameObject;		
+	}
+```
+
+Once the user makes his selection, we update the board and use setCustomRoomData and then send an updatePeers Trigger to inform the other player that there is has been an update.
+
+```java
+	public void onSubmitClicked(View view) {
+		try {
+			String boardState = gameObject.getString(Constants.GameBoardKey);
+			/*
+			make the changes to the board state string and update gameObject json
+			*/
+			AsyncApp42ServiceApi.getMyWarpClient().setCustomRoomData(gameRoomId, gameObject.toString());
+			AsyncApp42ServiceApi.getMyWarpClient().sendUpdatePeers(Constants.UpdateTrigger);
+
+		} catch (JSONException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+```
+
+Then we get an update, we simply need to refresh the UI by getting the current customRoomData which has been updated by the remote player
+
+```java
+	@Override
+	public void onUpdatePeersReceived(UpdateEvent event) {
+		AsyncApp42ServiceApi.getMyWarpClient().getLiveRoomInfo(gameRoomId);		
 	}
 ```
 
