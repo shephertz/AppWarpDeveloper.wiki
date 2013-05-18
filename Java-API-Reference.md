@@ -408,24 +408,53 @@ add your listener object on which callbacks will be invoked when a response from
 `void`
 
 ### WarpClient Events
-* [ConnectEvent]()
-* [ChatEvent]()
-* [LobbyEvent]()
-* [RoomEvent]()
-* [AllRoomsEvent]()
-* [AllUsersEvent]()
+* [AllRoomsEvent](Java-API-Reference#allroomsevent)
+* [AllUsersEvent](Java-API-Reference#allusersevent)
+* [ChatEvent](Java-API-Reference#chatevent)
+* [ConnectEvent](Java-API-Reference#connectevent)
+* [LiveRoomInfoEvent](Java-API-Reference#liveroominfoevent)
+* [LiveUserInfoEvent](Java-API-Reference#liveuserinfoevent)
+* [LobbyEvent](Java-API-Reference#lobbyevent)
+* [RoomEvent](Java-API-Reference#roomevent)
+* [UpdateEvent](Java-API-Reference#updateevent)
+
+###AllRoomsEvent
+
+This event is raised in response to the getAllRooms request and is invoked on registered ZoneRequestListeners. It exposes the following properties
+
+**byte result**
+
+Represents the response result code for the request.
+
+**String[] roomIds**
+
+Represents an array of all room ids if the request is successful.
+
+###AllUsersEvent
+
+This event is raised in response to the getOnlineUsers request and is invoked on registered ZoneRequestListeners. It exposes the following properties
+
+**byte result**
+
+Represents the response result code for the request.
+
+**String[] userNames**
+
+Represents an array of usernames for all the online users if the request is successful.
+
+###ChatEvent
 
 ###ConnectEvent
 
-###ChatEvent
+###LiveRoomInfoEvent
+
+###LiveUserInfoEvent
 
 ###LobbyEvent
 
 ###RoomEvent
 
-###AllRoomsEvent
-
-###AllUsersEvent
+###UpdateEvent
 
 ### WarpClient Listeners
 * ConnectionRequestListener
