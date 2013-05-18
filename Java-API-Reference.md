@@ -422,23 +422,19 @@ add your listener object on which callbacks will be invoked when a response from
 
 This event is raised in response to the getAllRooms request. It is passed in the registered ZoneRequestListener's onGetAllRoomsDone request. It exposes the following properties
 
-**byte result**
-
-Represents the response result code for the request.
-
-**String[] roomIds**
-
-Represents an array of all room ids if the request is successful.
+```
+byte result
+String[] roomIds
+```
 
 ###AllUsersEvent
 
 This event is raised in response to the getOnlineUsers request. It is passed in the registered ZoneRequestListener's onGetOnlineUsersDone method. It exposes the following properties
 
-**byte result**
-
-Represents the response result code for the request.
-
-**String[] userNames**
+```
+byte result
+String[] userNames
+```
 
 Represents an array of usernames for all the online users if the request is successful.
 
@@ -446,55 +442,69 @@ Represents an array of usernames for all the online users if the request is succ
 
 This event is raised when a chat notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onChatReceived method. It exposes the following properties
 
-**String message**
-**String sender**
-**String locationId**
-**boolean isLocationLobby**
+```
+String message
+String sender
+String locationId
+boolean isLocationLobby
+```
 
 ###ConnectEvent
 
 This event is raised in response to a connectWithUsername request. It is passed in the registered ConnectionRequestListener's onConnectDone method. It exposes the following properties
 
-**byte result**
+```
+byte result
+```
 
 ###LiveRoomInfoEvent
 
 This event is raised in response to the getLiveRoomInfo or getLiveLobbyInfo request. It is passed in the registered RoomRequestListener's onGetLiveRoomInfoDone method and in the LobbyRequestListener's onGetLiveLobbyInfoDone method. It exposes the following properties
 
-**String[] joinedUsers**
-**String customData**
-**Hashtable<String,Object> properties**
+```
+String[] joinedUsers
+String customData
+Hashtable<String,Object> properties
+```
 
 ###LiveUserInfoEvent
 
 This event is raised in response to the getLiveUserInfo request. It is passed in the registered ZoneRequestListener's onGetLiverUserInfo request method. It exposes the following properties
 
-**byte result**
-**String locationId**
-**name**
-**String customData**
-**boolean isLocationLobby**
+```
+byte result
+String locationId
+name
+String customData
+boolean isLocationLobby
+```
 
 ###LobbyEvent
 
 This event is raised in response to requests for join/leave/subscribe/unsubscribe lobby. It is passed in the corresponding methods of the registered LobbyRequestListener. It exposes the following properties.
 
-**LobbyData**
-**byte result**
+```
+LobbyData data
+byte result
+```
 
 ###RoomEvent
 
 This event is raised in response to requests for join/leave/subscribe/unsubscribe room. It is passed in the corresponding methods of the registered RoomRequestListener. It exposes the following properties.
 
-**RoomData**
-**byte result**
+```
+RoomData data
+byte result
+```
 
 ###UpdateEvent
 
 This event is raised when a updatePeers notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onUpdatePeersReceived method. It exposes the following properties
 
-**byte[] update**
-**boolean isUDP**
+```
+byte[] update
+boolean isUDP
+```
 
 ### WarpClient Listeners
 * ConnectionRequestListener
