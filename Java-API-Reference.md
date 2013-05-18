@@ -1,6 +1,5 @@
-
 * [**WarpClient APIs**](Java-API-Reference#warpclient-apis)
-* [**WarpClient Events**](Java-API-Reference#warpiclient-events)
+* [**WarpClient Events**](Java-API-Reference#warpclient-events)
 * [**WarpClient Listeners**](Java-API-Reference#warpclient-listeners)
 * [**WarpClient Event Result Codes**](Java-API-Reference#warpclient-event-result-codes)
 
