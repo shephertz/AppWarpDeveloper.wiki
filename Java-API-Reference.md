@@ -532,13 +532,214 @@ boolean isUDP
 ```
 
 ### WarpClient Listeners
-* ConnectionRequestListener
-* RoomRequestListener
-* ZoneRequestListener
-* LobbyRequestListener
-* UpdateRequestListener
-* ChatRequestListener
-* NotifyListener
+* [ConnectionRequestListener](Java-API-Reference#connectionrequestlistener)
+* [RoomRequestListener](Java-API-Reference#roomrequestlistener)
+* [ZoneRequestListener](Java-API-Reference#zonerequestlistener)
+* [LobbyRequestListener](Java-API-Reference#lobbyrequestlistener)
+* [UpdateRequestListener](Java-API-Reference#updaterequestlistener)
+* [ChatRequestListener](Java-API-Reference#chatrequestlistener)
+* [NotifyListener](Java-API-Reference#notifylistener)
+
+###ConnectionRequestListener
+```
+    /**
+     * Invoked in response to a connect request.
+     * @param event
+     */
+    public void onConnectDone(ConnectEvent event);
+
+    /**
+     * Invoked in response to a disconnect request.
+     * @param event
+     */
+    public void onDisconnectDone(ConnectEvent event);
+
+```
+
+###RoomRequestListener
+```
+    /**
+     * Invoked in response to a subscribeRoom request.
+     * @param event
+     */
+    public void onSubscribeRoomDone(RoomEvent event);
+    /**
+     * Invoked in response to a UnSubscribeRoom request.
+     * @param event
+     */
+    public void onUnSubscribeRoomDone(RoomEvent event);
+    /**
+     * Invoked in response to a joinRoom request.
+     * @param event
+     */
+    public void onJoinRoomDone(RoomEvent event);
+    /**
+     * Invoked in response to a leaveRoom request.
+     * @param event
+     */
+    public void onLeaveRoomDone(RoomEvent event);
+    /**
+     * Invoked in response to a getLiveRoomInfo request.
+     * @param event
+     */
+    public void onGetLiveRoomInfoDone(LiveRoomInfoEvent event);
+    /**
+     * Invoked in response to a setCustomRoomData request.
+     * @param event
+     */
+    public void onSetCustomRoomDataDone(LiveRoomInfoEvent event);
+    /* TODO Added by saurav for match making
+     * Invoked in response to add property to any room
+     */
+    public void onUpdatePropertyDone(LiveRoomInfoEvent event);
+```
+
+###ZoneRequestListener
+```
+    /**
+     * Invoked in response to a deleteRoom request.
+     * @param event
+     */
+    public void onDeleteRoomDone(RoomEvent event);
+    /**
+     * Invoked in response to a getAllRooms request.
+     * @param event
+     */
+    public void onGetAllRoomsDone(AllRoomsEvent event);
+    /**
+     * Invoked in response to a createRoom request.
+     * @param event
+     */
+    public void onCreateRoomDone(RoomEvent event);
+    /**
+     * Invoked in response to a getOnlineUsers request.
+     * @param event
+     */
+    public void onGetOnlineUsersDone(AllUsersEvent event);
+    /**
+     * Invoked in response to a getLiveUserInfo request.
+     * @param event
+     */
+    public void onGetLiveUserInfoDone(LiveUserInfoEvent event);
+    /**
+     * Invoked in response to a setCustomRoomData request.
+     * @param event
+     */
+    public void onSetCustomUserDataDone(LiveUserInfoEvent event);
+    
+     /**
+     * Invoked in response to a getMatchMaking Rooms request.
+     * @param event
+     */
+    public void onGetMatchedRoomsDone(MatchedRoomsEvent event);
+```
+
+###LobbyRequestListener
+```
+    /**
+     * Invoked in response to a joinLobby request.
+     * @param event
+     */
+    public void onJoinLobbyDone(LobbyEvent event);
+    /**
+     * Invoked in response to a leaveLobby request.
+     * @param event
+     */
+    public void onLeaveLobbyDone(LobbyEvent event);
+    /**
+     * Invoked in response to a subscribeLobby request.
+     * @param event
+     */
+    public void onSubscribeLobbyDone(LobbyEvent event);
+    /**
+     * Invoked in response to a UnSubscribeLobby request.
+     * @param event
+     */
+    public void onUnSubscribeLobbyDone(LobbyEvent event);
+    /**
+     * Invoked in response to a getLiveLobbyInfo request.
+     * @param event
+     */
+    public void onGetLiveLobbyInfoDone(LiveRoomInfoEvent event);
+```
+
+###UpdateRequestListener
+```
+    /**
+     * Result of SendUpdatePeers request. The result value maps to a WarpResponseResultCode
+     * @param result
+     */
+    public void onSendUpdateDone(byte result);
+```
+
+###ChatRequestListener
+```
+    /**
+     * Result of SendChat request. The result value maps to a WarpResponseResultCode
+     * @param result
+     */
+    public void onSendChatDone(byte result);
+```
+
+###NotifyListener
+```
+    /**
+     * Invoked when a room is created. Lobby subscribers will receive this.
+     * @param event
+     */
+    public void onRoomCreated(RoomData event);
+    /**
+     * Invoked when a room is deleted. Lobby subscribers will receive this.
+     * @param event
+     */
+    public void onRoomDestroyed(RoomData event);
+    /**
+     * Invoked when a user leaves a room. Lobby and the concerned room subscribers 
+     * will receive this.
+     * @param event
+     * @param username
+     */
+    public void onUserLeftRoom(RoomData event, String username);
+    /**
+     * Invoked when a user joins a room. Lobby and the concerned room subscribers 
+     * will receive this.
+     * @param event
+     * @param username
+     */
+    public void onUserJoinedRoom(RoomData event, String username);
+
+    /**
+     * Invoked when a user leaves a lobby. Lobby subscribers will receive this.
+     * @param event
+     * @param username
+     */
+    public void onUserLeftLobby(LobbyData event, String username);
+    /**
+     * Invoked when a user joins a lobby. Lobby subscribers will receive this.
+     * @param event
+     * @param username
+     */
+    public void onUserJoinedLobby(LobbyData event, String username);    
+    
+    /**
+     * Invoked when a joined user sends a chat. Rooms subscribers will receive this.
+     * @param event
+     */
+    public void onChatReceived(ChatEvent event);
+    /**
+     * Invoked when a joined user sends a updatePeers request. Rooms subscribers 
+     * will receive this.
+     * @param event
+     */
+    public void onUpdatePeersReceived(UpdateEvent event);
+    /**
+     * Invoked when a user change room property. Lobby and the concerned room subscribers 
+     * will receive this.
+     * @param event
+     * @param username
+     */
+    public void onUserChangeRoomProperty(RoomData event, String username, Hashtable properties);
+```
 
 ### WarpClient Event Result Codes
 ```java
