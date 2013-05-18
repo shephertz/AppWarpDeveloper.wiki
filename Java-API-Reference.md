@@ -1,7 +1,6 @@
-The individual methods available from WarpClient have been explained below.
 
 * [**WarpClient APIs**](Java-API-Reference#warpclient-apis)
-* [**WarpClient Events**](Java-API-Reference#warpiclient-event)
+* [**WarpClient Events**](Java-API-Reference#warpiclient-events)
 * [**WarpClient Listeners**](Java-API-Reference#warpclient-listeners)
 * [**WarpClient Event Result Codes**](Java-API-Reference#warpclient-event-result-codes)
 
@@ -410,12 +409,24 @@ add your listener object on which callbacks will be invoked when a response from
 `void`
 
 ### WarpClient Events
-* ConnectEvent
-* ChatEvent
-* LobbyEvent
-* RoomEvent
-* AllRoomsEvent
-* AllUsersEvent
+* [ConnectEvent]()
+* [ChatEvent]()
+* [LobbyEvent]()
+* [RoomEvent]()
+* [AllRoomsEvent]()
+* [AllUsersEvent]()
+
+###ConnectEvent
+
+###ChatEvent
+
+###LobbyEvent
+
+###RoomEvent
+
+###AllRoomsEvent
+
+###AllUsersEvent
 
 ### WarpClient Listeners
 * ConnectionRequestListener
