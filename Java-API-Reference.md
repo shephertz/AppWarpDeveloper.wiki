@@ -1,9 +1,9 @@
 The individual methods available from WarpClient have been explained below.
 
-* [**WarpClient APIs**](warpclient-apis)
-* [**WarpClient Events**](warpiclient-event)
-* [**WarpClient Listeners**](warpclient-listeners)
-* [**WarpClient Event Result Codes**](warpclient-event-result-codes)
+* [**WarpClient APIs**](#warpclient-apis)
+* [**WarpClient Events**](#warpiclient-event)
+* [**WarpClient Listeners**](#warpclient-listeners)
+* [**WarpClient Event Result Codes**](#warpclient-event-result-codes)
 
 ### WarpClient APIs
 * [initialize](Java-API-Reference#initialize)
