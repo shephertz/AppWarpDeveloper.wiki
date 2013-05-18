@@ -1,5 +1,11 @@
 The individual methods available from WarpClient have been explained below.
 
+* [**WarpClient APIs**]()
+* [**WarpClient Events**]()
+* [**WarpClient Listeners**]()
+* [**WarpClient Event Result Codes**]()
+
+### WarpClient APIs
 * [initialize](Java-API-Reference#initialize)
 * [connectWithUserName](Java-API-Reference#connectwithusername)
 * [disconnect](Java-API-Reference#disconnect)
@@ -402,3 +408,32 @@ add your listener object on which callbacks will be invoked when a response from
 **Returns**
 
 `void`
+
+### WarpClient Events
+* ConnectEvent
+* ChatEvent
+* LobbyEvent
+* RoomEvent
+* AllRoomsEvent
+* AllUsersEvent
+
+### WarpClient Listeners
+* ConnectionRequestListener
+* RoomRequestListener
+* ZoneRequestListener
+* LobbyRequestListener
+* UpdateRequestListener
+* ChatRequestListener
+* NotifyListener
+
+### WarpClient Event Result Codes
+```java
+    public static final byte SUCCESS = 0;    
+    public static final byte AUTH_ERROR = 1;    
+    public static final byte RESOURCE_NOT_FOUND = 2;    
+    public static final byte RESOURCE_MOVED = 3;     
+    public static final byte BAD_REQUEST = 4;
+    public static final byte CONNECTION_ERR = 5;
+    public static final byte UNKNOWN_ERROR = 6;
+    public static final byte RESULT_SIZE_ERROR = 7;
+```
