@@ -414,8 +414,10 @@ add your listener object on which callbacks will be invoked when a response from
 * [ConnectEvent](Java-API-Reference#connectevent)
 * [LiveRoomInfoEvent](Java-API-Reference#liveroominfoevent)
 * [LiveUserInfoEvent](Java-API-Reference#liveuserinfoevent)
+* [LobbyData](Java-API-Reference#lobbydata)
 * [LobbyEvent](Java-API-Reference#lobbyevent)
 * [RoomEvent](Java-API-Reference#roomevent)
+* [RoomData](Java-API-Reference#roomdata)
 * [UpdateEvent](Java-API-Reference#updateevent)
 
 ###AllRoomsEvent
@@ -479,6 +481,18 @@ String customData
 boolean isLocationLobby
 ```
 
+###LobbyData
+
+This represents a construct for holding lobby information. It exposes the following properties
+
+```
+String roomId
+String owner
+int maxUsers
+String name
+boolean isPrimary
+```
+
 ###LobbyEvent
 
 This event is raised in response to requests for join/leave/subscribe/unsubscribe lobby. It is passed in the corresponding methods of the registered LobbyRequestListener. It exposes the following properties.
@@ -486,6 +500,17 @@ This event is raised in response to requests for join/leave/subscribe/unsubscrib
 ```
 LobbyData data
 byte result
+```
+
+###RoomData
+
+This represents a construct for holding room information. It exposes the following properties
+
+```
+String roomId
+String owner
+int maxUsers
+String name
 ```
 
 ###RoomEvent
