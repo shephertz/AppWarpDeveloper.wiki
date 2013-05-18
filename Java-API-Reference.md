@@ -28,7 +28,7 @@ The individual methods available from WarpClient have been explained below.
 * [addNotificationListener](Java-API-Reference#addnotificationlistener)
 * [addConnectionRequestListener](Java-API-Reference#addconnectionrequestlistener)
 
-#initialize
+###initialize
 ```javascript
    public static void initialize(String apiKey, String privateKey)
 ```
@@ -45,7 +45,7 @@ secretKey - The secret key corresponding to the application key given when the a
 
 `void`
 
-#connectWithUserName
+###connectWithUserName
 ```javascript
   public void connectWithUserName(String username)
 ```
@@ -59,7 +59,7 @@ Initiates your connection with the WARP server. The result of the operation is p
 
 `void`
 
-#disconnect
+###disconnect
 ```javascript
     public void disconnect()
 ```
@@ -71,7 +71,7 @@ Disconnects the connection with the WARP server. The result for this request wil
 
 `void`
 
-#joinLobby
+###joinLobby
 ```javascript
    public void joinLobby()
 ```
@@ -83,7 +83,7 @@ Sends a join lobby request to the server. Result of the request is provided in t
 
 `void`
 
-# leaveLobby
+###leaveLobby
 ```javascript
     public void leaveLobby()
 ```
@@ -95,7 +95,7 @@ Sends a leave lobby request to the server. Result of the request is provided in 
 
 `void`
 
-#subscribeLobby
+###subscribeLobby
 ```javascript
     public void subscribeLobby()
 ```
@@ -107,7 +107,7 @@ Sends a subscribe lobby request to the server. Result of the request is provided
 
 `void`
 
-#unsubscribeLobby
+###unsubscribeLobby
 ```javascript
     public void unsubscribeLobby()
 ```
@@ -119,7 +119,7 @@ Sends a unsubscribe lobby request to the server. Result of the request is provid
 
 `void`
 
-#joinRoom
+###joinRoom
 ```javascript
     public void joinRoom(String roomId)
 ```
@@ -133,7 +133,7 @@ Sends a join room request to the server. Result of the request is provided in th
 
 `void`
 
-#leaveRoom
+###leaveRoom
 ```javascript
     public void leaveRoom(String roomId)
 ```
@@ -147,7 +147,7 @@ Sends a leave room request to the server. Result of the request is provided in t
 
 `void`
 
-#createRoom
+###createRoom
 ```javascript
     public void createRoom(String name,String owner, String maxUsers)
 ```
@@ -165,7 +165,7 @@ maxUsers - number of maximum users allowed in the room
 
 `void`
 
-#deleteRoom
+###deleteRoom
 ```javascript
     public void deleteRoom(String roomId)
 ```
@@ -179,7 +179,7 @@ Sends a delete room request to the server. Result of the request is provided in 
 
 `void`
 
-#subscribeRoom
+###subscribeRoom
 ```javascript
     public void subscribeRoom(String roomId)
 ```
@@ -193,7 +193,7 @@ Sends a subscribe room request to the server. Result of the request is provided 
 
 'void'
 
-#unsubscribeRoom
+###unsubscribeRoom
 ```javascript
     public void unsubscribeRoom(String roomId)
 ```
@@ -207,7 +207,7 @@ Sends a unsubscribe room request to the server. Result of the request is provide
 
 `void`
 
-#sendChat
+###sendChat
 ```javascript
     public void sendChat(String message)
 ```
@@ -221,7 +221,7 @@ Sends a chat message to room in which the user is currently joined. Result of th
 
 `void`
 
-#sendupdatePeers
+###sendupdatePeers
 ```javascript
     public void sendUpdatePeers(byte[] update)
 ```
@@ -235,7 +235,7 @@ Sends a custom update message to room in which the user is currently joined. Res
 
 `void`
 
-#getLiveRoomInfo
+###getLiveRoomInfo
 ```javascript
     public void getLiveRoomInfo(String roomId)
 ```
@@ -249,7 +249,7 @@ Retrieves live information of the room from the server. Result is provided in th
 
 `void`
 
-#getLiveUserInfo
+###getLiveUserInfo
 ```javascript
     public void getLiveUserInfo(String username)
 ```
@@ -263,7 +263,7 @@ Retrieves live information of the user from the server. Result is provided in th
 
 `void`
 
-#getLiveLobbyInfo
+###getLiveLobbyInfo
 ```javascript
     public void getLiveLobbyInfo()
 ```
@@ -275,7 +275,7 @@ Retrieves live information of the lobby from the server. Result is provided in t
 
 `void`
 
-#setCustomUserData
+###setCustomUserData
 ```javascript
     public void setCustomUserData(String userName, String customData)
 ```
@@ -292,7 +292,7 @@ customData - custom data that will be set for the user
 
 `void`
 
-#setCustomRoomData
+###setCustomRoomData
 ```javascript
    public void setCustomRoomData(String roomId, String customRoomData)
 ```
@@ -309,7 +309,7 @@ customRoomData - custom data that will be set for the room
 
 `void`
 
-#getOnlineUsers
+###getOnlineUsers
 ```javascript
     public void getOnlineUsers()
 ```
@@ -321,7 +321,7 @@ Retrieves usernames of all the users connected to the server. Result is provided
 
 `void`
 
-#getAllRooms
+###getAllRooms
 ```javascript
     public void getAllRooms()
 ```
@@ -333,7 +333,7 @@ Retrieves room ids of all the live rooms on the server. Result is provided in th
 
 `void`
 
-#addZoneRequestListener
+###addZoneRequestListener
 ```javascript
   public void addZoneRequestListener(ZoneRequestListener listener)
 ```
@@ -347,7 +347,7 @@ add your listener object on which callbacks will be invoked when a response from
 
 `void`
 
-#addRoomRequestListener
+###addRoomRequestListener
 ```javascript
    public void addRoomRequestListener(RoomRequestListener listener)
 ```
@@ -361,7 +361,7 @@ add your listener object on which callbacks will be invoked when a response from
 
 `void`
 
-#addLobbyRequestListener
+###addLobbyRequestListener
 ```javascript
 public void addLobbyRequestListener(LobbyRequestListener listener)
 ```
@@ -375,7 +375,7 @@ add your listener object on which callbacks will be invoked when a response from
 
 `void`
 
-#addNotificationListener
+###addNotificationListener
 ```javascript
   public void addNotificationListener(NotifyListener listener)
 ```
@@ -389,7 +389,7 @@ add your listener object on which callbacks will be invoked when a notification 
 
 `void`
 
-#addConnectionRequestListener
+###addConnectionRequestListener
 ```javascript
    public void addConnectionRequestListener(ConnectionRequestListener listener)
 ```
