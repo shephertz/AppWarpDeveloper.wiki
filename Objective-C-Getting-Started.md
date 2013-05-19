@@ -71,3 +71,5 @@ Once you have successfully joined, you can either join the lobby or join a parti
 To exchanges messages you can either send messages in plain text format using **sendChat** method or send encrypted data using **sendUpdatePeers** method respectively. To catch the messages sent through sendChat method, use the **onChatReceived** method of MyNotificationListener and to catch the data sent through sendUpdatePeers method, use the **onUpdatePeersReceived** method of MyNotificationListener.
 
 Appwarp also allows you to set custom data for users and rooms through the methods **setCustomUserData** and **setCustomRoomData**. To retrieve the custom data and other information WarpClient comprises **getLiveUserInfo** and **getLiveRoomInfo** methods.
+
+[**Back to Developer Home**](http://shephertz.github.io/AppWarpDeveloper/)
