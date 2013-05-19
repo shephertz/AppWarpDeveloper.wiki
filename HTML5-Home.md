@@ -1,6 +1,6 @@
 ![AppWarp HTML5](http://appwarp.shephertz.com/images/java_script.png)
 
-Develop realtime multiplayer games on Windows Phone using AppWarp Windows Phone SDK.
+Develop realtime multiplayer games on HTML5 using AppWarp Javascript SDK. The SDK utilizes HTML5's websockets feature to communicate. 
 
 *  [Getting your API Key and Secret Key](Using-AppHQ)
 *  [Basic Concepts](Basic-Concepts)
