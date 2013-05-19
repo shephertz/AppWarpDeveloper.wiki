@@ -1,6 +1,10 @@
-### [Getting your API Key and Secret Key](Using-AppHQ)
-### [Basic Concepts](Basic-Concepts)
-### [Using  SDK](Objective-C-Getting-Started)
-### [iOS API Guide](Objective-C-API-Reference)
-### [Download iOS SDK](https://github.com/shephertz/AppWarp_iOS_SDK_Framework/)
-### [View Complete Sample](https://github.com/shephertz/Cocos2DSamples)
+![AppWarp Cocos2D](https://lh4.googleusercontent.com/-s1DU2gzJuys/UQgPnEX75rI/AAAAAAAArzY/bbLwZSkM7jo/s800/cocos2d-iphone-logo.png)
+
+Develop realtime multiplayer games on iOS using Cocos2D and AppWarp iOS SDK.
+
+*  [Getting your API Key and Secret Key](Using-AppHQ)
+*  [Basic Concepts](Basic-Concepts)
+*  [Using iOS SDK](Objective-C-Getting-Started)
+*  [iOS API Reference](Objective-C-API-Reference)
+*  [Download iOS SDK](https://github.com/shephertz/AppWarp_iOS_Framework/)
+*  [Complete Sample Walkthrough](Cocos2D-Sample-WalkThrough)
