@@ -1,6 +1,10 @@
-### [Getting your API Key and Secret Key](Using-AppHQ)
-### [Basic Concepts](Basic-Concepts)
-### [Using  SDK](Javascript-Getting-Started)
-### [Javascript API Guide](Javascript-API-Reference)
-### [Download Javascript SDK](https://github.com/shephertz/AppWarp_JS_HTML5_SDK/)
-### [View Complete Sample](https://github.com/shephertz/AppWarp_JS_HTML5_SDK/tree/master/HTML5Game)
+![AppWarp HTML5](http://appwarp.shephertz.com/images/java_script.png)
+
+Develop realtime multiplayer games on Windows Phone using AppWarp Windows Phone SDK.
+
+*  [Getting your API Key and Secret Key](Using-AppHQ)
+*  [Basic Concepts](Basic-Concepts)
+*  [Using AppWarp C# SDK](Javascript-Getting-Started)
+*  [AppWarp C# API Reference](Javascript-API-Reference)
+*  [Download Javascript SDK](https://github.com/shephertz/AppWarp_JS_HTML5_SDK/)
+*  [Complete Sample Walkthrough](Javascript-Sample-WalkThrough)
