@@ -6,5 +6,5 @@ Develop realtime multiplayer 3D games using Unity and AppWarp. AppWarp provides 
 *  [Basic Concepts](Basic-Concepts)
 *  [Using AppWarp C# SDK](C%23-Getting-Started)
 *  [AppWarp C# API Reference](C%23-API-Reference)
-*  [Download SDK](https://github.com/shephertz/AppWarpUnity/)
+*  [Download Unity Asset](https://github.com/shephertz/AppWarpUnity/)
 *  [Complete Sample Walkthrough](Unity-Sample-WalkThrough)
