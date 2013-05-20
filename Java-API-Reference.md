@@ -376,7 +376,7 @@ Retrieves room ids of all the live rooms on the server. Result is provided in th
     public void getRoomWithNUser(int userCount)
 ```
 Retrieves information of the room that contain n user in it from the server. Result is
-provided in the onGetLiveRoomInfo callback of the RoomListener.
+provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 
 **Parameters**
 
@@ -391,7 +391,7 @@ provided in the onGetLiveRoomInfo callback of the RoomListener.
     public void getRoomWithProperties(Hashtable<String,Object> properties)
 ```
 Retrieves information of the room that contain specific properties from the server. Result is
-provided in the onGetLiveRoomInfo callback of the RoomListener.
+provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 
 **Parameters**
 
