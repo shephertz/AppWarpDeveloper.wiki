@@ -474,6 +474,8 @@ RoomData[] roomData
 * [AddRoomRequestListener](C%23-API-Reference#addroomrequestlistener)
 * [AddZoneRequestListener](C%23-API-Reference#addzonerequestlistener)
 * [AddLobbyRequestListener](C%23-API-Reference#addlobbyrequestlistener)
+* [AddUpdateRequestListener](C%23-API-Reference#addupdaterequestlistener)
+* [AddChatRequestListener](C%23-API-Reference#addchatrequestlistener)
 * [AddNotificationListener](C%23-API-Reference#addnotificationlistener)
 
 #AddZoneRequestListener
@@ -545,6 +547,23 @@ add your listener object on which callbacks will be invoked when a response from
 **Returns**
 
 `void`
+
+###AddUpdateRequestListener
+```
+    /**
+     * Result of SendUpdatePeers request. The result value maps to a WarpResponseResultCode
+     * @param result
+     */
+    public void onSendUpdateDone(byte result);
+```
+###AddChatRequestListener
+```
+    /**
+     * Result of SendChat request. The result value maps to a WarpResponseResultCode
+     * @param result
+     */
+    public void onSendChatDone(byte result);
+```
 
 ## WarpClient Event Result Codes
 ```csharp
