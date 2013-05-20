@@ -544,3 +544,14 @@ add your listener object on which callbacks will be invoked when a response from
 **Returns**
 
 `void`
+
+## WarpClient Event Result Codes
+```csharp
+        public  const byte SUCCESS = 0;
+        public  const byte AUTH_ERROR = 1;
+        public  const byte RESOURCE_NOT_FOUND = 2;
+        public  const byte RESOURCE_MOVED = 3;
+        public  const byte BAD_REQUEST = 4;
+        public  const byte UNKNOWN_ERROR = 5;
+        public  const byte CONNECTION_ERR = 6;
+```
