@@ -25,7 +25,6 @@
 * [getLiveUserInfo](Java-API-Reference#getliveuserinfo)
 * [getLiveLobbyInfo](Java-API-Reference#getlivelobbyinfo)
 * [setCustomUserData](Java-API-Reference#setcustomuserdata)
-* [setCustomRoomData](Java-API-Reference#setcustomroomdata)
 * [updateRoomProperties](Java-API-Reference#updateroomproperties)
 * [getOnlineUsers](Java-API-Reference#getonlineusers)
 * [getAllRooms](Java-API-Reference#getallrooms)
