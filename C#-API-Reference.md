@@ -648,7 +648,7 @@ RoomData[] roomData
 ```
 
 ## WarpClient Listeners
-* [AddConnectionRequestListener](C%23-API-Reference#connectionrequestlistener)
+* [ConnectionRequestListener](C%23-API-Reference#connectionrequestlistener)
 * [RoomRequestListener](C%23-API-Reference#roomrequestlistener)
 * [ZoneRequestListener](C%23-API-Reference#zonerequestlistener)
 * [LobbyRequestListener](C%23-API-Reference#lobbyrequestlistener)
