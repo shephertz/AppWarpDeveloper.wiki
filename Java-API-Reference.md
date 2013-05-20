@@ -328,23 +328,6 @@ customData - custom data that will be set for the user
 
 `void`
 
-###setCustomRoomData
-```javascript
-   public void setCustomRoomData(String roomId, String customRoomData)
-```
-Updates the custom data associated with the given room on the server. Result is provided in the onSetCustomRoomDataDone callback of the RoomListener.
-
-**Parameters**
-
-```
-roomId - Id of the room
-customRoomData - custom data that will be set for the room
-```
-
-**Returns**
-
-`void`
-
 ###updateRoomProperties
 ```javascript
    public void updateRoomProperties(String roomID, Hashtable<String,Object> tableProperties, String[] removeArray)
