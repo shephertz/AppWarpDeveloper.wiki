@@ -531,6 +531,15 @@ byte[] update
 boolean isUDP
 ```
 
+###MatchedRoomEvent
+
+This event is raised in response to requests for matchmaking request(getRoomwithNUsers/getRoomWithProperties). It is passed in the corresponding methods of the registered ZoneRequestListener. It exposes the following properties.
+
+```
+byte[] result
+RoomData[] roomData
+```
+
 ## WarpClient Listeners
 * [ConnectionRequestListener](Java-API-Reference#connectionrequestlistener)
 * [RoomRequestListener](Java-API-Reference#roomrequestlistener)
