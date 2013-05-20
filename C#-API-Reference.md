@@ -30,9 +30,9 @@
 * [AddRoomRequestListener](C%23-API-Reference#addroomrequestlistener)
 * [AddZoneRequestListener](C%23-API-Reference#addzonerequestlistener)
 * [AddLobbyRequestListener](C%23-API-Reference#addlobbyrequestlistener)
+* [AddNotificationListener](C%23-API-Reference#addnotificationlistener)
 * [AddUpdateRequestListener](C%23-API-Reference#addupdaterequestlistener)
 * [AddChatRequestListener](C%23-API-Reference#addchatrequestlistener)
-* [AddNotificationListener](C%23-API-Reference#addnotificationlistener)
 
 
 #Initialize
@@ -339,11 +339,11 @@ Retrieves room ids of all the live rooms on the server. Result is provided in th
 
 `void`
 
-#AddZoneRequestListener
+#AddConnectionRequestListener
 ```
-    public void AddZoneRequestListener(ZoneRequestListener listner)
+    public void AddConnectionRequestListener(ConnectionRequestListener listner)
 ```
-add your listener object on which callbacks will be invoked when a response from the server is received for Zone level requests like create/deleteRoom, User requests etc.
+add your listener object on which callbacks will be invoked when a response from the server is received for Connect, authenticate and DisConnect APIs.
 
 **Parameters**
 
@@ -358,6 +358,20 @@ add your listener object on which callbacks will be invoked when a response from
     public void AddRoomRequestListener(RoomRequestListener listner)
 ```
 add your listener object on which callbacks will be invoked when a response from the server is received for Room requests like join/leaveRoom, subscribe/UnSubscribeRoom and GetLiveRoomInfo
+
+**Parameters**
+
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
+
+#AddZoneRequestListener
+```
+    public void AddZoneRequestListener(ZoneRequestListener listner)
+```
+add your listener object on which callbacks will be invoked when a response from the server is received for Zone level requests like create/deleteRoom, User requests etc.
 
 **Parameters**
 
@@ -386,20 +400,6 @@ add your listener object on which callbacks will be invoked when a response from
     public void AddNotificationListener(NotificationListener listner)
 ```
 add your listener object on which callbacks will be invoked when a notification is received from the server for any resource that has been subscribed to.
-
-**Parameters**
-
-``listener - method for listening to the request``
-
-**Returns**
-
-`void`
-
-#AddConnectionRequestListener
-```
-    public void AddConnectionRequestListener(ConnectionRequestListener listner)
-```
-add your listener object on which callbacks will be invoked when a response from the server is received for Connect, authenticate and DisConnect APIs.
 
 **Parameters**
 
@@ -565,15 +565,15 @@ RoomData[] roomData
 * [AddRoomRequestListener](C%23-API-Reference#addroomrequestlistener)
 * [AddZoneRequestListener](C%23-API-Reference#addzonerequestlistener)
 * [AddLobbyRequestListener](C%23-API-Reference#addlobbyrequestlistener)
+* [AddNotificationListener](C%23-API-Reference#addnotificationlistener)
 * [AddUpdateRequestListener](C%23-API-Reference#addupdaterequestlistener)
 * [AddChatRequestListener](C%23-API-Reference#addchatrequestlistener)
-* [AddNotificationListener](C%23-API-Reference#addnotificationlistener)
 
-#AddZoneRequestListener
+#AddConnectionRequestListener
 ```
-    public void AddZoneRequestListener(ZoneRequestListener listner)
+    public void AddConnectionRequestListener(ConnectionRequestListener listner)
 ```
-add your listener object on which callbacks will be invoked when a response from the server is received for Zone level requests like create/deleteRoom, User requests etc.
+add your listener object on which callbacks will be invoked when a response from the server is received for Connect, authenticate and DisConnect APIs.
 
 **Parameters**
 
@@ -588,6 +588,20 @@ add your listener object on which callbacks will be invoked when a response from
     public void AddRoomRequestListener(RoomRequestListener listner)
 ```
 add your listener object on which callbacks will be invoked when a response from the server is received for Room requests like join/leaveRoom, subscribe/UnSubscribeRoom and GetLiveRoomInfo
+
+**Parameters**
+
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
+
+#AddZoneRequestListener
+```
+    public void AddZoneRequestListener(ZoneRequestListener listner)
+```
+add your listener object on which callbacks will be invoked when a response from the server is received for Zone level requests like create/deleteRoom, User requests etc.
 
 **Parameters**
 
@@ -616,20 +630,6 @@ add your listener object on which callbacks will be invoked when a response from
     public void AddNotificationListener(NotificationListener listner)
 ```
 add your listener object on which callbacks will be invoked when a notification is received from the server for any resource that has been subscribed to.
-
-**Parameters**
-
-``listener - method for listening to the request``
-
-**Returns**
-
-`void`
-
-#AddConnectionRequestListener
-```
-    public void AddConnectionRequestListener(ConnectionRequestListener listner)
-```
-add your listener object on which callbacks will be invoked when a response from the server is received for Connect, authenticate and DisConnect APIs.
 
 **Parameters**
 
