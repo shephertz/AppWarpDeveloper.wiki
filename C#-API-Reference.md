@@ -40,7 +40,7 @@
 * [AddChatRequestListener](C%23-API-Reference#addchatrequestlistener)
 
 
-#Initialize
+###Initialize
 ```
     public static void Initialize(String apiKey, String privateKey)
 ```
@@ -57,7 +57,7 @@ secretKey - The secret key corresponding to the application key given when the a
 
 `void`
 
-#Connect
+###Connect
 ```
     public void Connect(String username)
 ```
@@ -71,7 +71,7 @@ Initiates your Connection with the WARP server. The result of the operation is p
 
 `void`
 
-#Disconnect
+###Disconnect
 ```
     public void Disconnect()
 ```
@@ -84,7 +84,7 @@ Disconnects the Connection with the WARP server. The result for this request wil
 `void`
 
 
-#JoinLobby
+###JoinLobby
 ```
     public void JoinLobby()
 ```
@@ -96,7 +96,7 @@ Sends a join lobby request to the server. Result of the request is provided in t
 
 `void`
 
-# LeaveLobby
+### LeaveLobby
 ```
     public void LeaveLobby()
 ```
@@ -108,7 +108,7 @@ Sends a leave lobby request to the server. Result of the request is provided in 
 
 `void`
 
-#SubscribeLobby
+###SubscribeLobby
 ```
     public void SubscribeLobby()
 ```
@@ -120,7 +120,7 @@ Sends a subscribe lobby request to the server. Result of the request is provided
 
 `void`
 
-#UnSubscribeLobby
+###UnSubscribeLobby
 ```
     public void UnsubscribeLobby()
 ```
@@ -132,7 +132,7 @@ Sends a unsubscribe lobby request to the server. Result of the request is provid
 
 `void`
 
-#JoinRoom
+###JoinRoom
 ```
     public void JoinRoom(String roomId)
 ```
@@ -146,7 +146,7 @@ Sends a join room request to the server. Result of the request is provided in th
 
 `void`
 
-#JoinRoomWithNUser
+###JoinRoomWithNUser
 ```
     public void JoinRoomWithNUser(int userCount)
 ```
@@ -160,7 +160,7 @@ Sends a join room match making request to the server.Result of the request is pr
 
 `void`
 
-#JoinRoomWithProperties
+###JoinRoomWithProperties
 ```
     public void JoinRoomWithProperties(Dictionary<String, Object> tableProperties)
 ```
@@ -174,7 +174,7 @@ Sends a join room match making request to the server.Result of the request is pr
 
 `void`
 
-#LeaveRoom
+###LeaveRoom
 ```
     public void LeaveRoom(String roomId)
 ```
@@ -188,7 +188,7 @@ Sends a leave room request to the server. Result of the request is provided in t
 
 `void`
 
-#CreateRoom
+###CreateRoom
 ```
     public void CreateRoom(String name, String owner, int maxUsers)
 ```
@@ -206,7 +206,7 @@ maxUsers - number of maximum users allowed in the room
 
 `void`
 
-#DeleteRoom
+###DeleteRoom
 ```
     public void DeleteRoom(String roomId)
 ```
@@ -220,7 +220,7 @@ Sends a delete room request to the server. Result of the request is provided in 
 
 `void`
 
-#SubscribeRoom
+###SubscribeRoom
 ```
     public void SubscribeRoom(String roomId)
 ```
@@ -232,7 +232,7 @@ Sends a subscribe room request to the server. Result of the request is provided 
 
 **Returns**
 
-#UnSubscribeRoom
+###UnSubscribeRoom
 ```
     public void UnSubscribeRoom(String roomId)
 ```
@@ -246,7 +246,7 @@ Sends a unsubscribe room request to the server. Result of the request is provide
 
 `void`
 
-#SendChat
+###SendChat
 ```
     public void SendChat(String message)
 ```
@@ -260,7 +260,7 @@ Sends a chat message to room in which the user is currently joined. Result of th
 
 `void`
 
-#SendUpdate
+###SendUpdate
 ```
     public void SendUpdate(byte[] update)
 ```
@@ -274,7 +274,7 @@ Sends a custom update message to room in which the user is currently joined. Res
 
 `void`
 
-#GetLiveRoomInfo
+###GetLiveRoomInfo
 ```
     public void GetLiveRoomInfo(String roomId)
 ```
@@ -288,7 +288,7 @@ Retrieves live information of the room from the server. Result is provided in th
 
 `void`
 
-#GetLiveUserInfo
+###GetLiveUserInfo
 ```
     public void GetLiveUserInfo(String username)
 ```
@@ -302,7 +302,7 @@ Retrieves live information of the user from the server. Result is provided in th
 
 `void`
 
-#GetLiveLobbyInfo
+###GetLiveLobbyInfo
 ```
     public void GetLiveLobbyInfo()
 ```
@@ -314,7 +314,7 @@ Retrieves live information of the lobby from the server. Result is provided in t
 
 `void`
 
-#SetCustomUserData
+###SetCustomUserData
 ```
     public void SetCustomUserData(String userName, String customData)
 ```
@@ -331,7 +331,7 @@ customData - custom data that will be set for the user
 
 `void`
 
-#SetCustomRoomData
+###SetCustomRoomData
 ```
     public void SetCustomRoomData(String roomId, String customRoomData)
 ```
@@ -348,7 +348,7 @@ customRoomData - custom data that will be set for the room
 
 `void`
 
-#UpdateRoomProperties
+###UpdateRoomProperties
 ```
     public void UpdateRoomProperties(String roomID, Dictionary<String, Object> tableProperties, List<string> removeList)
 ```
@@ -365,7 +365,7 @@ tableProperties- Properties of the room
 
 `void`
 
-#GetOnlineUsers
+###GetOnlineUsers
 ```
     public void GetOnlineUsers()
 ```
@@ -377,7 +377,7 @@ Retrieves usernames of all the users Connected to the server. Result is provided
 
 `void`
 
-#GetAllRooms
+###GetAllRooms
 ```
     public void GetAllRooms()
 ```
@@ -389,7 +389,7 @@ Retrieves room ids of all the live rooms on the server. Result is provided in th
 
 `void`
 
-#GetRoomWithNUser
+###GetRoomWithNUser
 ```
     public void GetRoomWithNUser(int userCount)
 ```
@@ -402,7 +402,7 @@ Retrieves information of the room that contain n user in it from the server.Resu
 
 `void`
 
-#GetRoomWithProperties
+###GetRoomWithProperties
 ```
     public void GetRoomWithProperties(Dictionary<String, Object> properties)
 ```
@@ -415,7 +415,7 @@ Retrieves information of the room that contain specific properties from the serv
 
 `void`
 
-#AddConnectionRequestListener
+###AddConnectionRequestListener
 ```
     public void AddConnectionRequestListener(ConnectionRequestListener listner)
 ```
@@ -429,7 +429,7 @@ add your listener object on which callbacks will be invoked when a response from
 
 `void`
 
-#AddRoomRequestListener
+###AddRoomRequestListener
 ```
     public void AddRoomRequestListener(RoomRequestListener listner)
 ```
@@ -443,7 +443,7 @@ add your listener object on which callbacks will be invoked when a response from
 
 `void`
 
-#AddZoneRequestListener
+###AddZoneRequestListener
 ```
     public void AddZoneRequestListener(ZoneRequestListener listner)
 ```
@@ -457,7 +457,7 @@ add your listener object on which callbacks will be invoked when a response from
 
 `void`
 
-#AddLobbyRequestListener
+###AddLobbyRequestListener
 ```
     public void AddLobbyRequestListener(LobbyRequestListener listner)
 ```
@@ -471,7 +471,7 @@ add your listener object on which callbacks will be invoked when a response from
 
 `void`
 
-#AddNotificationListener
+###AddNotificationListener
 ```
     public void AddNotificationListener(NotificationListener listner)
 ```
@@ -485,7 +485,7 @@ add your listener object on which callbacks will be invoked when a notification 
 
 `void`
 
-#AddUpdateRequestListener
+###AddUpdateRequestListener
 ```
     public void AddUpdateRequestListener(UpdateRequestListener listener)
 ```
@@ -499,7 +499,7 @@ add your listener object on which callbacks will be invoked when a response for 
 
 `void`
 
-#AddChatRequestListener
+###AddChatRequestListener
 ```
     public void AddChatRequestListener(ChatRequestListenerlistener listener)
 ```
