@@ -183,7 +183,7 @@ Sends a leave room request to the server. Result of the request is provided in t
 
 ###createRoom
 ```javascript
-    public void createRoom(String name,String owner, String maxUsers)
+    public void createRoom(String name, String owner, int maxUsers,Hashtable<String,Object> tableProperties)
 ```
 Sends a create room request to the server with the given parameters. Result of the request is provided in the onCreateRoomDone callback of the ZoneListener.
 
@@ -193,6 +193,7 @@ Sends a create room request to the server with the given parameters. Result of t
 name - name of the room
 owner - administrator of the room
 maxUsers - number of maximum users allowed in the room
+tableProperties - properties of room for matchmaking (pass null if not required)
 ```
 
 **Returns**
