@@ -483,6 +483,7 @@ add your listener object on which callbacks will be invoked when a response from
 * [RoomEvent](Java-API-Reference#roomevent)
 * [RoomData](Java-API-Reference#roomdata)
 * [UpdateEvent](Java-API-Reference#updateevent)
+* [MatchedRoomEvent](Java-API-Reference#matchedroomevent)
 
 ###AllRoomsEvent
 
