@@ -26,6 +26,13 @@
 * [SetCustomRoomData](C%23-API-Reference#setcustomroomdata)
 * [GetOnlineUsers](C%23-API-Reference#getonlineusers)
 * [GetAllRooms](C%23-API-Reference#getallrooms)
+* [AddConnectionRequestListener](C%23-API-Reference#addconnectionrequestlistener)
+* [AddRoomRequestListener](C%23-API-Reference#addroomrequestlistener)
+* [AddZoneRequestListener](C%23-API-Reference#addzonerequestlistener)
+* [AddLobbyRequestListener](C%23-API-Reference#addlobbyrequestlistener)
+* [AddUpdateRequestListener](C%23-API-Reference#addupdaterequestlistener)
+* [AddChatRequestListener](C%23-API-Reference#addchatrequestlistener)
+* [AddNotificationListener](C%23-API-Reference#addnotificationlistener)
 
 
 #Initialize
@@ -332,8 +339,92 @@ Retrieves room ids of all the live rooms on the server. Result is provided in th
 
 `void`
 
+#AddZoneRequestListener
+```
+    public void AddZoneRequestListener(ZoneRequestListener listner)
+```
+add your listener object on which callbacks will be invoked when a response from the server is received for Zone level requests like create/deleteRoom, User requests etc.
 
+**Parameters**
 
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
+
+#AddRoomRequestListener
+```
+    public void AddRoomRequestListener(RoomRequestListener listner)
+```
+add your listener object on which callbacks will be invoked when a response from the server is received for Room requests like join/leaveRoom, subscribe/UnSubscribeRoom and GetLiveRoomInfo
+
+**Parameters**
+
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
+
+#AddLobbyRequestListener
+```
+    public void AddLobbyRequestListener(LobbyRequestListener listner)
+```
+add your listener object on which callbacks will be invoked when a response from the server is received for Lobby requests like join/leaveLobby, subscribe/unsubscribeLobby and GetLiveLobbyInfo
+
+**Parameters**
+
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
+
+#AddNotificationListener
+```
+    public void AddNotificationListener(NotificationListener listner)
+```
+add your listener object on which callbacks will be invoked when a notification is received from the server for any resource that has been subscribed to.
+
+**Parameters**
+
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
+
+#AddConnectionRequestListener
+```
+    public void AddConnectionRequestListener(ConnectionRequestListener listner)
+```
+add your listener object on which callbacks will be invoked when a response from the server is received for Connect, authenticate and DisConnect APIs.
+
+**Parameters**
+
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
+
+###AddUpdateRequestListener
+```
+    /**
+     * Result of SendUpdatePeers request. The result value maps to a WarpResponseResultCode
+     * @param result
+     */
+    public void onSendUpdateDone(byte result);
+```
+###AddChatRequestListener
+```
+    /**
+     * Result of SendChat request. The result value maps to a WarpResponseResultCode
+     * @param result
+     */
+    public void onSendChatDone(byte result);
+```
 
 ## WarpClient Events
 * [AllRoomsEvent] (C%23-API-Reference#allroomsevent)
