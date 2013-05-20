@@ -347,6 +347,7 @@ Retrieves room ids of all the live rooms on the server. Result is provided in th
 * [RoomEvent](C%23-API-Reference#roomevent)
 * [RoomData](C%23-API-Reference#roomdata)
 * [UpdateEvent](C%23-API-Reference#updateevent)
+* [MatchedRoomEvent] (C%23-API-Reference#matchedroomevent)
 
 ###AllRoomsEvent
 
