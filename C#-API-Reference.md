@@ -656,7 +656,7 @@ RoomData[] roomData
 * [AddUpdateRequestListener](C%23-API-Reference#addupdaterequestlistener)
 * [AddChatRequestListener](C%23-API-Reference#addchatrequestlistener)
 
-#AddConnectionRequestListener
+###AddConnectionRequestListener
 ```
     public void AddConnectionRequestListener(ConnectionRequestListener listner)
 ```
@@ -670,7 +670,20 @@ add your listener object on which callbacks will be invoked when a response from
 
 `void`
 
-#AddRoomRequestListener
+```
+/// <summary>
+        /// Invoked when a response for Connect request is received.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onConnectDone(ConnectEvent eventObj);
+        /// <summary>
+         /// Invoked when a response for Disconnect request is received.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onDisconnectDone(ConnectEvent eventObj);
+```
+
+###AddRoomRequestListener
 ```
     public void AddRoomRequestListener(RoomRequestListener listner)
 ```
@@ -683,8 +696,44 @@ add your listener object on which callbacks will be invoked when a response from
 **Returns**
 
 `void`
+```
+/// Invoked when the response for subscribeRoom request is received.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onSubscribeRoomDone(RoomEvent eventObj);
+        /// <summary>
+        /// Invoked when the response for unsubscribeRoom request is received.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onUnSubscribeRoomDone(RoomEvent eventObj);
+        /// <summary>
+        /// Invoked when the response for joinRoom request is received.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onJoinRoomDone(RoomEvent eventObj);
+        /// <summary>
+        /// Invoked when the response for leaveRoom request is received.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onLeaveRoomDone(RoomEvent eventObj);
+        /// <summary>
+        /// Invoked when the response for GetLiveRoomInfo request is received.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onGetLiveRoomInfoDone(LiveRoomInfoEvent eventObj);
+        /// <summary>
+        /// Invoked when the response for setCustomRoomData request is received.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onSetCustomRoomDataDone(LiveRoomInfoEvent eventObj);
+        /// <summary>
+        /// Invoked when the response for UpdateRoomProperties request is received.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onUpdatePropertyDone(LiveRoomInfoEvent lifeLiveRoomInfoEvent);
+```
 
-#AddZoneRequestListener
+###AddZoneRequestListener
 ```
     public void AddZoneRequestListener(ZoneRequestListener listner)
 ```
@@ -697,8 +746,48 @@ add your listener object on which callbacks will be invoked when a response from
 **Returns**
 
 `void`
+```
+/// <summary>
+        /// Invoked when a response for DeleteRoom request is receieved.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onDeleteRoomDone(RoomEvent eventObj);
 
-#AddLobbyRequestListener
+        /// <summary>
+        /// Invoked when a response for GetAllRooms request is receieved.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onGetAllRoomsDone(AllRoomsEvent eventObj);
+
+        /// <summary>
+        /// Invoked when a response for CreateRoom request is receieved.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onCreateRoomDone(RoomEvent eventObj);
+        /// <summary>
+        /// Invoked when a response for GetOnlineUsers request is receieved.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onGetOnlineUsersDone(AllUsersEvent eventObj);
+        /// <summary>
+        /// Invoked when a response for GetLiveUserInfo request is receieved.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onGetLiveUserInfoDone(LiveUserInfoEvent eventObj);
+        /// <summary>
+        /// Invoked when a response for SetCustomUserData request is receieved.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onSetCustomUserDataDone(LiveUserInfoEvent eventObj);
+
+        /// <summary>
+        /// Invoked when a response from GetRoomWithNUser and GetRoomWithProperties 
+        /// </summary>
+        /// <param name="matchedRoomsEvent"></param>
+        void onGetMatchedRoomsDone(MatchedRoomsEvent matchedRoomsEvent);
+```
+
+###AddLobbyRequestListener
 ```
     public void AddLobbyRequestListener(LobbyRequestListener listner)
 ```
@@ -712,7 +801,36 @@ add your listener object on which callbacks will be invoked when a response from
 
 `void`
 
-#AddNotificationListener
+```
+/// <summary>
+        /// Invoked when the response for joinLobby request is received.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onJoinLobbyDone(LobbyEvent eventObj);
+       /// <summary>
+        /// Invoked when the response for leaveLobby request is received.
+       /// </summary>
+       /// <param name="eventObj"></param>
+        void onLeaveLobbyDone(LobbyEvent eventObj);
+       /// <summary>
+        /// Invoked when the response for subscribeLobby request is received.
+       /// </summary>
+       /// <param name="eventObj"></param>
+        void onSubscribeLobbyDone(LobbyEvent eventObj);
+       /// <summary>
+        /// Invoked when the response for unsubscribeLobby request is received.
+       /// </summary>
+       /// <param name="eventObj"></param>
+        void onUnSubscribeLobbyDone(LobbyEvent eventObj);
+
+        /// <summary>
+        /// Invoked when the response for GetLiveLobbyInfo request is received.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onGetLiveLobbyInfoDone(LiveRoomInfoEvent eventObj);
+```
+
+###AddNotificationListener
 ```
     public void AddNotificationListener(NotificationListener listner)
 ```
@@ -726,7 +844,13 @@ add your listener object on which callbacks will be invoked when a notification 
 
 `void`
 
-#AddUpdateRequestListener
+```
+/// Invoked when a updatePeers request is sent in one of the subscribed rooms.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onUserChangeRoomProperty(RoomData roomData, string sender, Dictionary<string,object> properties);
+```
+###AddUpdateRequestListener
 ```
     public void AddUpdateRequestListener(UpdateRequestListener listener)
 ```
@@ -740,7 +864,15 @@ add your listener object on which callbacks will be invoked when a response for 
 
 `void`
 
-#AddChatRequestListener
+```
+/// Invoked when a response for sendUpdatePeers is received. Result of the
+        /// operation is passed as an argument of value WarpResponseResultCode.
+        /// </summary>
+        /// <param name="result"></param>
+         void onSendUpdateDone(byte result);
+```
+
+###AddChatRequestListener
 ```
     public void AddChatRequestListener(ChatRequestListenerlistener listener)
 ```
