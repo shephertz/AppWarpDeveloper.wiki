@@ -554,4 +554,5 @@ add your listener object on which callbacks will be invoked when a response from
         public  const byte BAD_REQUEST = 4;
         public  const byte UNKNOWN_ERROR = 5;
         public  const byte CONNECTION_ERR = 6;
+        public  const byte RESULT_SIZE_ERROR = 7;
 ```
