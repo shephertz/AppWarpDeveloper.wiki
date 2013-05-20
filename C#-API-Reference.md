@@ -409,22 +409,33 @@ add your listener object on which callbacks will be invoked when a notification 
 
 `void`
 
-###AddUpdateRequestListener
+#AddUpdateRequestListener
 ```
-    /**
-     * Result of SendUpdatePeers request. The result value maps to a WarpResponseResultCode
-     * @param result
-     */
-    public void onSendUpdateDone(byte result);
+    public void AddUpdateRequestListener(UpdateRequestListener listener);
 ```
-###AddChatRequestListener
+add your listener object on which callbacks will be invoked when a response for SendUpdatePeers is received. Result of the operation is passed as an argument of value WarpResponseResultCode.
+
+**Parameters**
+
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
+
+#AddChatRequestListener
 ```
-    /**
-     * Result of SendChat request. The result value maps to a WarpResponseResultCode
-     * @param result
-     */
-    public void onSendChatDone(byte result);
+    public void AddChatRequestListener(ChatRequestListenerlistener listener);
 ```
+add your listener object on which callbacks will be invoked when a response for SendChat is received. Result of the operation is passed as an argument of value WarpResponseResultCode.
+
+**Parameters**
+
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
 
 ## WarpClient Events
 * [AllRoomsEvent] (C%23-API-Reference#allroomsevent)
@@ -639,22 +650,33 @@ add your listener object on which callbacks will be invoked when a notification 
 
 `void`
 
-###AddUpdateRequestListener
+#AddUpdateRequestListener
 ```
-    /**
-     * Result of SendUpdatePeers request. The result value maps to a WarpResponseResultCode
-     * @param result
-     */
-    public void onSendUpdateDone(byte result);
+    public void AddUpdateRequestListener(UpdateRequestListener listener);
 ```
-###AddChatRequestListener
+add your listener object on which callbacks will be invoked when a response for SendUpdatePeers is received. Result of the operation is passed as an argument of value WarpResponseResultCode.
+
+**Parameters**
+
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
+
+#AddChatRequestListener
 ```
-    /**
-     * Result of SendChat request. The result value maps to a WarpResponseResultCode
-     * @param result
-     */
-    public void onSendChatDone(byte result);
+    public void AddChatRequestListener(ChatRequestListenerlistener listener);
 ```
+add your listener object on which callbacks will be invoked when a response for SendChat is received. Result of the operation is passed as an argument of value WarpResponseResultCode.
+
+**Parameters**
+
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
 
 ## WarpClient Event Result Codes
 ```csharp
