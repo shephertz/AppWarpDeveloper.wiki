@@ -661,7 +661,7 @@ RoomData[] roomData
         /// Invoked when a response for Connect request is received.
         /// <param name="eventObj"></param>
         void onConnectDone(ConnectEvent eventObj);
-         // Invoked when a response for Disconnect request is received.
+        /// Invoked when a response for Disconnect request is received.
         /// <param name="eventObj"></param>
         void onDisconnectDone(ConnectEvent eventObj);
 ```
