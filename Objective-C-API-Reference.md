@@ -1,5 +1,9 @@
-**The individual methods available from WarpClient have been explained below.**
+* [**WarpClient APIs**](Objective-C-API-Reference#warpclient-apis)
+* [**WarpClient Events**](Objective-C-API-Reference#warpclient-events)
+* [**WarpClient Listeners**](Objective-C-API-Reference#warpclient-listeners)
+* [**WarpClient Event Result Codes**](Objective-C-API-Reference#warpclient-event-result-codes)
 
+## WarpClient APIs
 * [initWarp](Objective-C-API-Reference#initwarp)
 * [connectWithUserName](Objective-C-API-Reference#connectwithusername)
 * [disconnect](Objective-C-API-Reference#disconnect)
@@ -400,3 +404,129 @@ add your listener object on which callbacks will be invoked when a response from
 **Returns**
 
 `void`
+
+
+## WarpClient Events
+* [AllRoomsEvent](Objective-C-API-Reference#allroomsevent)
+* [AllUsersEvent](Objective-C-API-Reference#allusersevent)
+* [ChatEvent](Objective-C-API-Reference#chatevent)
+* [ConnectEvent](Objective-C-API-Reference#connectevent)
+* [LiveRoomInfoEvent](Objective-C-API-Reference#liveroominfoevent)
+* [LiveUserInfoEvent](Objective-C-API-Reference#liveuserinfoevent)
+* [LobbyData](Objective-C-API-Reference#lobbydata)
+* [LobbyEvent](Objective-C-API-Reference#lobbyevent)
+* [RoomEvent](Objective-C-API-Reference#roomevent)
+* [RoomData](Objective-C-API-Reference#roomdata)
+* [UpdateEvent](Objective-C-API-Reference#updateevent)
+
+
+###AllRoomsEvent
+
+This event is raised in response to the getAllRooms request. It is passed in the registered ZoneRequestListener's onGetAllRoomsDone request. It exposes the following properties
+
+```
+Byte result
+NSMutableArray *roomIds
+```
+
+###AllUsersEvent
+
+This event is raised in response to the getOnlineUsers request. It is passed in the registered ZoneRequestListener's onGetOnlineUsersDone method. It exposes the following properties
+
+```
+Byte result
+NSMutableArray* roomIds
+```
+
+Represents an array of usernames for all the online users if the request is successful.
+
+###ChatEvent
+
+This event is raised when a chat notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onChatReceived method. It exposes the following properties
+
+```
+NSString* message
+NSString* sender
+NSString* locationId
+bool isLocationLobby
+```
+
+###ConnectEvent
+
+This event is raised in response to a connectWithUsername request. It is passed in the registered ConnectionRequestListener's onConnectDone method. It exposes the following properties
+
+```
+Byte result
+```
+
+###LiveRoomInfoEvent
+
+This event is raised in response to the getLiveRoomInfo or getLiveLobbyInfo request. It is passed in the registered RoomRequestListener's onGetLiveRoomInfoDone method and in the LobbyRequestListener's onGetLiveLobbyInfoDone method. It exposes the following properties
+
+```
+NSMutableArray* joinedUsers
+NSString* customData
+Byte result
+```
+
+###LiveUserInfoEvent
+
+This event is raised in response to the getLiveUserInfo request. It is passed in the registered ZoneRequestListener's onGetLiverUserInfo request method. It exposes the following properties
+
+```
+Byte result
+NSString* locationId
+NSString* name
+NSString* customData
+bool isLocationLobby
+```
+
+###LobbyData
+
+This represents a construct for holding lobby information. It exposes the following properties
+
+```
+NSString* roomId
+NSString* owner
+int maxUsers
+NSString* name
+bool isPrimary
+```
+
+###LobbyEvent
+
+This event is raised in response to requests for join/leave/subscribe/unsubscribe lobby. It is passed in the corresponding methods of the registered LobbyRequestListener. It exposes the following properties.
+
+```
+LobbyData* data
+Byte result
+```
+
+###RoomData
+
+This represents a construct for holding room information. It exposes the following properties
+
+```
+NSString* roomId
+NSString* owner
+int maxUsers
+NSString* name
+```
+
+###RoomEvent
+
+This event is raised in response to requests for join/leave/subscribe/unsubscribe room. It is passed in the corresponding methods of the registered RoomRequestListener. It exposes the following properties.
+
+```
+RoomData* data
+Byte result
+```
+
+###UpdateEvent
+
+This event is raised when a updatePeers notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onUpdatePeersReceived method. It exposes the following properties
+
+```
+NSData* update
+bool isUDP
+```
