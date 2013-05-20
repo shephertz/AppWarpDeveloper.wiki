@@ -530,3 +530,218 @@ This event is raised when a updatePeers notification is received from a subscrib
 NSData* update
 bool isUDP
 ```
+
+## WarpClient Listeners
+* [ConnectionRequestListener](Objective-C-API-Reference#connectionrequestlistener)
+* [RoomRequestListener](Objective-C-API-Reference#roomrequestlistener)
+* [ZoneRequestListener](Objective-C-API-Reference#zonerequestlistener)
+* [LobbyRequestListener](Objective-C-API-Reference#lobbyrequestlistener)
+* [UpdateRequestListener](Objective-C-API-Reference#updaterequestlistener)
+* [ChatRequestListener](Objective-C-API-Reference#chatrequestlistener)
+* [NotifyListener](Objective-C-API-Reference#notifylistener)
+
+###ConnectionRequestListener
+```
+    /**
+     * Invoked in response to a connect request.
+     * @param event
+     */
+    -(void)onConnectDone:(ConnectEvent*) event;
+
+    /**
+     * Invoked in response to a disconnect request.
+     * @param event
+     */
+    -(void)onDisconnectDone:(ConnectEvent*) event;
+
+```
+
+###RoomRequestListener
+```
+   /**
+    * Invoked in response to a subscribeRoom request.
+    * @param event
+    */
+   -(void)onSubscribeRoomDone:(RoomEvent*)roomEvent;
+  /**
+   * Invoked in response to a UnSubscribeRoom request.
+   * @param event
+   */
+  -(void)onUnSubscribeRoomDone:(RoomEvent*)roomEvent;
+  /**
+   * Invoked in response to a joinRoom request.
+   * @param event
+   */
+  -(void)onJoinRoomDone:(RoomEvent*)roomEvent;
+  /**
+   * Invoked in response to a leaveRoom request.
+   * @param event
+   */
+  -(void)onLeaveRoomDone:(RoomEvent*)roomEvent;
+  /**
+   * Invoked in response to a getLiveRoomInfo request.
+   * @param event
+   */
+  -(void)onGetLiveRoomInfoDone:(LiveRoomInfoEvent*)event;
+  /**
+   * Invoked in response to a setCustomRoomData request.
+   * @param event
+   */
+  -(void)onSetCustomRoomDataDone:(LiveRoomInfoEvent*)event;
+  /* TODO Added by saurav for match making
+   * Invoked in response to add property to any room
+   */
+  -(void)onUpdatePropertyDone:(LiveRoomInfoEvent*)event;
+```
+
+###ZoneRequestListener
+```
+    /**
+     * Invoked in response to a deleteRoom request.
+     * @param event
+     */
+     -(void)onDeleteRoomDone:(RoomEvent*)roomEvent;
+    /**
+     * Invoked in response to a getAllRooms request.
+     * @param event
+     */
+    -(void)onGetAllRoomsDone:(AllRoomsEvent*)event;
+    /**
+     * Invoked in response to a createRoom request.
+     * @param event
+     */
+    -(void)onCreateRoomDone:(RoomEvent*)roomEvent;
+    /**
+     * Invoked in response to a getOnlineUsers request.
+     * @param event
+     */
+    -(void)onGetOnlineUsersDone:(AllUsersEvent*)event;
+    /**
+     * Invoked in response to a getLiveUserInfo request.
+     * @param event
+     */
+    -(void)onGetLiveUserInfoDone:(LiveUserInfoEvent*)event;
+    /**
+     * Invoked in response to a setCustomRoomData request.
+     * @param event
+     */
+    -(void)onSetCustomUserDataDone:(LiveUserInfoEvent*)event;
+    
+     /**
+     * Invoked in response to a getMatchMaking Rooms request.
+     * @param event
+     */
+    -(void)onGetMatchedRoomsDone:(MatchedRoomsEvent*)event;
+```
+
+###LobbyRequestListener
+```
+    /**
+     * Invoked in response to a joinLobby request.
+     * @param event
+     */
+    -(void)onJoinLobbyDone:(LobbyEvent*)lobbyEvent;
+    /**
+     * Invoked in response to a leaveLobby request.
+     * @param event
+     */
+    -(void)onLeaveLobbyDone:(LobbyEvent*)lobbyEvent;
+    /**
+     * Invoked in response to a subscribeLobby request.
+     * @param event
+     */
+    -(void)onSubscribeLobbyDone:(LobbyEvent*)lobbyEvent;
+    /**
+     * Invoked in response to a UnSubscribeLobby request.
+     * @param event
+     */
+    -(void)onUnSubscribeLobbyDone:(LobbyEvent*)lobbyEvent;
+    /**
+     * Invoked in response to a getLiveLobbyInfo request.
+     * @param event
+     */
+    -(void)onGetLiveLobbyInfoDone:(LiveRoomInfoEvent*)event;
+```
+
+###UpdateRequestListener
+```
+    /**
+     * Result of SendUpdatePeers request. The result value maps to a WarpResponseResultCode
+     * @param result
+     */
+    -(void)onSendUpdatePeersDone:(Byte)result;
+```
+
+###ChatRequestListener
+```
+    /**
+     * Result of SendChat request. The result value maps to a WarpResponseResultCode
+     * @param result
+     */
+    -(void)onSendChatDone:(Byte)result;
+```
+
+###NotifyListener
+```
+    /**
+     * Invoked when a room is created. Lobby subscribers will receive this.
+     * @param event
+     */
+    -(void)onRoomCreated:(RoomData*)roomData;
+    /**
+     * Invoked when a room is deleted. Lobby subscribers will receive this.
+     * @param event
+     */
+    -(void)onRoomDestroyed:(RoomData*)roomData;
+    /**
+     * Invoked when a user leaves a room. Lobby and the concerned room subscribers 
+     * will receive this.
+     * @param event
+     * @param username
+     */
+    -(void)onUserLeftRoom:(RoomData*)roomData username:(NSString*)username;
+    /**
+     * Invoked when a user joins a room. Lobby and the concerned room subscribers 
+     * will receive this.
+     * @param event
+     * @param username
+     */
+    -(void)onUserJoinedRoom:(RoomData*)roomData username:(NSString*)username;
+
+    /**
+     * Invoked when a user leaves a lobby. Lobby subscribers will receive this.
+     * @param event
+     * @param username
+     */
+    -(void)onUserLeftLobby:(LobbyData*)lobbyData username:(NSString*)username;
+    /**
+     * Invoked when a user joins a lobby. Lobby subscribers will receive this.
+     * @param event
+     * @param username
+     */
+    -(void)onUserJoinedLobby:(LobbyData*)lobbyData username:(NSString*)username;   
+    
+    /**
+     * Invoked when a joined user sends a chat. Rooms subscribers will receive this.
+     * @param event
+     */
+    -(void)onChatReceived:(ChatEvent*)chatEvent;
+    /**
+     * Invoked when a joined user sends a updatePeers request. Rooms subscribers 
+     * will receive this.
+     * @param event
+     */
+    -(void)onUpdatePeersReceived:(UpdateEvent*)updateEvent;
+    
+```
+
+## WarpClient Event Result Codes
+```
+    static const Byte SUCCESS = 0;    
+    static const Byte AUTH_ERROR = 1;    
+    static const Byte RESOURCE_NOT_FOUND = 2;    
+    static const Byte RESOURCE_MOVED = 3;     
+    static const Byte BAD_REQUEST = 4;
+    static const Byte CONNECTION_ERR = 5;
+    static const Byte UNKNOWN_ERROR = 6;
+```
