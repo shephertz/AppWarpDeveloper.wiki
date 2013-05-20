@@ -12,6 +12,8 @@
 * [SubscribeLobby](C%23-API-Reference#subscribelobby)
 * [UnSubscribeLobby](C%23-API-Reference#unsubscribelobby)
 * [JoinRoom](C%23-API-Reference#joinroom)
+* [JoinRoomWithNUser](C%23-API-Reference#joinroomwithnuser)
+* [JoinRoomWithProperties](C%23-API-Reference#joinroomwithproperties)
 * [LeaveRoom](C%23-API-Reference#leaveroom)
 * [CreateRoom](C%23-API-Reference#createroom)
 * [DeleteRoom](C%23-API-Reference#deleteroom)
@@ -24,7 +26,10 @@
 * [GetLiveLobbyInfo](C%23-API-Reference#getlivelobbyinfo)
 * [SetCustomUserData](C%23-API-Reference#setcustomuserdata)
 * [SetCustomRoomData](C%23-API-Reference#setcustomroomdata)
+* [UpdateRoomProperties](C%23-API-Reference#updateroomproperties)
 * [GetOnlineUsers](C%23-API-Reference#getonlineusers)
+* [GetRoomWithNUser](C%23-API-Reference#getroomwithnuser)
+* [GetRoomWithProperties](C%23-API-Reference#getroomwithproperties)
 * [GetAllRooms](C%23-API-Reference#getallrooms)
 * [AddConnectionRequestListener](C%23-API-Reference#addconnectionrequestlistener)
 * [AddRoomRequestListener](C%23-API-Reference#addroomrequestlistener)
@@ -136,6 +141,34 @@ Sends a join room request to the server. Result of the request is provided in th
 **Parameters**
 
 `roomId - Id of the room to be joined`
+
+**Returns**
+
+`void`
+
+#JoinRoomWithNUser
+```
+    public void JoinRoomWithNUser(int userCount)
+```
+Sends a join room match making request to the server.Result of the request is provided in the onJoinRoomDone callback of the RoomListener.  
+
+**Parameters**
+
+`userCount- No of users in room`
+
+**Returns**
+
+`void`
+
+#JoinRoomWithProperties
+```
+    public void JoinRoomWithProperties(Dictionary<String, Object> tableProperties)
+```
+Sends a join room match making request to the server.Result of the request is provided in the onJoinRoomDone callback of the RoomListener.  
+
+**Parameters**
+
+`tableProperties- properties of the room to be joined`
 
 **Returns**
 
@@ -315,6 +348,23 @@ customRoomData - custom data that will be set for the room
 
 `void`
 
+#UpdateRoomProperties
+```
+    public void UpdateRoomProperties(String roomID, Dictionary<String, Object> tableProperties, List<string> removeList)
+```
+Updates the properties associated with the given room on the server.Result is provided in the onUpdatePropertyDone callback of the RoomListener. 
+
+**Parameters**
+
+```
+roomId - Id of the room
+tableProperties- Properties of the room
+```
+
+**Returns**
+
+`void`
+
 #GetOnlineUsers
 ```
     public void GetOnlineUsers()
@@ -334,6 +384,32 @@ Retrieves usernames of all the users Connected to the server. Result is provided
 Retrieves room ids of all the live rooms on the server. Result is provided in the onGetAllRoomsDone callback of the ZoneListener.
 
 **Parameters**
+
+**Returns**
+
+`void`
+
+#GetRoomWithNUser
+```
+    public void GetRoomWithNUser(int userCount)
+```
+Retrieves information of the room that contain n user in it from the server.Result is provided in the onGetMatchedRoomsDone callback of the ZoneListener.
+
+**Parameters**
+``userCount - No of user in room``
+
+**Returns**
+
+`void`
+
+#GetRoomWithProperties
+```
+    public void GetRoomWithProperties(Dictionary<String, Object> properties)
+```
+Retrieves information of the room that contain specific properties from the server.Result is provided in the onGetMatchedRoomsDone callback of the ZoneListener. 
+
+**Parameters**
+``properties- Properties of the room``
 
 **Returns**
 
