@@ -1,5 +1,8 @@
-**The individual methods available from WarpClient have been explained below.**
+* [**WarpClient Events**](Java-API-Reference#warpclient-events)
+* [**WarpClient Listeners**](Java-API-Reference#warpclient-listeners)
+* [**WarpClient Event Result Codes**](Java-API-Reference#warpclient-event-result-codes)
 
+## WarpClient APIs
 * [Initialize](C%23-API-Reference#initialize)
 * [Connect](C%23-API-Reference#connect)
 * [Disconnect](C%23-API-Reference#disconnect)
@@ -22,11 +25,7 @@
 * [SetCustomRoomData](C%23-API-Reference#setcustomroomdata)
 * [GetOnlineUsers](C%23-API-Reference#getonlineusers)
 * [GetAllRooms](C%23-API-Reference#getallrooms)
-* [AddZoneRequestListener](C%23-API-Reference#addzonerequestlistener)
-* [AddRoomRequestListener](C%23-API-Reference#addroomrequestlistener)
-* [AddLobbyRequestListener](C%23-API-Reference#addlobbyrequestlistener)
-* [AddNotificationListener](C%23-API-Reference#addnotificationlistener)
-* [AddConnectionRequestListener](C%23-API-Reference#addconnectionrequestlistener)
+
 
 #Initialize
 ```
@@ -331,6 +330,149 @@ Retrieves room ids of all the live rooms on the server. Result is provided in th
 **Returns**
 
 `void`
+
+
+
+
+## WarpClient Events
+* [AllRoomsEvent] (C%23-API-Reference#allroomsevent)
+* [AllUsersEvent](C%23-API-Reference#allusersevent)
+* [ChatEvent](C%23-API-Reference#chatevent)
+* [ConnectEvent](C%23-API-Reference#connectevent)
+* [LiveRoomInfoEvent](C%23-API-Reference#liveroominfoevent)
+* [LiveUserInfoEvent](C%23-API-Reference#liveuserinfoevent)
+* [LobbyData](C%23-API-Reference#lobbydata)
+* [LobbyEvent](C%23-API-Reference#lobbyevent)
+* [RoomEvent](C%23-API-Reference#roomevent)
+* [RoomData](C%23-API-Reference#roomdata)
+* [UpdateEvent](C%23-API-Reference#updateevent)
+
+###AllRoomsEvent
+
+This event is raised in response to the getAllRooms request. It is passed in the registered ZoneRequestListener's onGetAllRoomsDone request. It exposes the following properties
+
+```
+byte result
+String[] roomIds
+```
+
+###AllUsersEvent
+
+This event is raised in response to the getOnlineUsers request. It is passed in the registered ZoneRequestListener's onGetOnlineUsersDone method. It exposes the following properties
+
+```
+byte result
+String[] userNames
+```
+
+Represents an array of usernames for all the online users if the request is successful.
+
+###ChatEvent
+
+This event is raised when a chat notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onChatReceived method. It exposes the following properties
+
+```
+String message
+String sender
+String locationId
+boolean isLocationLobby
+```
+
+###ConnectEvent
+
+This event is raised in response to a connectWithUsername request. It is passed in the registered ConnectionRequestListener's onConnectDone method. It exposes the following properties
+
+```
+byte result
+```
+
+###LiveRoomInfoEvent
+
+This event is raised in response to the getLiveRoomInfo or getLiveLobbyInfo request. It is passed in the registered RoomRequestListener's onGetLiveRoomInfoDone method and in the LobbyRequestListener's onGetLiveLobbyInfoDone method. It exposes the following properties
+
+```
+String[] joinedUsers
+String customData
+Hashtable<String,Object> properties
+```
+
+###LiveUserInfoEvent
+
+This event is raised in response to the getLiveUserInfo request. It is passed in the registered ZoneRequestListener's onGetLiverUserInfo request method. It exposes the following properties
+
+```
+byte result
+String locationId
+name
+String customData
+boolean isLocationLobby
+```
+
+###LobbyData
+
+This represents a construct for holding lobby information. It exposes the following properties
+
+```
+String roomId
+String owner
+int maxUsers
+String name
+boolean isPrimary
+```
+
+###LobbyEvent
+
+This event is raised in response to requests for join/leave/subscribe/unsubscribe lobby. It is passed in the corresponding methods of the registered LobbyRequestListener. It exposes the following properties.
+
+```
+LobbyData data
+byte result
+```
+
+###RoomData
+
+This represents a construct for holding room information. It exposes the following properties
+
+```
+String roomId
+String owner
+int maxUsers
+String name
+```
+
+###RoomEvent
+
+This event is raised in response to requests for join/leave/subscribe/unsubscribe room. It is passed in the corresponding methods of the registered RoomRequestListener. It exposes the following properties.
+
+```
+RoomData data
+byte result
+```
+
+###UpdateEvent
+
+This event is raised when a updatePeers notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onUpdatePeersReceived method. It exposes the following properties
+
+```
+byte[] update
+boolean isUDP
+```
+
+###MatchedRoomEvent
+
+This event is raised in response to requests for matchmaking request(getRoomwithNUsers/getRoomWithProperties). It is passed in the corresponding methods of the registered ZoneRequestListener. It exposes the following properties.
+
+```
+byte[] result
+RoomData[] roomData
+```
+
+## WarpClient Listeners
+* [AddConnectionRequestListener](C%23-API-Reference#addconnectionrequestlistener)
+* [AddRoomRequestListener](C%23-API-Reference#addroomrequestlistener)
+* [AddZoneRequestListener](C%23-API-Reference#addzonerequestlistener)
+* [AddLobbyRequestListener](C%23-API-Reference#addlobbyrequestlistener)
+* [AddNotificationListener](C%23-API-Reference#addnotificationlistener)
 
 #AddZoneRequestListener
 ```
