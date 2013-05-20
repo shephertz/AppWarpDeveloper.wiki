@@ -12,6 +12,8 @@
 * [subscribeLobby](Java-API-Reference#subscribelobby)
 * [unsubscribeLobby](Java-API-Reference#unsubscribelobby)
 * [joinRoom](Java-API-Reference#joinroom)
+* [joinRoomWithNUser](Java-API-Reference#joinRoomWithNUser)
+* [joinRoomWithProperties](Java-API-Reference#joinRoomWithProperties)
 * [leaveRoom](Java-API-Reference#leaveroom)
 * [createRoom](Java-API-Reference#createroom)
 * [deleteRoom](Java-API-Reference#deleteroom)
@@ -132,6 +134,34 @@ Sends a join room request to the server. Result of the request is provided in th
 **Parameters**
 
 `roomId - Id of the room to be joined`
+
+**Returns**
+
+`void`
+
+###joinRoomWithNUser
+```javascript
+    public void joinRoomWithNUser(int userCount)
+```
+Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
+
+**Parameters**
+
+`userCount- number of users in room to be joined`
+
+**Returns**
+
+`void`
+
+###joinRoomWithProperties
+```javascript
+    public void joinRoomWithProperties(Hashtable<String,Object> tableProperties)
+```
+Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
+
+**Parameters**
+
+`tableProperties- properties of the room to be joined`
 
 **Returns**
 
