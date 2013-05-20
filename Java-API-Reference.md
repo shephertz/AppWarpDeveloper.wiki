@@ -26,6 +26,7 @@
 * [getLiveLobbyInfo](Java-API-Reference#getlivelobbyinfo)
 * [setCustomUserData](Java-API-Reference#setcustomuserdata)
 * [setCustomRoomData](Java-API-Reference#setcustomroomdata)
+* [updateRoomProperties](Java-API-Reference#updateroomproperties)
 * [getOnlineUsers](Java-API-Reference#getonlineusers)
 * [getAllRooms](Java-API-Reference#getallrooms)
 * [addZoneRequestListener](Java-API-Reference#addzonerequestlistener)
@@ -338,6 +339,24 @@ Updates the custom data associated with the given room on the server. Result is 
 ```
 roomId - Id of the room
 customRoomData - custom data that will be set for the room
+```
+
+**Returns**
+
+`void`
+
+###updateRoomProperties
+```javascript
+   public void updateRoomProperties(String roomID, Hashtable<String,Object> tableProperties, String[] removeArray)
+```
+Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the RoomListener.
+
+**Parameters**
+
+```
+roomId - Id of the room
+tableProperties - properties that will be set for the room
+removeArray - properties that will be removed for the room
 ```
 
 **Returns**
