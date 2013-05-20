@@ -658,7 +658,7 @@ RoomData[] roomData
 
 ###ConnectionRequestListener
 ```
-/// Invoked when a response for Connect request is received.
+        /// Invoked when a response for Connect request is received.
         /// <param name="eventObj"></param>
         void onConnectDone(ConnectEvent eventObj);
          // Invoked when a response for Disconnect request is received.
@@ -668,8 +668,8 @@ RoomData[] roomData
 
 ###RoomRequestListener
 ```
-/// Invoked when the response for subscribeRoom request is received.
-        // <param name="eventObj"></param>
+        /// Invoked when the response for subscribeRoom request is received.
+        /// <param name="eventObj"></param>
         void onSubscribeRoomDone(RoomEvent eventObj);
         /// Invoked when the response for unsubscribeRoom request is received.
         /// <param name="eventObj"></param>
@@ -693,19 +693,16 @@ RoomData[] roomData
 
 ###ZoneRequestListener
 ```
-/// Invoked when a response for DeleteRoom request is receieved.
+        /// Invoked when a response for DeleteRoom request is receieved.
         /// <param name="eventObj"></param>
         void onDeleteRoomDone(RoomEvent eventObj);
-
         /// Invoked when a response for GetAllRooms request is receieved.
         /// <param name="eventObj"></param>
         void onGetAllRoomsDone(AllRoomsEvent eventObj);
-    
         /// Invoked when a response for CreateRoom request is receieved.
         /// <param name="eventObj"></param>
         void onCreateRoomDone(RoomEvent eventObj);
         /// Invoked when a response for GetOnlineUsers request is receieved.
-        
         /// <param name="eventObj"></param>
         void onGetOnlineUsersDone(AllUsersEvent eventObj);
         /// <summary>
@@ -715,7 +712,6 @@ RoomData[] roomData
         /// Invoked when a response for SetCustomUserData request is receieved.
         /// <param name="eventObj"></param>
         void onSetCustomUserDataDone(LiveUserInfoEvent eventObj);
-
         /// Invoked when a response from GetRoomWithNUser and GetRoomWithProperties 
         /// <param name="matchedRoomsEvent"></param>
         void onGetMatchedRoomsDone(MatchedRoomsEvent matchedRoomsEvent);
@@ -723,22 +719,18 @@ RoomData[] roomData
 
 ###LobbyRequestListener
 ```
-/// Invoked when the response for joinLobby request is received.
-         /// <param name="eventObj"></param>
+        /// Invoked when the response for joinLobby request is received.
+        /// <param name="eventObj"></param>
         void onJoinLobbyDone(LobbyEvent eventObj);
        /// Invoked when the response for leaveLobby request is received.
-       
        /// <param name="eventObj"></param>
         void onLeaveLobbyDone(LobbyEvent eventObj);
        /// Invoked when the response for subscribeLobby request is received.
-       
        /// <param name="eventObj"></param>
         void onSubscribeLobbyDone(LobbyEvent eventObj);
        /// Invoked when the response for unsubscribeLobby request is received.
-       
        /// <param name="eventObj"></param>
         void onUnSubscribeLobbyDone(LobbyEvent eventObj);
-
         /// Invoked when the response for GetLiveLobbyInfo request is received.
         /// <param name="eventObj"></param>
         void onGetLiveLobbyInfoDone(LiveRoomInfoEvent eventObj);
@@ -746,13 +738,13 @@ RoomData[] roomData
 
 ###NotificationListener
 ```
-/// Invoked when a updatePeers request is sent in one of the subscribed rooms.
+        /// Invoked when a updatePeers request is sent in one of the subscribed rooms.
         /// <param name="eventObj"></param>
         void onUserChangeRoomProperty(RoomData roomData, string sender, Dictionary<string,object> properties);
 ```
 ###UpdateRequestListener
 ```
-/// Invoked when a response for sendUpdatePeers is received. Result of the
+        /// Invoked when a response for sendUpdatePeers is received. Result of the
         /// operation is passed as an argument of value WarpResponseResultCode.
         /// <param name="result"></param>
          void onSendUpdateDone(byte result);
@@ -760,7 +752,7 @@ RoomData[] roomData
 
 ###ChatRequestListener
 ```
-/// Invoked when a response for sendChat is received. Result of the
+        /// Invoked when a response for sendChat is received. Result of the
         /// operation is passed as an argument of value WarpResponseResultCode.
         /// <param name="result"></param>
          void onSendChatDone(byte result);         
