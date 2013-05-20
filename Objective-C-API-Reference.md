@@ -588,7 +588,7 @@ bool isUDP
    * @param event
    */
   -(void)onSetCustomRoomDataDone:(LiveRoomInfoEvent*)event;
-  /* TODO Added by saurav for match making
+  /* TODO for match making
    * Invoked in response to add property to any room
    */
   -(void)onUpdatePropertyDone:(LiveRoomInfoEvent*)event;
