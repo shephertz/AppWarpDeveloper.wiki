@@ -754,6 +754,14 @@ add your listener object on which callbacks will be invoked when a response for 
 
 `void`
 
+```
+/// Invoked when a response for sendChat is received. Result of the
+        /// operation is passed as an argument of value WarpResponseResultCode.
+        /// </summary>
+        /// <param name="result"></param>
+         void onSendChatDone(byte result);         
+```
+
 ## WarpClient Event Result Codes
 ```csharp
         public  const byte SUCCESS = 0;
