@@ -826,3 +826,25 @@ RoomData[] roomData
     public static final byte UNKNOWN_ERROR = 6;
     public static final byte RESULT_SIZE_ERROR = 7;
 ```
+
+**SUCCESS**
+The request was successfully received and processed by the server.
+
+**AUTH_ERROR**
+The session id sent in the request was incorrect. This can happen if the client connects without 
+initializing with the correct keys.
+
+**RESOURCE_NOT_FOUND**
+The resource for which the request was intended is not known to the server. For example a bad room id is given to a joinRoom request.
+
+**RESOURCE_MOVED**
+The resource for which the request was intended to has moved to a state where it can't process the request. For example, if a client sends a chat or updatePeers message and the connected user is not present in any room.
+
+**UNKNOWN_ERROR**
+This is an unexpected error. Retrying the request is recommended if this happens.
+
+**BAD_REQUEST**
+This occurs if the parameters passed to the request are invalid. For example if null or empty string is passed in the roomId parameter of a joinRoom request.
+
+**CONNECTION_ERR**
+This occurs if the underlying TCP connection with AppWarp cloud service got broken. The client will need to reconnect to the service and retry the operation. 
