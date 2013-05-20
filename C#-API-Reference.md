@@ -411,7 +411,7 @@ add your listener object on which callbacks will be invoked when a notification 
 
 #AddUpdateRequestListener
 ```
-    public void AddUpdateRequestListener(UpdateRequestListener listener);
+    public void AddUpdateRequestListener(UpdateRequestListener listener)
 ```
 add your listener object on which callbacks will be invoked when a response for SendUpdatePeers is received. Result of the operation is passed as an argument of value WarpResponseResultCode.
 
@@ -425,7 +425,7 @@ add your listener object on which callbacks will be invoked when a response for 
 
 #AddChatRequestListener
 ```
-    public void AddChatRequestListener(ChatRequestListenerlistener listener);
+    public void AddChatRequestListener(ChatRequestListenerlistener listener)
 ```
 add your listener object on which callbacks will be invoked when a response for SendChat is received. Result of the operation is passed as an argument of value WarpResponseResultCode.
 
