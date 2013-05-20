@@ -28,6 +28,8 @@
 * [updateRoomProperties](Java-API-Reference#updateroomproperties)
 * [getOnlineUsers](Java-API-Reference#getonlineusers)
 * [getAllRooms](Java-API-Reference#getallrooms)
+* [getRoomWithNUser](Java-API-Reference#getroomwithnuser)
+* [getRoomWithProperties](Java-API-Reference#getroomwithproperties)
 * [addZoneRequestListener](Java-API-Reference#addzonerequestlistener)
 * [addRoomRequestListener](Java-API-Reference#addroomrequestlistener)
 * [addLobbyRequestListener](Java-API-Reference#addlobbyrequestlistener)
@@ -364,6 +366,36 @@ Retrieves usernames of all the users connected to the server. Result is provided
 Retrieves room ids of all the live rooms on the server. Result is provided in the onGetAllRoomsDone callback of the ZoneListener.
 
 **Parameters**
+
+**Returns**
+
+`void`
+
+###getRoomWithNUser
+```javascript
+    public void getRoomWithNUser(int userCount)
+```
+Retrieves information of the room that contain n user in it from the server. Result is
+provided in the onGetLiveRoomInfo callback of the RoomListener.
+
+**Parameters**
+
+`userCount- number of users in room to be joined`
+
+**Returns**
+
+`void`
+
+###getRoomWithProperties
+```javascript
+    public void getRoomWithProperties(Hashtable<String,Object> properties)
+```
+Retrieves information of the room that contain specific properties from the server. Result is
+provided in the onGetLiveRoomInfo callback of the RoomListener.
+
+**Parameters**
+
+`properties- properties of the room to be joined`
 
 **Returns**
 
