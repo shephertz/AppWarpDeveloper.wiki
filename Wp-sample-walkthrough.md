@@ -40,5 +40,9 @@ MainPage.xaml
 
 1. It contains all Game logic like Game Initialization ,Game End ,Game Over and Winner Logic. Game is played on this page.
 
+**Basepage**
+
+1. It exposes dependency properties for all settings that can be used in data binding by all xaml pages.
+
 
 [View Source Code](https://github.com/shephertz/Tutorials_WP_7_8)
