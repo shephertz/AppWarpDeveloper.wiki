@@ -7,7 +7,7 @@ First of all we add a Windows Phone Application project. It adds App.xaml and Ma
 
 GlobalContext.cs
 
-1.  Keep a reference of the SDK singleton handy for later use.
+1.  It keeps a reference of the SDK singleton handy for later use.
 ```
 public class GlobalContext
     {
@@ -38,7 +38,7 @@ JoinPage.xaml
 1. This is Home page of Game.
 2. User click on Join Game on this page and settings related to game are updated.
 
-[Join Game Page](https://github.com/shephertz/Tutorials_WP_7_8/blob/master/TicTacToeAppWarp/Images/SampleWalk-Through/JoinGame.jpg)
+   [Join Game Page](https://github.com/shephertz/Tutorials_WP_7_8/blob/master/TicTacToeAppWarp/Images/SampleWalk-Through/JoinGame.jpg)
 
 3. It initializes the SDK with your applications credentials.
 ```
@@ -112,7 +112,7 @@ public class ConnectionListener : com.shephertz.app42.gaming.multiplayer.client.
     }
 ```
 6. After getting the success status of the Join Room operation in the onJoinRoomDone callback of the RoomReqListener we use SubscribeRoom method.
-7. After getting the success status of the SubscribeRoom operation in the onSubscribeRoomDone callback of the RoomReqListener we use GetLiveRoomInfo method. We get GetLiveRoomInfo's callback in same listener and decide if user is first or second after getting the No. of users in Room from callback info.
+7. After getting the success status of the SubscribeRoom operation in the onSubscribeRoomDone callback of the RoomReqListener we use GetLiveRoomInfo method. We get GetLiveRoomInfo's callback in same listener and decide if user is first or second after getting the No. of users in Room from callback info.Note: We have already creted a room from AppHq which is having Maximum No Of User = 2. We can create room according to our Game requirement.
 8. In the last we move to Game Page (MainPage.xaml).
 ```
 public class RoomReqListener : com.shephertz.app42.gaming.multiplayer.client.listener.RoomRequestListener
@@ -208,7 +208,49 @@ MainPage.xaml
 WarpClient.GetInstance().SendUpdatePeers(MoveMessage.buildMessageBytes(tapped, myPiece));
 ```
 MoveMessage is gameplay message class. Objects of this class represent actions of the user and are used to serialize/deserialize JSON exchanged between users in the room.
+```
+public class MoveMessage
+    {
+        public String sender;
+        public String TextBoxName;
+        public String piece;
+        public String type;
 
+        public static MoveMessage buildMessage(byte[] update)
+        {
+            JObject jsonObj = JObject.Parse(System.Text.Encoding.UTF8.GetString(update, 0, update.Length));
+            MoveMessage msg = new MoveMessage();
+            msg.sender = jsonObj["sender"].ToString();
+            msg.type = jsonObj["type"].ToString();
+            if(msg.type == "move")
+            {
+                msg.TextBoxName = jsonObj["TextBoxName"].ToString();
+                msg.piece = jsonObj["piece"].ToString();
+            }
+            return msg;
+        }
+
+        public static byte[] buildMessageBytes(TextBlock tb, String piece)
+        {
+            JObject moveObj = new JObject();
+            moveObj.Add("TextBoxName", tb.Name);
+            moveObj.Add("sender", GlobalContext.localUsername);
+            moveObj.Add("piece", piece);
+            moveObj.Add("type", "move");
+            return System.Text.Encoding.UTF8.GetBytes(moveObj.ToString());
+        }
+
+        public static byte[] buildNewGameMessageBytes()
+        {
+            JObject moveObj = new JObject();
+            moveObj.Add("sender", GlobalContext.localUsername);
+            moveObj.Add("type", "new");
+            return System.Text.Encoding.UTF8.GetBytes(moveObj.ToString());
+        }
+
+    }
+```
+[Game Over Scenario](https://github.com/shephertz/Tutorials_WP_7_8/blob/master/TicTacToeAppWarp/Images/SampleWalk-Through/GameOver.jpg)
 
 **BasePage**
 
