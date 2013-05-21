@@ -30,6 +30,7 @@ public class GlobalContext
     }
 ```
 
+
 **User Home Activity**
 
 JoinPage.xaml
@@ -37,7 +38,7 @@ JoinPage.xaml
 1. This is Home page of Game.
 2. User click on Join Game on this page and settings related to game are updated.
 
-![Join Game Page](https://github.com/shephertz/Tutorials_WP_7_8/blob/master/TicTacToeAppWarp/Images/SampleWalk-Through/JoinGame.jpg)
+[Join Game Page](https://github.com/shephertz/Tutorials_WP_7_8/blob/master/TicTacToeAppWarp/Images/SampleWalk-Through/JoinGame.jpg)
 
 3. It initializes the SDK with your applications credentials.
 ```
@@ -72,13 +73,129 @@ private void joinButton_Click(object sender, RoutedEventArgs e)
             }
         }
 ```
-5. In the last we move to Game Page (MainPage.xaml).
+5. After getting the success status of the Connect operation in the onConnectDone callback of the ConnectionListener we Join Room.
 ```
-internal void moveToPlayScreen()
+public class ConnectionListener : com.shephertz.app42.gaming.multiplayer.client.listener.ConnectionRequestListener
+    {
+        private JoinPage _page;
+
+        public ConnectionListener(JoinPage result)
         {
-            Dispatcher.BeginInvoke(() =>
-            NavigationService.Navigate(new Uri("/MainPage.xaml", UriKind.RelativeOrAbsolute)));
+            _page = result;
         }
+
+        public void onConnectDone(ConnectEvent eventObj)
+        {
+            if (eventObj.getResult() == WarpResponseResultCode.SUCCESS)
+            {
+                // Successfully connected to the server. Lets go ahead and join the room.
+                WarpClient.GetInstance().JoinRoom(GlobalContext.GameRoomId); 
+            }
+            else
+            {
+                _page.showResult("connection failed");
+            }
+
+        }
+
+        public void onDisconnectDone(ConnectEvent eventObj)
+        {
+            if (eventObj.getResult() == WarpResponseResultCode.SUCCESS)
+            {
+                _page.showResult("disconnection success");
+            }
+            else
+            {
+                _page.showResult("diconnection failed");
+            }
+        }
+    }
+```
+6. After getting the success status of the Join Room operation in the onJoinRoomDone callback of the RoomReqListener we use SubscribeRoom method.
+7. After getting the success status of the SubscribeRoom operation in the onSubscribeRoomDone callback of the RoomReqListener we use GetLiveRoomInfo method. We get GetLiveRoomInfo's callback in same listener and decide if user is first or second after getting the No. of users in Room from callback info.
+8. In the last we move to Game Page (MainPage.xaml).
+```
+public class RoomReqListener : com.shephertz.app42.gaming.multiplayer.client.listener.RoomRequestListener
+    {
+        private JoinPage _page;
+
+        public RoomReqListener(JoinPage page)
+        {
+            _page = page;
+        }
+
+        public void onSubscribeRoomDone(RoomEvent eventObj)
+        {
+            if (eventObj.getResult() == WarpResponseResultCode.SUCCESS)
+            {
+                WarpClient.GetInstance().GetLiveRoomInfo(GlobalContext.GameRoomId);
+
+            }
+        }
+
+        public void onUnSubscribeRoomDone(RoomEvent eventObj)
+        {
+            if (eventObj.getResult() == WarpResponseResultCode.SUCCESS)
+            {
+                _page.showResult("Yay! UnSubscribe room :)");
+            }
+        }
+
+        public void onJoinRoomDone(RoomEvent eventObj)
+        {
+            if (eventObj.getResult() == WarpResponseResultCode.SUCCESS)
+            {
+                WarpClient.GetInstance().SubscribeRoom(GlobalContext.GameRoomId);
+            }
+            else
+            {
+                Deployment.Current.Dispatcher.BeginInvoke(() =>
+                {
+                    MessageBox.Show("There are alredy 2 user wait for some time");
+                });
+            }
+        }
+
+        public void onLeaveRoomDone(RoomEvent eventObj)
+        {
+            if (eventObj.getResult() == WarpResponseResultCode.SUCCESS)
+            {
+                _page.showResult("Yay! Leave room :)");
+            }
+        }
+
+        public void onGetLiveRoomInfoDone(LiveRoomInfoEvent eventObj)
+        {
+            if (eventObj.getResult() == WarpResponseResultCode.SUCCESS && (eventObj.getJoinedUsers() != null))
+            {
+                if (eventObj.getJoinedUsers().Length == 1)
+                {
+
+                    GlobalContext.PlayerIsFirst = true;
+                }
+
+                else
+                {
+                    GlobalContext.PlayerIsFirst = false;
+                }
+
+                // navigate to game play screen
+                _page.moveToPlayScreen();
+
+            }            
+        }
+
+        public void onSetCustomRoomDataDone(LiveRoomInfoEvent eventObj)
+        {
+
+        }
+
+        public void onUpdatePropertyDone(LiveRoomInfoEvent lifeLiveRoomInfoEvent)
+        {
+
+        }
+
+    }
 ```
 
 **Game Activity**
@@ -86,6 +203,12 @@ internal void moveToPlayScreen()
 MainPage.xaml
 
 1. It contains all Game logic like Game Initialization ,Game End ,Game Over and Winner Of Game. Game is played on this page.
+2. When any player move by tapping a text block we use SendUpdatePeers method provided by Appwarp
+```
+WarpClient.GetInstance().SendUpdatePeers(MoveMessage.buildMessageBytes(tapped, myPiece));
+```
+MoveMessage is gameplay message class. Objects of this class represent actions of the user and are used to serialize/deserialize JSON exchanged between users in the room.
+
 
 **BasePage**
 
