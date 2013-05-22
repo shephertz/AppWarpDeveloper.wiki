@@ -497,7 +497,7 @@ add your listener object on which callbacks will be invoked when a response from
 * [RoomEvent](Objective-C-API-Reference#roomevent)
 * [RoomData](Objective-C-API-Reference#roomdata)
 * [UpdateEvent](Objective-C-API-Reference#updateevent)
-
+* [MatchedRoomEvent](Java-API-Reference#matchedroomevent)
 
 ###AllRoomsEvent
 
@@ -610,6 +610,15 @@ NSData* update
 bool isUDP
 ```
 
+###MatchedRoomEvent
+
+This event is raised in response to requests for matchmaking request(getRoomwithNUsers/getRoomWithProperties). It is passed in the corresponding methods of the registered ZoneRequestListener. It exposes the following properties.
+
+```
+Byte result
+NSArray *roomData
+```
+
 ## WarpClient Listeners
 * [ConnectionRequestListener](Objective-C-API-Reference#connectionrequestlistener)
 * [RoomRequestListener](Objective-C-API-Reference#roomrequestlistener)
@@ -667,8 +676,9 @@ bool isUDP
    * @param event
    */
   -(void)onSetCustomRoomDataDone:(LiveRoomInfoEvent*)event;
-  /* TODO for match making
+  /** 
    * Invoked in response to add property to any room
+   * @param event
    */
   -(void)onUpdatePropertyDone:(LiveRoomInfoEvent*)event;
 ```
