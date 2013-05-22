@@ -2,6 +2,7 @@
 
 Develop realtime multiplayer games on iOS using Cocos2D and AppWarp iOS SDK.
 
+*  [Introduction Blog Post](https://blogs.shephertz.com/2013/01/20/make-realtime-multiplayer-games-using-cocos2d/)
 *  [Getting your API Key and Secret Key](Using-AppHQ)
 *  [Basic Concepts](Basic-Concepts)
 *  [Using iOS SDK](Objective-C-Getting-Started)
