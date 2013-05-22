@@ -345,7 +345,9 @@ Retrieves room ids of all the live rooms on the server. Result is provided in th
 Retrieves information of the room that contain n user in it on the server. Result is provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 
 **Parameters**
-
+```
+userCount - number of users in room to be joined.
+```
 **Returns**
 
 `void`
@@ -357,19 +359,25 @@ Retrieves information of the room that contain n user in it on the server. Resul
 Retrieves information of the room that contain that contain specific properties on the server. Result is provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 
 **Parameters**
-
+```
+properties - properties of the room to be joined.
+```
 **Returns**
 
 `void`
 
 #updateRoom
 ```
-    -(void)updateRoom:(NSString *)roomID  addProperties:(NSDictionary*)propertiesDict removeProperties:(NSArray*)propertiesKeyArray
+    -(void)updateRoom:(NSString *)roomID  addProperties:(NSDictionary*)properties removeProperties:(NSArray*)propertiesKeyArray
 ```
 Sends a update room properties request to the server. Result is provided in the onUpdatePropertyDone callback of the RoomListener.
 
 **Parameters**
-
+```
+roomId - Id of the room
+properties - properties that will be set for the room
+propertiesKeyArray - properties that will be removed for the room
+```
 **Returns**
 
 `void`
