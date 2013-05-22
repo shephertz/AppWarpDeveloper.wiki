@@ -12,6 +12,8 @@
 * [subscribeLobby](Objective-C-API-Reference#subscribelobby)
 * [unsubscribeLobby](Reference#unsubscribelobby)
 * [joinRoom](Objective-C-API-Reference#joinroom)
+* [joinRoomWithNUser](Objective-C-API-Reference#joinroomwithnuser)
+* [joinRoomWithProperties](Objective-C-API-Reference#joinroomwithproperties)
 * [leaveRoom](Objective-C-API-Reference#leaveroom)
 * [createRoom](Objective-C-API-Reference#createroom)
 * [deleteRoom](Objective-C-API-Reference#deleteroom)
@@ -139,6 +141,35 @@ Sends a join room request to the server. Result of the request is provided in th
 **Returns**
 
 `void`
+
+###joinRoomWithNUser
+```
+    -(void)joinRoomWithNUser:(int) userCount
+```
+Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
+
+**Parameters**
+
+`userCount- number of users in room to be joined`
+
+**Returns**
+
+`void`
+
+###joinRoomWithProperties
+```
+    -(void)joinRoomWithProperties:(NSDictionary*)properties
+```
+Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
+
+**Parameters**
+
+`properties- properties of the room to be joined`
+
+**Returns**
+
+`void`
+
 
 #leaveRoom
 ```
