@@ -26,6 +26,9 @@
 * [setCustomRoomData](Objective-C-API-Reference#setcustomroomdata)
 * [getOnlineUsers](Objective-C-API-Reference#getonlineusers)
 * [getAllRooms](Objective-C-API-Reference#getallrooms)
+* [getRoomWithNUser](Objective-C-API-Reference#getroomwithnuser)
+* [getRoomWithProperties](Objective-C-API-Reference#getroomwithproperties)
+* [updateRoom](Objective-C-API-Reference#updateroom)
 * [addZoneRequestListener](Objective-C-API-Reference#addzonerequestlistener)
 * [addRoomRequestListener](Objective-C-API-Reference#addroomrequestlistener)
 * [addLobbyRequestListener](Objective-C-API-Reference#addlobbyrequestlistener)
@@ -334,6 +337,43 @@ Retrieves room ids of all the live rooms on the server. Result is provided in th
 **Returns**
 
 `void`
+
+#getRoomWithNUser
+```
+    -(void)getRoomWithNUser:(int) userCount
+```
+Retrieves information of the room that contain n user in it on the server. Result is provided in the onGetMatchedRoomsDone callback of the ZoneListener.
+
+**Parameters**
+
+**Returns**
+
+`void`
+
+#getRoomWithProperties
+```
+    -(void)getRoomWithProperties:(NSDictionary*) properties
+```
+Retrieves information of the room that contain that contain specific properties on the server. Result is provided in the onGetMatchedRoomsDone callback of the ZoneListener.
+
+**Parameters**
+
+**Returns**
+
+`void`
+
+#updateRoom
+```
+    -(void)updateRoom:(NSString *)roomID  addProperties:(NSDictionary*)propertiesDict removeProperties:(NSArray*)propertiesKeyArray
+```
+Retrieves information of the room that contain that contain specific properties on the server. Result is provided in the onGetMatchedRoomsDone callback of the ZoneListener.
+
+**Parameters**
+
+**Returns**
+
+`void`
+
 
 #addZoneRequestListener
 ```
