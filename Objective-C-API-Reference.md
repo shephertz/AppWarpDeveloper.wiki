@@ -366,7 +366,7 @@ Retrieves information of the room that contain that contain specific properties 
 ```
     -(void)updateRoom:(NSString *)roomID  addProperties:(NSDictionary*)propertiesDict removeProperties:(NSArray*)propertiesKeyArray
 ```
-Retrieves information of the room that contain that contain specific properties on the server. Result is provided in the onGetMatchedRoomsDone callback of the ZoneListener.
+Sends a update room properties request to the server. Result is provided in the onUpdatePropertyDone callback of the RoomListener.
 
 **Parameters**
 
