@@ -1,4 +1,6 @@
 ![AppWarp Xamarin](http://appwarp.shephertz.com/images/monotouch-monoroid-download.png)
+![AppWarp Xamarin](http://50.112.110.36/wp-content/uploads/2013/02/monodroid.gif)
+![AppWarp Xamarin](http://50.112.110.36/wp-content/uploads/2013/02/monotouch.gif)
 
 Xamarin has developed a powerful platform on top of Mono which allows developers to build Native iOS and Android apps using C#. This is great for .Net/C# developers who want to build iOS/Android apps but are not experienced in Objective-C or JAVA. Another advantage of using Mono is that you can share almost all of your client-side business logic if you are building an app for both Android and iOS.
 
