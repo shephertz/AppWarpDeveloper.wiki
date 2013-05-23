@@ -30,7 +30,7 @@ To start with AppWarp you need app_key and secret_key that you can get after cre
     [warpClient addNotificationListener:notificationListener];
     [notificationListener release];
 }
-``` 
+```
 WarpClient is the main interface class in the AppWarp SDK through which every request has to be sent to the AppWarp server.AppWarp has predefined callback listeners which provides the response of a request.
 So our **initializeAppWarp** method initializes AppWarp for the given app credentials and adds the callback listeners to the WarpClient.
 
