@@ -82,6 +82,7 @@ public void addNotificationListener(NotifyListener listener)
     byte BAD_REQUEST = 4;
     byte CONNECTION_ERR = 5;
     byte UNKNOWN_ERROR = 6;
+    byte RESULT_SIZE_ERROR = 7;
 ```
 
 Appwarp also allows you to set custom data for users and rooms through the methods setCustomUserData() and setCustomRoomData(). To retrieve the custom data and other information WarpClient comprises getLiveUserInfo() and getLiveRoomInfo() methods.
