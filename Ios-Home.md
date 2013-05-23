@@ -1,6 +1,6 @@
 ![AppWarp iOS](http://appwarp.shephertz.com/images/Ios.png)
 
-Develop realtime multiplayer games on iOS using AppWarp iOS SDK.
+Using [AppWarp](http://appwarp.shephertz.com), developers can now add realtime communication in their iOS games to build beautiful, rich and engaging multiplayer games. The great thing is that developers can do this without any server side code or socket level programming as all the communication is managed by AppWarp iOS (Objective-C) SDK and cloud.
 
 *  [Getting your API Key and Secret Key](Using-AppHQ)
 *  [Basic Concepts](Basic-Concepts)
