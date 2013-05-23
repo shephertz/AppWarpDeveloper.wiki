@@ -1,6 +1,6 @@
 ![AppWarp Android](http://appwarp.shephertz.com/images/android-developer-logo.png)
 
-Develop realtime multiplayer games on Android using AppWarp SDK.
+Using [AppWarp](http://appwarp.shephertz.com), developers can now add realtime communication in their Android games to build beautiful, rich and engaging multiplayer games. The great thing is that developers can do this without any server side code or socket level programming as all the communication is managed by AppWarp Java SDK and cloud.
 
 *  [Getting your API Key and Secret Key](Using-AppHQ)
 *  [Basic Concepts](Basic-Concepts)
