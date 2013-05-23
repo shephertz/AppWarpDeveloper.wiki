@@ -163,9 +163,11 @@ Here we are sending a dummy dictionary created and converted to NSData when you 
 	}
     [[WarpClient getInstance] sendUdpUpdatePeers:convertedData];
 }
-``` 
+
+```
 
 When you or the other members of a room sends data then all the room members receive the same data through the callback onUpdatePeersReceived of NotificationListener.
+
 ```
 -(void)onUpdatePeersReceived:(UpdateEvent*)updateEvent
 {
@@ -189,7 +191,9 @@ When you or the other members of a room sends data then all the room members rec
     NSLog(@"Data received--- %@",contentObject);
 }
 ```
+
 In the same fashion, you can join the lobby or you can send messages to the members of the room you have joined using the other methods like,
+
 
 ```
 -(void)subscribeLobby
@@ -207,4 +211,5 @@ In the same fashion, you can join the lobby or you can send messages to the memb
     [[WarpClient getInstance] sendChat:message];
 }
 ```
+
 In response, callbacks of the related listeners will be called.
