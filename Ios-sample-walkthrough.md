@@ -192,7 +192,7 @@ When you or the other members of a room sends data then all the room members rec
 }
 ```
 
-In the same fashion, you can join the lobby or you can send messages to the members of the room you have joined using the other methods like,
+In the same fashion, you can join the lobby or you can send messages to the members of the room you have joined using the other methods of AppWarpHelper like,
 
 
 ```
