@@ -3,7 +3,7 @@
 Develop realtime multiplayer games on Windows Phone using [**AppWarp**](http://appwarp.shephertz.com) Windows Phone SDK. We have built our Windows Phone family SDK in such a way that the same SDK dll works for both Windows Phone 7.1 and 8. This means that if you are a WP developer, integrating your app with our SDK will be hassle free when switching between the two platforms.
 
 *  [Introduction Blog Post](http://blogs.shephertz.com/2013/01/16/realtime-multiplayer-gaming-on-wp8/)
-*  [Getting your API Key and Secret Key](Using-AppHQ)
+*  [Registering and getting your Application keys](Using-AppHQ)
 *  [Basic Concepts](Basic-Concepts)
 *  [Using AppWarp C# SDK](C%23-Getting-Started)
 *  [AppWarp C# API Reference](C%23-API-Reference)
