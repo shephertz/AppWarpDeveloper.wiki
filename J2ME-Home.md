@@ -7,4 +7,4 @@ Using [AppWarp](http://appwarp.shephertz.com), developers can now add realtime c
 *  [Using J2ME SDK](Java-Getting-Started)
 *  [J2ME API Reference](Java-API-Reference)
 *  [Download SDK](https://github.com/shephertz/AppWarp_JME_SDK_JAR/)
-*  [Complete Sample Walkthrough](Android-Sample-WalkThrough)
+*  [Complete Sample Walkthrough](J2ME-Sample-WalkThrough)
