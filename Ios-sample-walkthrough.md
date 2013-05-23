@@ -39,6 +39,7 @@ Here we have added ConnectionListener to receive the connection related callback
 Our ViewController class has the interface for the requests that has to be made to the AppWarp server.So we called **initializeAppWarp** method in the viewDidLoad method of ViewController class.
 
 **Connecting to AppWarp**
+
 Once you are done with initialization, you can proceed to connect to the AppWarp by providing user name in the TextField on the first screen when you run the application and then click on the Connect button which calls connectToWarp method of AppWarpHelper class,
 ```
 -(void)connectToWarp
@@ -88,5 +89,122 @@ The onCreateRoomDone method of ZoneListener class will be called in response.
     }
 }
 ```
-**Joining a Room**
-To be involved with activities happening in a room, you have to join the room. To join a room all you need is a roomId of a room you want to join. 
+**Joining/Subscribing a Room**
+
+To be involved/aware with activities happening in a room, you have to join/subscribe the room. To join/subscribe a room all you need is a roomId of a room you want to join/subscribe. There are two ways to get roomIds,
+  - Create a room then in response you will get roomId of newly created room
+  - Use one of these, getAllRooms/getRoomWithNUser/getRoomWithProperties, APIs to get the IDs of existing     rooms.
+                       
+Here we can join/subscribe the room we created above after clicking on the Join/subscribe Room buttons which calls joinRoom/subscribeRoom method of AppWarpHelper class,
+
+```
+-(void)joinRoom
+{
+    [[WarpClient getInstance] joinRoom:roomId];
+}
+
+-(void)subscribeRoom
+{
+    [[WarpClient getInstance] subscribeRoom:roomId];
+}
+```
+
+The onJoinRoomDone/onSubscribeRoomDone method of RoomListener class will be called in response.
+```
+-(void)onJoinRoomDone:(RoomEvent*)roomEvent
+{
+   NSLog(@".onJoinRoomDone..on Join room listener called");
+    
+    if (roomEvent.result == SUCCESS)
+    {
+        RoomData *roomData = roomEvent.roomData;
+            
+        NSLog(@".onJoinRoomDone..on Join room listener called Success");
+    }
+    else
+    {
+        NSLog(@".onJoinRoomDone..on Join room listener called failed");
+    }
+}
+
+-(void)onSubscribeRoomDone:(RoomEvent*)roomEvent
+{
+    
+    if (roomEvent.result == SUCCESS)
+    {
+        RoomData *roomData = roomEvent.roomData;
+        NSLog(@"onSubscribeRoomDone  SUCCESS");
+    }
+    else
+    {
+        NSLog(@"onSubscribeRoomDone  Failed");
+    }
+}
+```
+
+As you joined a room just now, so you are now able to send the data to the remote members of the room as well as you will receive the data sent by the remote members of the room.
+To send the data, you have to convert you data into NSData format and then call sendUdpUpdatePeers API of WarpClient.
+Here we are sending a dummy dictionary created and converted to NSData when you click on Update Peers button  which calls updatePeers method of AppWarpHelper class
+
+```
+-(void)updatePeers:(NSDictionary *)dataDict
+{
+    if(!dataDict)
+		return;
+    
+	NSError *error = nil;
+	//converting the content to plist supported binary format.
+	NSData *convertedData = [NSPropertyListSerialization dataWithPropertyList:dataDict format:NSPropertyListXMLFormat_v1_0 options:0 error:&error];
+	
+	if(error || ! convertedData)
+	{
+		NSLog(@"DataConversion Failed.ErrorDescription: %@",[error description]);
+		return;
+	}
+    [[WarpClient getInstance] sendUdpUpdatePeers:convertedData];
+}
+``` 
+
+When you or the other members of a room sends data then all the room members receive the same data through the callback onUpdatePeersReceived of NotificationListener.
+```
+-(void)onUpdatePeersReceived:(UpdateEvent*)updateEvent
+{
+    
+    NSData *data = updateEvent.update;
+    NSError *error = nil;
+	NSPropertyListFormat plistFormat;
+    //converting the data into plist supported object.
+	if(!data)
+	{
+		return;
+	}
+	
+	id contentObject = [NSPropertyListSerialization propertyListWithData:data options:0 format:&plistFormat error:&error];
+	
+	if(error)
+	{
+		NSLog(@"DataConversion Failed. ErrorDescription: %@",[error description]);
+		return;
+	}
+    NSLog(@"Data received--- %@",contentObject);
+}
+```
+In the same fashion, you can join the lobby or you can send messages to the members of the room you have joined using the other methods like,
+
+```
+-(void)subscribeLobby
+{
+    [[WarpClient getInstance] subscribeLobby];
+}
+
+-(void)joinLobby
+{
+    [[WarpClient getInstance] joinLobby];
+}
+
+-(void)sendChat:(NSString*)message
+{
+    [[WarpClient getInstance] sendChat:message];
+}
+```
+In response, callbacks of the related listeners will be called.
