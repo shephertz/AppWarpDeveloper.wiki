@@ -9,6 +9,7 @@ and reduces the amount of time spent scanning for the desired game rooms.
 * [Room properties](Match-Making-Basic-concept#room-properties)
 * [Matchmaking on properties](Match-Making-Basic-concept#matchmaking-based-on-the-properties-of-a-room)
 * [Matchmaking on user](Match-Making-Basic-concept#matchmaking-based-on-number-of-user-in-room)
+* [Constraints](Match-Making-Basic-concept#constraints)
 
 
 ### Room properties
@@ -141,7 +142,7 @@ tableProperties - properties of room for matchmaking (pass null if not required)
 
 
 
-**Constraints**
+### constraints
 * A room has property limit of 2048 bytes (calculated by consider properties as JsonObject)
 so if user add more properties over this limit so he will get failure with WarpResponseCode  = 6 // size issue
 * same rule applies on api to get room with matchmaking this also has limit for 1548 bytes
