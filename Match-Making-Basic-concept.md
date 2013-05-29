@@ -15,8 +15,8 @@ To support a quick-play mode in which users can immediately join a game with ran
 * Get a list of all rooms
 * Get information of each room one by one
 * For each room; check the number of players in the room.
-* Continue till a room with 3 users is found.
-* Join the room so that the room has 4 players now and the game can start.
+* Continue till a room with n users is found.
+* Join the room so that the room has n players now and the game can start.
 
 This can be solved using a single match-making APIs call
 
