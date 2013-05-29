@@ -12,11 +12,11 @@ and reduces the amount of time spent scanning for the desired game rooms.
 If you are developing a game and the game can only start once all n players have joined the game room. 
 To support a quick-play mode in which users can immediately join a game with random players, you will need to do the following:
 
-1. Get a list of all rooms
-2. Get information of each room one by one
-3. For each room; check the number of players in the room.
-4. Continue till a room with 3 users is found.
-5. Join the room so that the room has 4 players now and the game can start.
+* Get a list of all rooms
+* Get information of each room one by one
+* For each room; check the number of players in the room.
+* Continue till a room with 3 users is found.
+* Join the room so that the room has 4 players now and the game can start.
 
 This can be solved using a single match-making APIs call
 
@@ -46,8 +46,8 @@ so for this user can add properties to room by calling api on WarpClient
 
 **updateRoomProperties**
 ```
-	Hashtable<String, Object> properties = new HashTable<String, Object>();
-	properties.add("level", "intermediate");
+    Hashtable<String, Object> properties = new HashTable<String, Object>();
+    properties.add("level", "intermediate");
     WarpClient.updateRoomProperties(String roomID, Hashtable<String,Object> tableProperties, String[] removeArray)
 ```
 Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the RoomListener.
@@ -69,8 +69,8 @@ Now when a player logs in and you determine that it’s a intermediate level pla
 
 **joinRoomWithProperties**
 ```
-	Hashtable<String, Object> properties = new HashTable<String, Object>();
-	properties.add("level", "intermediate");
+    Hashtable<String, Object> properties = new HashTable<String, Object>();
+    properties.add("level", "intermediate");
     WarpClient.JoinRoomWithProperties(properties);
 ```
 Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
@@ -116,18 +116,18 @@ provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 `void`
 
 
-Join Random Rooms:
+**Join Random Rooms**
 
 if user want to join any random room then he have to call joinRoomWithProperites(null): we are putting properties null here so by this user will
 join any room .
 
-Create Room with Properties:
+**Create Room with Properties**
 
 
-Constraints:
-1. A room has property limit of 2048 bytes (calculated by consider properties as JsonObject)
+**Constraints**
+* A room has property limit of 2048 bytes (calculated by consider properties as JsonObject)
 so if user add more properties over this limit so he will get failure with WarpResponseCode  = 6 // size issue
-2. same rule applies on api to get room with matchmaking this also has limit for 1548 bytes
+* same rule applies on api to get room with matchmaking this also has limit for 1548 bytes
 
 Reason: this is because if room has a very large amount of properties or if matchmaking call has a large no of room then all info will make this call slow
 so for better user experience we put some constraints.
