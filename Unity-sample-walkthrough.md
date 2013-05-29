@@ -32,7 +32,7 @@ After you have joined the room, you can start sending your user’s coordinates 
 
 ```
 string json = "{\\"x\\":\\""+transform.position.x+"\\",\\"y\\":\\""+transform.position.y+"\\",\\"z\\":\\""+transform.position.z+"\\"}";
-WarpClient.GetInstance().SendChat(msg);
+WarpClient.GetInstance().SendChat(json);
 ```
 
 Once the remote player also joins, you will start receiving messages from it. Handle them and move the cylinder representing it
