@@ -8,3 +8,4 @@ Using [AppWarp](http://appwarp.shephertz.com), developers can now add realtime c
 *  [Android Java API Reference](Java-API-Reference)
 *  [Download SDK](https://github.com/shephertz/AppWarp_Android_SDK_JAR/)
 *  [Complete Sample Walkthrough](Android-Sample-WalkThrough)
+*  [Matchmaking in AppWarp](Match-Making-Basic-concept)
