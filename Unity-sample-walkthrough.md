@@ -30,8 +30,8 @@ WarpClient.GetInstance().JoinRoom(roomid);
 
 After you have joined the room, you can start sending your user’s coordinates to other users in the room. In this example we will use our Chat api to do that
 
-```java
-string json = "{\"x\":\""+transform.position.x+"\",\"y\":\""+transform.position.y+"\",\"z\":\""+transform.position.z+"\"}";
+```
+string json = "{\\"x\\":\\""+transform.position.x+"\\",\\"y\\":\\""+transform.position.y+"\\",\\"z\\":\\""+transform.position.z+"\\"}";
 WarpClient.GetInstance().SendChat(msg);
 ```
 
