@@ -107,9 +107,9 @@ Sends a join room match making request to the server. Result of the request is p
 
 `void`
 
+if user want to join any random room then he have to call joinRoomWithProperites(null): we are putting properties null. 
 
-
-or user want all room with matchmaking then:
+or user want all room with specific number if users
 
 **getRoomWithNUser**
 ```
@@ -128,10 +128,7 @@ provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 
 
 
-**Join Random Rooms**
 
-if user want to join any random room then he have to call joinRoomWithProperites(null): we are putting properties null here so by this user will
-join any room .
 
 **Create Room with Properties**
 If user want to add properties to room at the time of room creation then 
