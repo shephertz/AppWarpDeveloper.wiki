@@ -6,8 +6,11 @@ This feature significantly enhances the usability of AppWarp as
 it allows the developers to easily support quick play modes 
 and reduces the amount of time spent scanning for the desired game rooms.
 
+* [Matchmaking on user](Match-Making-Basic-concept#Matchmaking-based-on-number-of-user-in-room)
+* [Matchmaking on properties](Match-Making-Basic-concept#Matchmaking-based-on-the-properties-of-a-room)
+
 **Use case:**
-## Case1: Matchmaking based on number of user in room.
+## Matchmaking based on number of user in room
 
 If you are developing a game and the game can only start once all n players have joined the game room. 
 To support a quick-play mode in which users can immediately join a game with random players, you will need to do the following:
@@ -35,7 +38,7 @@ Sends a join room match making request to the server. Result of the request is p
 
 `void`
 
-## Case2: Matchmaking based on the properties of a room
+## Matchmaking based on the properties of a room
 
 Before we use this match-making with properties we have to know what are properties.
 What are properties?
