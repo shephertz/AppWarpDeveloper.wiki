@@ -13,6 +13,33 @@ and reduces the amount of time spent scanning for the desired game rooms.
 
 **Use case:**
 
+### Room properties
+Properties are data associated with room in the form of key-value pair.
+if user want to create a room for some specific purpose for example
+User want to create room according to level 
+so for this user can add properties to room by calling api on WarpClient
+
+**updateRoomProperties**
+```
+    Hashtable<String, Object> properties = new HashTable<String, Object>();
+    properties.add("level", "intermediate");
+    WarpClient.updateRoomProperties(String roomID, Hashtable<String,Object> tableProperties, String[] removeArray)
+```
+Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the RoomListener.
+
+**Parameters**
+
+```
+roomId - Id of the room
+tableProperties - properties that will be set for the room
+removeArray - properties that will be removed for the room
+```
+
+**Returns**
+
+`void`
+
+
 ## Matchmaking based on number of user in room
 
 If you are developing a game and the game can only start once all n players have joined the game room. 
@@ -44,31 +71,6 @@ Sends a join room match making request to the server. Result of the request is p
 ## Matchmaking based on the properties of a room
 
 Before we use this match-making with properties we have to know what are properties.
-What are properties?
-Properties are data associated with room in the form of key-value pair.
-if user want to create a room for some specific purpose for example
-User want to create room according to level 
-so for this user can add properties to room by calling api on WarpClient
-
-**updateRoomProperties**
-```
-    Hashtable<String, Object> properties = new HashTable<String, Object>();
-    properties.add("level", "intermediate");
-    WarpClient.updateRoomProperties(String roomID, Hashtable<String,Object> tableProperties, String[] removeArray)
-```
-Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the RoomListener.
-
-**Parameters**
-
-```
-roomId - Id of the room
-tableProperties - properties that will be set for the room
-removeArray - properties that will be removed for the room
-```
-
-**Returns**
-
-`void`
 
 Now you have created different rooms for specific purpose(e.g. level)
 Now when a player logs in and you determine that it’s a intermediate level player, you will need to do the following:
