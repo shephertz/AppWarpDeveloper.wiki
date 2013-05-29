@@ -9,3 +9,4 @@ We are excited to introduce our javascript SDK for AppWarp. This will allow deve
 *  [AppWarp Javascript API Reference](Javascript-API-Reference)
 *  [Download Javascript SDK](https://github.com/shephertz/AppWarp_JS_HTML5_SDK/)
 *  [Complete Sample Walkthrough](Javascript-Sample-WalkThrough)
+*  [Matchmaking in AppWarp](Match-Making-Basic-concept)
