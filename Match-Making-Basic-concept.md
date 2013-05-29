@@ -21,7 +21,7 @@ To support a quick-play mode in which users can immediately join a game with ran
 This can be solved using a single match-making APIs call
 
 
-# joinRoomWithNUser
+**joinRoomWithNUser**
 ```
     WarpClient.JoinRoomWithNUsers(userCount);
 ```
@@ -44,7 +44,7 @@ if user want to create a room for some specific purpose for example
 User want to create room according to level 
 so for this user can add properties to room by calling api on WarpClient
 
-# updateRoomProperties
+**updateRoomProperties**
 ```
 	Hashtable<String, Object> properties = new HashTable<String, Object>();
 	properties.add("level", "intermediate");
@@ -67,7 +67,7 @@ removeArray - properties that will be removed for the room
 Now you have created different rooms for specific purpose(e.g. level)
 Now when a player logs in and you determine that it’s a intermediate level player, you will need to do the following:
 
-# joinRoomWithProperties
+**joinRoomWithProperties**
 ```
 	Hashtable<String, Object> properties = new HashTable<String, Object>();
 	properties.add("level", "intermediate");
@@ -85,8 +85,8 @@ Sends a join room match making request to the server. Result of the request is p
 
 or user want all room with matchmaking then:
 
-###getRoomWithNUser
-```javascript
+**getRoomWithNUser**
+```
     public void getRoomWithNUser(int userCount)
 ```
 Retrieves information of the room that contain n user in it from the server. Result is
@@ -100,8 +100,8 @@ provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 
 `void`
 
-###getRoomWithProperties
-```javascript
+**getRoomWithProperties**
+```
     public void getRoomWithProperties(Hashtable<String,Object> properties)
 ```
 Retrieves information of the room that contain specific properties from the server. Result is
