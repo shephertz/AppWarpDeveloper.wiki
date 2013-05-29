@@ -41,7 +41,9 @@ removeArray - properties that will be removed for the room
 
 **getRoomWithProperties**
 ```
-    public void getRoomWithProperties(Hashtable<String,Object> properties)
+    Hashtable<String, Object> properties = new HashTable<String, Object>();
+    properties.add("level", "intermediate");
+    WarpClint.getRoomWithProperties(properties);
 ```
 Retrieves information of the room that contain specific properties from the server. Result is
 provided in the onGetMatchedRoomsDone callback of the ZoneListener.
