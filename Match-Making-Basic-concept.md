@@ -136,7 +136,7 @@ provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 
 `void`
 
-### constraints
+### Constraints
 * A room has property limit of 2048 bytes (calculated by consider properties as JsonObject)
 so if user add more properties over this limit so he will get failure with WarpResponseCode  = 6 // size issue
 * same rule applies on api to get room with matchmaking this also has limit for 1548 bytes
