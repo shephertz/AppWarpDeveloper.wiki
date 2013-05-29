@@ -40,6 +40,29 @@ removeArray - properties that will be removed for the room
 `void`
 
 
+## Matchmaking based on the properties of a room
+
+Before we use this match-making with properties we have to know what are properties.
+
+Now you have created different rooms for specific purpose(e.g. level)
+Now when a player logs in and you determine that it’s a intermediate level player, you will need to do the following:
+
+**joinRoomWithProperties**
+```
+    Hashtable<String, Object> properties = new HashTable<String, Object>();
+    properties.add("level", "intermediate");
+    WarpClient.JoinRoomWithProperties(properties);
+```
+Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
+
+**Parameters**
+
+`tableProperties- properties of the room to be joined`
+
+**Returns**
+
+`void`
+
 ## Matchmaking based on number of user in room
 
 If you are developing a game and the game can only start once all n players have joined the game room. 
@@ -68,28 +91,7 @@ Sends a join room match making request to the server. Result of the request is p
 
 `void`
 
-## Matchmaking based on the properties of a room
 
-Before we use this match-making with properties we have to know what are properties.
-
-Now you have created different rooms for specific purpose(e.g. level)
-Now when a player logs in and you determine that it’s a intermediate level player, you will need to do the following:
-
-**joinRoomWithProperties**
-```
-    Hashtable<String, Object> properties = new HashTable<String, Object>();
-    properties.add("level", "intermediate");
-    WarpClient.JoinRoomWithProperties(properties);
-```
-Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
-
-**Parameters**
-
-`tableProperties- properties of the room to be joined`
-
-**Returns**
-
-`void`
 
 or user want all room with matchmaking then:
 
