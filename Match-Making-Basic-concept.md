@@ -39,6 +39,21 @@ removeArray - properties that will be removed for the room
 
 `void`
 
+**getRoomWithProperties**
+```
+    public void getRoomWithProperties(Hashtable<String,Object> properties)
+```
+Retrieves information of the room that contain specific properties from the server. Result is
+provided in the onGetMatchedRoomsDone callback of the ZoneListener.
+
+**Parameters**
+
+`properties- properties of the room to be joined`
+
+**Returns**
+
+`void`
+
 
 ## Matchmaking based on the properties of a room
 
@@ -110,20 +125,6 @@ provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 
 `void`
 
-**getRoomWithProperties**
-```
-    public void getRoomWithProperties(Hashtable<String,Object> properties)
-```
-Retrieves information of the room that contain specific properties from the server. Result is
-provided in the onGetMatchedRoomsDone callback of the ZoneListener.
-
-**Parameters**
-
-`properties- properties of the room to be joined`
-
-**Returns**
-
-`void`
 
 
 **Join Random Rooms**
