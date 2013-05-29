@@ -1,5 +1,3 @@
-Appwarp now updated with a new feature of match making.
-
 ### What is matchmaking:
 
 This feature significantly enhances the usability of AppWarp as 
