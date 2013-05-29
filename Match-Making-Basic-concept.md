@@ -55,6 +55,12 @@ provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 
 `void`
 
+**Create Room with Properties**
+If user want to add properties to room at the time of room creation then 
+```
+Warpclient.createRoom(String name, String owner, int maxUsers,Hashtable<String,Object> tableProperties)
+tableProperties - properties of room for matchmaking (pass null if not required)
+```
 
 ## Matchmaking based on the properties of a room
 
@@ -78,6 +84,12 @@ Sends a join room match making request to the server. Result of the request is p
 **Returns**
 
 `void`
+
+if user want to join any random room then he have to call 
+```
+WarpClient.JoinRoomWithProperties(null);
+```
+
 
 ## Matchmaking based on number of user in room
 
@@ -107,8 +119,6 @@ Sends a join room match making request to the server. Result of the request is p
 
 `void`
 
-if user want to join any random room then he have to call joinRoomWithProperites(null): we are putting properties null. 
-
 or user want all room with specific number if users
 
 **getRoomWithNUser**
@@ -125,19 +135,6 @@ provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 **Returns**
 
 `void`
-
-
-
-
-
-**Create Room with Properties**
-If user want to add properties to room at the time of room creation then 
-```
-Warpclient.createRoom(String name, String owner, int maxUsers,Hashtable<String,Object> tableProperties)
-tableProperties - properties of room for matchmaking (pass null if not required)
-```
-
-
 
 ### constraints
 * A room has property limit of 2048 bytes (calculated by consider properties as JsonObject)
