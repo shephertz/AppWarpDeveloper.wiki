@@ -11,8 +11,6 @@ and reduces the amount of time spent scanning for the desired game rooms.
 * [Matchmaking on user](Match-Making-Basic-concept#matchmaking-based-on-number-of-user-in-room)
 
 
-**Use case:**
-
 ### Room properties
 Properties are data associated with room in the form of key-value pair.
 if user want to create a room for some specific purpose for example
