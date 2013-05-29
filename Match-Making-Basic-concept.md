@@ -6,8 +6,8 @@ This feature significantly enhances the usability of AppWarp as
 it allows the developers to easily support quick play modes 
 and reduces the amount of time spent scanning for the desired game rooms.
 
-* [Matchmaking on user](Match-Making-Basic-concept#Matchmaking-based-on-number-of-user-in-room)
-* [Matchmaking on properties](Match-Making-Basic-concept#Matchmaking-based-on-the-properties-of-a-room)
+* [Matchmaking on user](Match-Making-Basic-concept#matchmaking-based-on-number-of-user-in-room)
+* [Matchmaking on properties](Match-Making-Basic-concept#matchmaking-based-on-the-properties-of-a-room)
 
 **Use case:**
 ## Matchmaking based on number of user in room
