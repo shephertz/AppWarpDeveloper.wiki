@@ -122,6 +122,12 @@ if user want to join any random room then he have to call joinRoomWithProperites
 join any room .
 
 **Create Room with Properties**
+If user want to add properties to room at the time of room creation then 
+```
+Warpclient.createRoom(String name, String owner, int maxUsers,Hashtable<String,Object> tableProperties)
+tableProperties - properties of room for matchmaking (pass null if not required)
+```
+
 
 
 **Constraints**
