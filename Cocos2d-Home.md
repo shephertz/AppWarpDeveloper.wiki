@@ -8,5 +8,5 @@ Cocos2D is a popular open source framework for building iPhone games. Its quite 
 *  [Using iOS SDK](Objective-C-Getting-Started)
 *  [iOS API Reference](Objective-C-API-Reference)
 *  [Download iOS SDK](https://github.com/shephertz/AppWarp_iOS_SDK_Framework/)
-*  [Complete Sample Walkthrough](Cocos2D-Sample-WalkThrough)
+*  [Complete Sample Walkthrough](https://github.com/shephertz/Cocos2DSamples)
 *  [Matchmaking in AppWarp](Match-Making-Basic-concept)
