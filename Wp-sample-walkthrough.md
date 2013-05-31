@@ -1,5 +1,6 @@
+
 We will use the classic Tic Tac Toe Windows Phone game developed using AppWarp as an example.
-Lets [browse through the source code](https://github.com/shephertz/Tutorials_WP_7_8) and walk through some of the key concepts in building this simple game.
+Lets [download and browse through the source code](https://github.com/shephertz/Tutorials_WP_7_8) and walk through some of the key concepts in building this simple game.
 
 First of all we add a Windows Phone Application project. It adds App.xaml and MainPage.xaml by default. We write one more xaml page JoinPage.xaml.
 
