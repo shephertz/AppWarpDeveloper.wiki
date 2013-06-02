@@ -18,14 +18,15 @@ WarpClient.GetInstance().AddRoomRequestListener(warpLayer);
 Now simply call connect to establish your connection with the server.
 
 ```java
-WarpClient.GetInstance().Connect();
+		// join with a unique name (current time stamp)
+		username = System.DateTime.UtcNow.Ticks.ToString();
 ```
 
-Once your connection is established and authenticated, you will simply join a room and subscribe it to receive its notifications.
+Once your connection is established and authenticated, you will simply join a room and subscribe it to receive its notifications. This is the room that you created from AppHQ (developer console).
 
 ```java
-WarpClient.GetInstance().SubscribeRoom(roomid);
-WarpClient.GetInstance().JoinRoom(roomid);
+WarpClient.GetInstance().SubscribeRoom(appwarp.roomid);
+WarpClient.GetInstance().JoinRoom(appwarp.roomid);
 ```
 
 After you have joined the room, you can start sending your user’s coordinates to other users in the room. In this example we will use our Chat api to do that
@@ -42,7 +43,7 @@ public void onChatReceived (ChatEvent eventObj)
 {
     Log(eventObj.getSender() + " sent " + eventObj.getMessage());
     SimpleJSON.JSONNode msg =  SimpleJSON.JSON.Parse(eventObj.getMessage());
-    if(eventObj.getSender() != id)
+    if(eventObj.getSender() != appwarp.username)
     {
         appwarp.movePlayer(msg["x"].AsFloat,msg["y"].AsFloat,msg["z"].AsFloat);
     }
