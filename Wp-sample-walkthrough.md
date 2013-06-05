@@ -1,8 +1,7 @@
-
 We will use the classic Tic Tac Toe Windows Phone game developed using AppWarp as an example.
 Lets [download and browse through the source code](https://github.com/shephertz/Tutorials_WP_7_8) and walk through some of the key concepts in building this simple game.
 
-First of all we add a Windows Phone Application project. It adds App.xaml and MainPage.xaml by default. We write one more xaml page JoinPage.xaml.
+First of all we add a Windows Phone Application project. It adds App.xaml and MainPage.xaml by default. We write one more xaml page JoinPage.xaml. Let us describe all important files for comprehension of code flow. 
 
 **Global Context**
 
@@ -20,7 +19,7 @@ public class GlobalContext
         // Game room id used in this tutorial. 
         // NOTE* replace with your room's id that you created from 
         // App HQ dashboard (http://apphq.shephertz.com).
-        public static String GameRoomId = "1393219536";
+        public static String GameRoomId = "Put your Room Id here";
         
         internal static bool PlayerIsFirst = false;
 
@@ -32,14 +31,14 @@ public class GlobalContext
 ```
 
 
-**User Home Activity**
+**Home Screen Of Game**
 
 JoinPage.xaml
 
 1. This is Home page of Game.
 2. User click on Join Game on this page and settings related to game are updated.
 
-   [Join Game Page](https://github.com/shephertz/Tutorials_WP_7_8/blob/master/TicTacToeAppWarp/Images/SampleWalk-Through/JoinGame.jpg)
+   [Home Or Join Game Page](https://github.com/shephertz/Tutorials_WP_7_8/blob/master/TicTacToeAppWarp/Images/SampleWalk-Through/JoinGame.jpg)
 
 3. It initializes the SDK with your applications credentials.
 ```
