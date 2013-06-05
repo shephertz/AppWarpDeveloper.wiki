@@ -1,8 +1,6 @@
 ### What is matchmaking:
 
-This feature significantly enhances the usability of AppWarp as 
-it allows the developers to easily support quick play modes 
-and reduces the amount of time spent scanning for the desired game rooms.
+This feature significantly enhances the usability of AppWarp. It allows the developers to easily support quick play modes and reduces the amount of time spent scanning for the desired game rooms.
 
 * [Room properties](Match-Making-Basic-concept#room-properties)
 * [Matchmaking on properties](Match-Making-Basic-concept#matchmaking-based-on-the-properties-of-a-room)
@@ -12,81 +10,56 @@ and reduces the amount of time spent scanning for the desired game rooms.
 
 ### Room properties
 Properties are data associated with room in the form of key-value pair.
-if user want to create a room for some specific purpose for example
-User want to create room according to level 
-so for this user can add properties to room by calling api on WarpClient
+If user want to create a room for some specific purpose he can do it very easily with matchmaking methods. For example
+user want to create room according to level and use it, for this user can add properties to a room by calling matchmaking methods on WarpClient.
 
 **updateRoomProperties**
-```
-    Hashtable<String, Object> properties = new HashTable<String, Object>();
-    properties.add("level", "intermediate");
-    WarpClient.updateRoomProperties(String roomID, Hashtable<String,Object> tableProperties, String[] removeArray)
-```
-Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the RoomListener.
 
-**Parameters**
+Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the RoomListener. Notification is provided in onUserChangeRoomProperty callBack of the NotificationListener.
+Following parameters are used in this method:
 
-```
-roomId - Id of the room
-tableProperties - properties that will be set for the room
-removeArray - properties that will be removed for the room
-```
+* **roomId** Id of the room.
+* **tableProperties** Properties as key-value pair that will be set for the room.
+* **removeArray** Properties that will be removed for the room
+Note: If key are same in both tableProperties and removeArray , property will be updated with key-value pair of tableProperties.
 
-**Returns**
-
-`void`
+* **Returns** `void`
 
 **getRoomWithProperties**
-```
-    Hashtable<String, Object> properties = new HashTable<String, Object>();
-    properties.add("level", "intermediate");
-    WarpClint.getRoomWithProperties(properties);
-```
+
 Retrieves information of the room that contain specific properties from the server. Result is
 provided in the onGetMatchedRoomsDone callback of the ZoneListener.
+Parameter used is 
 
-**Parameters**
+* **properties** Properties of the room to be joined.
 
-`properties- properties of the room to be joined`
+* **Returns** `void`
 
-**Returns**
-
-`void`
 
 **Create Room with Properties**
-If user want to add properties to room at the time of room creation then 
-```
-Warpclient.createRoom(String name, String owner, int maxUsers,Hashtable<String,Object> tableProperties)
-tableProperties - properties of room for matchmaking (pass null if not required)
-```
+
+If user want to add properties to room at the time of room creation then we have following parameter in **createRoom** method:
+
+* **tableProperties** Properties of room for matchmaking (pass null if not required)
 
 ## Matchmaking based on the properties of a room
 
 Before we use this match-making with properties we have to know what are properties.
 
 Now you have created different rooms for specific purpose(e.g. level)
-Now when a player logs in and you determine that it’s a intermediate level player, you will need to do the following:
+Now when a player logs in and you determine that it’s a intermediate level player, you will need to use the following method:
 
 **joinRoomWithProperties**
-```
-    Hashtable<String, Object> properties = new HashTable<String, Object>();
-    properties.add("level", "intermediate");
-    WarpClient.JoinRoomWithProperties(properties);
-```
-Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
 
-**Parameters**
+We can join that particular room with this method providing key-value pair in tableProperties parameter,key will be level and it's value will be intermediate.
+If user want to join any random room then he have to provide tableProperties as null 
 
-`tableProperties- properties of the room to be joined`
+It sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
 
-**Returns**
+* **tableProperties** Properties of the room to be joined
 
-`void`
+* **Returns** `void`
 
-if user want to join any random room then he have to call 
-```
-WarpClient.JoinRoomWithProperties(null);
-```
 
 
 ## Matchmaking based on number of user in room
@@ -104,41 +77,28 @@ This can be solved using a single match-making APIs call
 
 
 **joinRoomWithNUser**
-```
-    WarpClient.JoinRoomWithNUsers(userCount);
-```
+
 Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
 
-**Parameters**
+* **userCount** Number of users in room to be joined`
 
-`userCount- number of users in room to be joined`
-
-**Returns**
-
-`void`
+* **Returns** `void`
 
 or user want all room with specific number if users
 
 **getRoomWithNUser**
-```
-    public void getRoomWithNUser(int userCount)
-```
+
 Retrieves information of the room that contain n user in it from the server. Result is
 provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 
-**Parameters**
+* **userCount** Number of users in room to be joined`
 
-`userCount- number of users in room to be joined`
-
-**Returns**
-
-`void`
+* **Returns** `void`
 
 ### Constraints
 * A room has property limit of 2048 bytes (calculated by consider properties as JsonObject)
-so if user add more properties over this limit so he will get failure with WarpResponseCode  = 6 // size issue
-* same rule applies on api to get room with matchmaking this also has limit for 1548 bytes
+If user add more properties over this limit, he will get failure with WarpResponseCode  = 7 // size issue
+* Same rule applies on methods to get room with matchmaking this also has limit for 1548 bytes.
 
-Reason: this is because if room has a very large amount of properties or if matchmaking call has a large no of room then all info will make this call slow
-so for better user experience we put some constraints.
-So define properties in accurate way by this you will get fast response.
+Reason: If room has a very large amount of properties or if matchmaking call has a large no of rooms then all info will make this call slow. So for better user experience we put this constraints.
+By defining properties in accurate way you will get fast response.
