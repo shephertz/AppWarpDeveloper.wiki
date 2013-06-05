@@ -100,5 +100,5 @@ provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 If user add more properties over this limit, he will get failure with WarpResponseCode  = 7 // size issue
 * Same rule applies on methods to get room with matchmaking this also has limit for 1548 bytes.
 
-Reason: If room has a very large amount of properties or if matchmaking call has a large no of rooms then all info will make this call slow. So for better user experience we put this constraints.
+Reason: If room has a very large amount of properties or matchmaking call has a large no of rooms then all info will make this call slow. So for better user experience we put this constraints.
 By defining properties in accurate way you will get fast response.
