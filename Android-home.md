@@ -4,8 +4,9 @@ Using [AppWarp](http://appwarp.shephertz.com), developers can now add realtime c
 
 *  [Registering and getting your Application keys](Using-AppHQ)
 *  [Basic Concepts](Basic-Concepts)
+*  [Matchmaking Concepts in AppWarp](Match-Making-Basic-concept)
 *  [Using Android Java SDK](Java-Getting-Started)
 *  [Android Java API Reference](Java-API-Reference)
 *  [Download SDK](https://github.com/shephertz/AppWarp_Android_SDK_JAR/)
 *  [Tic Tac Toe Sample Walkthrough](Android-Sample-WalkThrough)
-*  [Matchmaking in AppWarp](Match-Making-Basic-concept)
+*  [Matchmaking sample](https://github.com/shephertz/AppWarp_Android_SDK_JAR/tree/master/MatchMakingSample)
