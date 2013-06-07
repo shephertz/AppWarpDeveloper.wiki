@@ -1,4 +1,4 @@
-[**View Source**](https://github.com/shephertz/AppWarpUnity/tree/master/Sample)
+[**View Source And Download**](https://github.com/shephertz/AppWarpUnity)
 
 To help you get started, we have created a sample project that illustrates how to get the pieces together and set up the basic code required. Complete source code for the sample is available in our Git Repo. Below are some of the relevant code snippets. To initialize the SDK. You need to pass in your Api key and Secret key.
 
