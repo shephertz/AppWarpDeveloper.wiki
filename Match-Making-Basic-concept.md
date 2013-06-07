@@ -4,7 +4,7 @@ This feature significantly enhances the usability of AppWarp. It allows the deve
 
 * [Room properties](Match-Making-Basic-concept#room-properties)
 * [Matchmaking on properties](Match-Making-Basic-concept#matchmaking-based-on-the-properties-of-a-room)
-* [Matchmaking on user](Match-Making-Basic-concept#matchmaking-based-on-number-of-user-in-room)
+* [Matchmaking on number of users](Match-Making-Basic-concept#matchmaking-based-on-number-of-user-in-room)
 * [Constraints](Match-Making-Basic-concept#constraints)
 * [Sample Code](https://github.com/shephertz/AppWarp_Android_SDK_JAR/tree/master/)
 
