@@ -19,7 +19,7 @@ Enter your details at the page
 
 Sign in to your account once your account is created. 
 
-[![](https://dl.dropboxusercontent.com/u/61084350/appwarpbutton/SignIn.png)](https://apphq.shephertz.com/register?appwarp=true)
+[![](https://dl.dropboxusercontent.com/u/61084350/appwarpbutton/SignIn.png)](https://apphq.shephertz.com/register/app42Login?appwarp=true)
 
 Enter your username and password
 
