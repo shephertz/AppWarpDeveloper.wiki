@@ -6,8 +6,7 @@ This feature significantly enhances the usability of AppWarp. It allows the deve
 * [Matchmaking on properties](Match-Making-Basic-concept#matchmaking-based-on-the-properties-of-a-room)
 * [Matchmaking on user](Match-Making-Basic-concept#matchmaking-based-on-number-of-user-in-room)
 * [Constraints](Match-Making-Basic-concept#constraints)
-* [[Sample Code](https://github.com/shephertz/AppWarp_Android_SDK_JAR/tree/master/)]
-
+* [Sample Code](https://github.com/shephertz/AppWarp_Android_SDK_JAR/tree/master/)
 
 ### Room properties
 Properties are data associated with room in the form of key-value pair.
