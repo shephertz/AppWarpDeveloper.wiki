@@ -59,7 +59,7 @@ secretKey - The secret key corresponding to the application key given when the a
 ```c++
   void SetPollingMode(bool mode);
 ```
-You can either run AppWarp in a separate thread or run in main thread. If you want to run it in main thread then you have to Set Polling Mode to true. By default, this is set to true. If you are running AppWarp in main thread then, you have to call Update() function at-least once in your game loop.
+You can either run AppWarp in a separate thread or in main thread. If you want to run it in main thread then you have to Set Polling Mode to true. By default, this is set to true. If you are running AppWarp in main thread then, you have to call Update() function at-least once in your game loop.
 
 **Parameters**
 
