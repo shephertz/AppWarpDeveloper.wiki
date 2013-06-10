@@ -7,5 +7,5 @@ Using [AppWarp](http://appwarp.shephertz.com), developers can now add realtime c
 *  [Matchmaking in AppWarp](Match-Making-Basic-concept)
 *  [C++ Getting Started](CPP-Getting-Started)
 *  [C++ API Reference](CPP-API-Reference)
-*  [Download SDK](https://github.com/shephertz/AppWarpMarmalade)
+*  [Download library and set up your project](https://github.com/shephertz/AppWarpMarmalade)
 *  [Monster Move Demo Game Tutorial](Marmalade-Monster-Move)
