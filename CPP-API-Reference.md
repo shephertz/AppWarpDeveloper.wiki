@@ -37,7 +37,7 @@
 * [addConnectionRequestListener](CPP-API-Reference#setconnectionrequestlistener)
 
 ###initialize
-```C++
+```c++
    static void initialize(std::string apiKey, std::string secretKey);
 ```
 Initializes the singleton instance of WarpClient with the developer credentials
@@ -54,7 +54,7 @@ secretKey - The secret key corresponding to the application key given when the a
 `void`
 
 ###connect
-```C++
+```c++
   void connect(std::string username);
 ```
 Initiates your connection with the WARP server. The result of the operation is provided in the onConnectDone callback of the ConnectionListener.
@@ -68,7 +68,7 @@ Initiates your connection with the WARP server. The result of the operation is p
 `void`
 
 ###disconnect
-```C++
+```c++
     void disconnect();
 ```
 Disconnects the connection with the WARP server. The result for this request will be provided in the onDisconnectDone callback of the ConnectionListener
@@ -80,7 +80,7 @@ Disconnects the connection with the WARP server. The result for this request wil
 `void`
 
 ###joinLobby
-```C++
+```c++
    void joinLobby();
 ```
 Sends a join lobby request to the server. Result of the request is provided in the onJoinLobbyDone callback of the LobbyListener
@@ -92,7 +92,7 @@ Sends a join lobby request to the server. Result of the request is provided in t
 `void`
 
 ###leaveLobby
-```C++
+```c++
     void leaveLobby();
 ```
 Sends a leave lobby request to the server. Result of the request is provided in the onLeaveLobbyDone callback of the LobbyListener
@@ -104,7 +104,7 @@ Sends a leave lobby request to the server. Result of the request is provided in 
 `void`
 
 ###subscribeLobby
-```C++
+```c++
     void subscribeLobby();
 ```
 Sends a subscribe lobby request to the server. Result of the request is provided in the onSubscribeLobbyDone callback of the LobbyListener
@@ -116,7 +116,7 @@ Sends a subscribe lobby request to the server. Result of the request is provided
 `void`
 
 ###unsubscribeLobby
-```C++
+```c++
     void unsubscribeLobby();
 ```
 Sends a unsubscribe lobby request to the server. Result of the request is provided in the onUnsubscribeLobbyDone callback of the LobbyListener
@@ -128,7 +128,7 @@ Sends a unsubscribe lobby request to the server. Result of the request is provid
 `void`
 
 ###joinRoom
-```C++
+```c++
     void joinRoom(std::string roomId);
 ```
 Sends a join room request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
@@ -142,7 +142,7 @@ Sends a join room request to the server. Result of the request is provided in th
 `void`
 
 ###joinRoomWithNUser
-```C++
+```c++
     void joinRoomWithNUser(int userCount);
 ```
 Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
@@ -156,7 +156,7 @@ Sends a join room match making request to the server. Result of the request is p
 `void`
 
 ###joinRoomWithProperties
-```C++
+```c++
     void joinRoomWithProperties(std::map<std::string,std::string> tableProperties);
 ```
 Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
@@ -170,7 +170,7 @@ Sends a join room match making request to the server. Result of the request is p
 `void`
 
 ###leaveRoom
-```C++
+```c++
     void leaveRoom(std::string roomId);
 ```
 Sends a leave room request to the server. Result of the request is provided in the onLeaveRoomDone callback of the RoomListener
@@ -184,7 +184,7 @@ Sends a leave room request to the server. Result of the request is provided in t
 `void`
 
 ###createRoom
-```C++
+```c++
     void createRoom(std::string name, std::string owner, int maxUsers, std::map<std::string,std::string> tableProperties);
 ```
 Sends a create room request to the server with the given parameters. Result of the request is provided in the onCreateRoomDone callback of the ZoneListener.
@@ -203,7 +203,7 @@ tableProperties - properties of room for matchmaking (pass null if not required)
 `void`
 
 ###deleteRoom
-```C++
+```c++
     void deleteRoom(std::tring roomId);
 ```
 Sends a delete room request to the server. Result of the request is provided in the onDeleteRoomDone callback of the ZoneListener.
@@ -217,7 +217,7 @@ Sends a delete room request to the server. Result of the request is provided in 
 `void`
 
 ###subscribeRoom
-```C++
+```c++
     void subscribeRoom(std::string roomId);
 ```
 Sends a subscribe room request to the server. Result of the request is provided in the onSubscribeRoomDone callback of the RoomListener.
@@ -231,7 +231,7 @@ Sends a subscribe room request to the server. Result of the request is provided 
 'void'
 
 ###unsubscribeRoom
-```C++
+```c++
     void unsubscribeRoom(std::string roomId);
 ```
 Sends a unsubscribe room request to the server. Result of the request is provided in the onUnsubscribeRoomDone callback of the RoomListener.
@@ -245,7 +245,7 @@ Sends a unsubscribe room request to the server. Result of the request is provide
 `void`
 
 ###sendChat
-```C++
+```c++
     void sendChat(std::string message);
 ```
 Sends a chat message to room in which the user is currently joined. Result of the request is provided in the onSendChatDone callback of the ChatListener
@@ -259,7 +259,7 @@ Sends a chat message to room in which the user is currently joined. Result of th
 `void`
 
 ###sendupdatePeers
-```C++
+```c++
     void sendUpdatePeers(byte* update, int updateLength);
 ```
 Sends a custom update message to room in which the user is currently joined. Result of the request is provided in the onSendUpdateDone callback of the UpdateListener.
@@ -273,7 +273,7 @@ Sends a custom update message to room in which the user is currently joined. Res
 `void`
 
 ###getLiveRoomInfo
-```C++
+```c++
     void getLiveRoomInfo(std::string roomId);
 ```
 Retrieves live information of the room from the server. Result is provided in the onGetLiveRoomInfo callback of the RoomListener.
@@ -287,7 +287,7 @@ Retrieves live information of the room from the server. Result is provided in th
 `void`
 
 ###getLiveUserInfo
-```C++
+```c++
     void getLiveUserInfo(std::string username);
 ```
 Retrieves live information of the user from the server. Result is provided in the onGetLiveUserInfo callback of the ZoneListener.
@@ -301,7 +301,7 @@ Retrieves live information of the user from the server. Result is provided in th
 `void`
 
 ###getLiveLobbyInfo
-```C++
+```c++
     void getLiveLobbyInfo();
 ```
 Retrieves live information of the lobby from the server. Result is provided in the onGetLiveLobbyInfo callback of the LobbyListener.
@@ -313,7 +313,7 @@ Retrieves live information of the lobby from the server. Result is provided in t
 `void`
 
 ###setCustomUserData
-```C++
+```c++
     void setCustomUserData(std::string userName, std::string customData);
 ```
 Updates the custom data associated with the given user on the server. Result is provided in the onSetCustomUserDataDone callback of the ZoneListener.
@@ -330,7 +330,7 @@ customData - custom data that will be set for the user
 `void`
 
 ###updateRoomProperties
-```C++
+```c++
    void updateRoomProperties(std::string roomID, std::map<std::string,std::string> tableProperties, std::vector<std::string> removeArray);
 ```
 Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the RoomListener.
@@ -348,7 +348,7 @@ removeArray - properties that will be removed for the room
 `void`
 
 ###getOnlineUsers
-```C++
+```c++
     void getOnlineUsers();
 ```
 Retrieves usernames of all the users connected to the server. Result is provided in the onGetOnlineUsers callback of the ZoneListener.
@@ -360,7 +360,7 @@ Retrieves usernames of all the users connected to the server. Result is provided
 `void`
 
 ###getAllRooms
-```C++
+```c++
     void getAllRooms();
 ```
 Retrieves room ids of all the live rooms on the server. Result is provided in the onGetAllRoomsDone callback of the ZoneListener.
@@ -372,7 +372,7 @@ Retrieves room ids of all the live rooms on the server. Result is provided in th
 `void`
 
 ###getRoomWithNUser
-```C++
+```c++
     void getRoomWithNUser(int userCount);
 ```
 Retrieves information of the room that contain n user in it from the server. Result is
@@ -387,7 +387,7 @@ provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 `void`
 
 ###getRoomWithProperties
-```C++
+```c++
     void getRoomWithProperties(std::map<std::string,std::string> properties);
 ```
 Retrieves information of the room that contain specific properties from the server. Result is
@@ -402,7 +402,7 @@ provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 `void`
 
 ###setZoneRequestListener
-```C++
+```c++
   void setZoneRequestListener(ZoneRequestListener *listener);
 ```
 Set your listener object on which callbacks will be invoked when a response from the server is received for Zone level requests like create/deleteRoom, User requests etc.
@@ -416,7 +416,7 @@ Set your listener object on which callbacks will be invoked when a response from
 `void`
 
 ###setRoomRequestListener
-```C++
+```c++
    void setRoomRequestListener(RoomRequestListener *listener);
 ```
 Set your listener object on which callbacks will be invoked when a response from the server is received for Room requests like join/leaveRoom, subscribe/unsubscribeRoom and getLiveRoomInfo
@@ -430,7 +430,7 @@ Set your listener object on which callbacks will be invoked when a response from
 `void`
 
 ###setLobbyRequestListener
-```C++
+```c++
 void setLobbyRequestListener(LobbyRequestListener *listener);
 ```
 Set your listener object on which callbacks will be invoked when a response from the server is received for Lobby requests like join/leaveLobby, subscribe/unsubscribeLobby and getLiveLobbyInfo
@@ -444,7 +444,7 @@ Set your listener object on which callbacks will be invoked when a response from
 `void`
 
 ###setNotificationListener
-```C++
+```c++
   public void setNotificationListener(NotifyListener *listener);
 ```
 add your listener object on which callbacks will be invoked when a notification is received from the server for any resource that has been subscribed to.
@@ -458,7 +458,7 @@ add your listener object on which callbacks will be invoked when a notification 
 `void`
 
 ###setConnectionRequestListener
-```C++
+```c++
    void addConnectionRequestListener(ConnectionRequestListener *listener)
 ```
 Set your listener object on which callbacks will be invoked when a response from the server is received for connect, joinZone and disconnect APIs.
@@ -631,7 +631,7 @@ This event is raised in response to requests for matchmaking request(getRoomwith
 * [NotifyListener](CPP-API-Reference#notifylistener)
 
 ###ConnectionRequestListener
-```
+```c++
     /**
      * Invoked in response to a connect request.
      * @param event
@@ -647,7 +647,7 @@ This event is raised in response to requests for matchmaking request(getRoomwith
 ```
 
 ###RoomRequestListener
-```
+```c++
     /**
      * Invoked in response to a subscribeRoom request.
      * @param event
@@ -685,7 +685,7 @@ This event is raised in response to requests for matchmaking request(getRoomwith
 ```
 
 ###ZoneRequestListener
-```
+```c++
     /**
      * Invoked in response to a deleteRoom request.
      * @param event
@@ -725,7 +725,7 @@ This event is raised in response to requests for matchmaking request(getRoomwith
 ```
 
 ###LobbyRequestListener
-```
+```c++
     /**
      * Invoked in response to a joinLobby request.
      * @param event
@@ -754,7 +754,7 @@ This event is raised in response to requests for matchmaking request(getRoomwith
 ```
 
 ###UpdateRequestListener
-```
+```c++
     /**
      * Result of SendUpdatePeers request. The result value maps to a WarpResponseResultCode
      * @param result
@@ -763,7 +763,7 @@ This event is raised in response to requests for matchmaking request(getRoomwith
 ```
 
 ###ChatRequestListener
-```
+```c++
     /**
      * Result of SendChat request. The result value maps to a WarpResponseResultCode
      * @param result
@@ -772,7 +772,7 @@ This event is raised in response to requests for matchmaking request(getRoomwith
 ```
 
 ###NotifyListener
-```
+```c++
     /**
      * Invoked when a room is created. Lobby subscribers will receive this.
      * @param event
@@ -834,7 +834,7 @@ This event is raised in response to requests for matchmaking request(getRoomwith
 ```
 
 ## WarpClient Event Result Codes
-```C++
+```c++
     AppWarp::ResultCode::success = 0;
     AppWarp::ResultCode::auth_error = 1;
     AppWarp::ResultCode::resource_not_found = 2;
@@ -877,4 +877,4 @@ This occurs if the underlying TCP connection with AppWarp cloud service got brok
 
 **API NOT FOUND**
 
-This occurs if inavlid API Key was used initialization
+This occurs if inavlid API Key was used during initialization
