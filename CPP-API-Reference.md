@@ -877,4 +877,4 @@ This occurs if the underlying TCP connection with AppWarp cloud service got brok
 
 **API NOT FOUND**
 
-This occurs if inavlid API Key was used during initialization
+This occurs if invalid API Key was used during initialization
