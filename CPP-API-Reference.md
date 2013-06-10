@@ -1,0 +1,857 @@
+* [**WarpClient APIs**](Java-API-Reference#warpclient-apis)
+* [**WarpClient Events**](Java-API-Reference#warpclient-events)
+* [**WarpClient Listeners**](Java-API-Reference#warpclient-listeners)
+* [**WarpClient Event Result Codes**](Java-API-Reference#warpclient-event-result-codes)
+
+## WarpClient APIs
+* [initialize](Java-API-Reference#initialize)
+* [connectWithUserName](Java-API-Reference#connectwithusername)
+* [disconnect](Java-API-Reference#disconnect)
+* [joinLobby](Java-API-Reference#joinlobby)
+* [leaveLobby](Java-API-Reference#leavelobby) 
+* [subscribeLobby](Java-API-Reference#subscribelobby)
+* [unsubscribeLobby](Java-API-Reference#unsubscribelobby)
+* [joinRoom](Java-API-Reference#joinroom)
+* [joinRoomWithNUser](Java-API-Reference#joinroomwithnuser)
+* [joinRoomWithProperties](Java-API-Reference#joinroomwithproperties)
+* [leaveRoom](Java-API-Reference#leaveroom)
+* [createRoom](Java-API-Reference#createroom)
+* [deleteRoom](Java-API-Reference#deleteroom)
+* [subscribeRoom](Java-API-Reference#subscriberoom)
+* [unsubscribeRoom](Java-API-Reference#unsubscriberoom)
+* [sendChat](Java-API-Reference#sendchat)
+* [sendUpdatePeers](Java-API-Reference#sendupdatePeers)
+* [getLiveRoomInfo](Java-API-Reference#getliveroominfo)
+* [getLiveUserInfo](Java-API-Reference#getliveuserinfo)
+* [getLiveLobbyInfo](Java-API-Reference#getlivelobbyinfo)
+* [setCustomUserData](Java-API-Reference#setcustomuserdata)
+* [updateRoomProperties](Java-API-Reference#updateroomproperties)
+* [getOnlineUsers](Java-API-Reference#getonlineusers)
+* [getAllRooms](Java-API-Reference#getallrooms)
+* [getRoomWithNUser](Java-API-Reference#getroomwithnuser)
+* [getRoomWithProperties](Java-API-Reference#getroomwithproperties)
+* [addZoneRequestListener](Java-API-Reference#addzonerequestlistener)
+* [addRoomRequestListener](Java-API-Reference#addroomrequestlistener)
+* [addLobbyRequestListener](Java-API-Reference#addlobbyrequestlistener)
+* [addNotificationListener](Java-API-Reference#addnotificationlistener)
+* [addConnectionRequestListener](Java-API-Reference#addconnectionrequestlistener)
+
+###initialize
+```javascript
+   public static void initialize(String apiKey, String privateKey)
+```
+Initializes the singleton instance of WarpClient with the developer credentials
+
+**Parameters**
+
+```
+apiKey - The Application key given when the application was created.
+secretKey - The secret key corresponding to the application key given when the application was created.
+```
+
+**Returns**
+
+`void`
+
+###connectWithUserName
+```javascript
+  public void connectWithUserName(String username)
+```
+Initiates your connection with the WARP server. The result of the operation is provided in the onConnectDone callback of the ConnectionListener.
+
+**Parameters**
+
+`username - Username of the player`
+
+**Returns**
+
+`void`
+
+###disconnect
+```javascript
+    public void disconnect()
+```
+Disconnects the connection with the WARP server. The result for this request will be provided in the onDisconnectDone callback of the ConnectionListener
+
+**Parameters**
+
+**Returns**
+
+`void`
+
+###joinLobby
+```javascript
+   public void joinLobby()
+```
+Sends a join lobby request to the server. Result of the request is provided in the onJoinLobbyDone callback of the LobbyListener
+
+**Parameters**
+
+**Returns**
+
+`void`
+
+###leaveLobby
+```javascript
+    public void leaveLobby()
+```
+Sends a leave lobby request to the server. Result of the request is provided in the onLeaveLobbyDone callback of the LobbyListener
+
+**Parameters**
+
+**Returns**
+
+`void`
+
+###subscribeLobby
+```javascript
+    public void subscribeLobby()
+```
+Sends a subscribe lobby request to the server. Result of the request is provided in the onSubscribeLobbyDone callback of the LobbyListener
+
+**Parameters**
+
+**Returns**
+
+`void`
+
+###unsubscribeLobby
+```javascript
+    public void unsubscribeLobby()
+```
+Sends a unsubscribe lobby request to the server. Result of the request is provided in the onUnsubscribeLobbyDone callback of the LobbyListener
+
+**Parameters**
+
+**Returns**
+
+`void`
+
+###joinRoom
+```javascript
+    public void joinRoom(String roomId)
+```
+Sends a join room request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
+
+**Parameters**
+
+`roomId - Id of the room to be joined`
+
+**Returns**
+
+`void`
+
+###joinRoomWithNUser
+```javascript
+    public void joinRoomWithNUser(int userCount)
+```
+Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
+
+**Parameters**
+
+`userCount- number of users in room to be joined`
+
+**Returns**
+
+`void`
+
+###joinRoomWithProperties
+```javascript
+    public void joinRoomWithProperties(Hashtable<String,Object> tableProperties)
+```
+Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
+
+**Parameters**
+
+`tableProperties- properties of the room to be joined`
+
+**Returns**
+
+`void`
+
+###leaveRoom
+```javascript
+    public void leaveRoom(String roomId)
+```
+Sends a leave room request to the server. Result of the request is provided in the onLeaveRoomDone callback of the RoomListener
+
+**Parameters**
+
+`roomId - Id of the room to be left`
+
+**Returns**
+
+`void`
+
+###createRoom
+```javascript
+    public void createRoom(String name, String owner, int maxUsers,Hashtable<String,Object> tableProperties)
+```
+Sends a create room request to the server with the given parameters. Result of the request is provided in the onCreateRoomDone callback of the ZoneListener.
+
+**Parameters**
+
+```
+name - name of the room
+owner - administrator of the room
+maxUsers - number of maximum users allowed in the room
+tableProperties - properties of room for matchmaking (pass null if not required)
+```
+
+**Returns**
+
+`void`
+
+###deleteRoom
+```javascript
+    public void deleteRoom(String roomId)
+```
+Sends a delete room request to the server. Result of the request is provided in the onDeleteRoomDone callback of the ZoneListener.
+
+**Parameters**
+
+`roomId - Id of the room to be deleted`
+
+**Returns**
+
+`void`
+
+###subscribeRoom
+```javascript
+    public void subscribeRoom(String roomId)
+```
+Sends a subscribe room request to the server. Result of the request is provided in the onSubscribeRoomDone callback of the RoomListener.
+
+**Parameters**
+
+`roomId - Id of the room to be subscribed`
+
+**Returns**
+
+'void'
+
+###unsubscribeRoom
+```javascript
+    public void unsubscribeRoom(String roomId)
+```
+Sends a unsubscribe room request to the server. Result of the request is provided in the onUnsubscribeRoomDone callback of the RoomListener.
+
+**Parameters**
+
+`roomId - Id of the room to be subscribed`
+
+**Returns**
+
+`void`
+
+###sendChat
+```javascript
+    public void sendChat(String message)
+```
+Sends a chat message to room in which the user is currently joined. Result of the request is provided in the onSendChatDone callback of the ChatListener
+
+**Parameters**
+
+`message - message to be send`
+
+**Returns**
+
+`void`
+
+###sendupdatePeers
+```javascript
+    public void sendUpdatePeers(byte[] update)
+```
+Sends a custom update message to room in which the user is currently joined. Result of the request is provided in the onSendUpdateDone callback of the UpdateListener.
+
+**Parameters**
+
+`update - binary data to be send`
+
+**Returns**
+
+`void`
+
+###getLiveRoomInfo
+```javascript
+    public void getLiveRoomInfo(String roomId)
+```
+Retrieves live information of the room from the server. Result is provided in the onGetLiveRoomInfo callback of the RoomListener.
+
+**Parameters**
+
+`roomId - Id of the room`
+
+**Returns**
+
+`void`
+
+###getLiveUserInfo
+```javascript
+    public void getLiveUserInfo(String username)
+```
+Retrieves live information of the user from the server. Result is provided in the onGetLiveUserInfo callback of the ZoneListener.
+
+**Parameters**
+
+`username - user who's information is requested`
+
+**Returns**
+
+`void`
+
+###getLiveLobbyInfo
+```javascript
+    public void getLiveLobbyInfo()
+```
+Retrieves live information of the lobby from the server. Result is provided in the onGetLiveLobbyInfo callback of the LobbyListener.
+
+**Parameters**
+
+**Returns**
+
+`void`
+
+###setCustomUserData
+```javascript
+    public void setCustomUserData(String userName, String customData)
+```
+Updates the custom data associated with the given user on the server. Result is provided in the onSetCustomUserDataDone callback of the ZoneListener.
+
+**Parameters**
+
+```
+userName - user for whom custom data has to be update
+customData - custom data that will be set for the user
+```
+
+**Returns**
+
+`void`
+
+###updateRoomProperties
+```javascript
+   public void updateRoomProperties(String roomID, Hashtable<String,Object> tableProperties, String[] removeArray)
+```
+Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the RoomListener.
+
+**Parameters**
+
+```
+roomId - Id of the room
+tableProperties - properties that will be set for the room
+removeArray - properties that will be removed for the room
+```
+
+**Returns**
+
+`void`
+
+###getOnlineUsers
+```javascript
+    public void getOnlineUsers()
+```
+Retrieves usernames of all the users connected to the server. Result is provided in the onGetOnlineUsers callback of the ZoneListener.
+
+**Parameters**
+
+**Returns**
+
+`void`
+
+###getAllRooms
+```javascript
+    public void getAllRooms()
+```
+Retrieves room ids of all the live rooms on the server. Result is provided in the onGetAllRoomsDone callback of the ZoneListener.
+
+**Parameters**
+
+**Returns**
+
+`void`
+
+###getRoomWithNUser
+```javascript
+    public void getRoomWithNUser(int userCount)
+```
+Retrieves information of the room that contain n user in it from the server. Result is
+provided in the onGetMatchedRoomsDone callback of the ZoneListener.
+
+**Parameters**
+
+`userCount- number of users in room to be joined`
+
+**Returns**
+
+`void`
+
+###getRoomWithProperties
+```javascript
+    public void getRoomWithProperties(Hashtable<String,Object> properties)
+```
+Retrieves information of the room that contain specific properties from the server. Result is
+provided in the onGetMatchedRoomsDone callback of the ZoneListener.
+
+**Parameters**
+
+`properties- properties of the room to be joined`
+
+**Returns**
+
+`void`
+
+###addZoneRequestListener
+```javascript
+  public void addZoneRequestListener(ZoneRequestListener listener)
+```
+add your listener object on which callbacks will be invoked when a response from the server is received for Zone level requests like create/deleteRoom, User requests etc.
+
+**Parameters**
+
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
+
+###addRoomRequestListener
+```javascript
+   public void addRoomRequestListener(RoomRequestListener listener)
+```
+add your listener object on which callbacks will be invoked when a response from the server is received for Room requests like join/leaveRoom, subscribe/unsubscribeRoom and getLiveRoomInfo
+
+**Parameters**
+
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
+
+###addLobbyRequestListener
+```javascript
+public void addLobbyRequestListener(LobbyRequestListener listener)
+```
+add your listener object on which callbacks will be invoked when a response from the server is received for Lobby requests like join/leaveLobby, subscribe/unsubscribeLobby and getLiveLobbyInfo
+
+**Parameters**
+
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
+
+###addNotificationListener
+```javascript
+  public void addNotificationListener(NotifyListener listener)
+```
+add your listener object on which callbacks will be invoked when a notification is received from the server for any resource that has been subscribed to.
+
+**Parameters**
+
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
+
+###addConnectionRequestListener
+```javascript
+   public void addConnectionRequestListener(ConnectionRequestListener listener)
+```
+add your listener object on which callbacks will be invoked when a response from the server is received for connect, joinZone and disconnect APIs.
+
+**Parameters**
+
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
+
+## WarpClient Events
+* [AllRoomsEvent](Java-API-Reference#allroomsevent)
+* [AllUsersEvent](Java-API-Reference#allusersevent)
+* [ChatEvent](Java-API-Reference#chatevent)
+* [ConnectEvent](Java-API-Reference#connectevent)
+* [LiveRoomInfoEvent](Java-API-Reference#liveroominfoevent)
+* [LiveUserInfoEvent](Java-API-Reference#liveuserinfoevent)
+* [LobbyData](Java-API-Reference#lobbydata)
+* [LobbyEvent](Java-API-Reference#lobbyevent)
+* [RoomEvent](Java-API-Reference#roomevent)
+* [RoomData](Java-API-Reference#roomdata)
+* [UpdateEvent](Java-API-Reference#updateevent)
+* [MatchedRoomEvent](Java-API-Reference#matchedroomevent)
+
+###AllRoomsEvent
+
+This event is raised in response to the getAllRooms request. It is passed in the registered ZoneRequestListener's onGetAllRoomsDone request. It exposes the following properties
+
+```
+byte result
+String[] roomIds
+```
+
+###AllUsersEvent
+
+This event is raised in response to the getOnlineUsers request. It is passed in the registered ZoneRequestListener's onGetOnlineUsersDone method. It exposes the following properties
+
+```
+byte result
+String[] userNames
+```
+
+Represents an array of usernames for all the online users if the request is successful.
+
+###ChatEvent
+
+This event is raised when a chat notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onChatReceived method. It exposes the following properties
+
+```
+String message
+String sender
+String locationId
+boolean isLocationLobby
+```
+
+###ConnectEvent
+
+This event is raised in response to a connectWithUsername request. It is passed in the registered ConnectionRequestListener's onConnectDone method. It exposes the following properties
+
+```
+byte result
+```
+
+###LiveRoomInfoEvent
+
+This event is raised in response to the getLiveRoomInfo or getLiveLobbyInfo request. It is passed in the registered RoomRequestListener's onGetLiveRoomInfoDone method and in the LobbyRequestListener's onGetLiveLobbyInfoDone method. It exposes the following properties
+
+```
+String[] joinedUsers
+String customData
+Hashtable<String,Object> properties
+```
+
+###LiveUserInfoEvent
+
+This event is raised in response to the getLiveUserInfo request. It is passed in the registered ZoneRequestListener's onGetLiverUserInfo request method. It exposes the following properties
+
+```
+byte result
+String locationId
+name
+String customData
+boolean isLocationLobby
+```
+
+###LobbyData
+
+This represents a construct for holding lobby information. It exposes the following properties
+
+```
+String roomId
+String owner
+int maxUsers
+String name
+boolean isPrimary
+```
+
+###LobbyEvent
+
+This event is raised in response to requests for join/leave/subscribe/unsubscribe lobby. It is passed in the corresponding methods of the registered LobbyRequestListener. It exposes the following properties.
+
+```
+LobbyData data
+byte result
+```
+
+###RoomData
+
+This represents a construct for holding room information. It exposes the following properties
+
+```
+String roomId
+String owner
+int maxUsers
+String name
+```
+
+###RoomEvent
+
+This event is raised in response to requests for join/leave/subscribe/unsubscribe room. It is passed in the corresponding methods of the registered RoomRequestListener. It exposes the following properties.
+
+```
+RoomData data
+byte result
+```
+
+###UpdateEvent
+
+This event is raised when a updatePeers notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onUpdatePeersReceived method. It exposes the following properties
+
+```
+byte[] update
+boolean isUDP
+```
+
+###MatchedRoomEvent
+
+This event is raised in response to requests for matchmaking request(getRoomwithNUsers/getRoomWithProperties). It is passed in the corresponding methods of the registered ZoneRequestListener. It exposes the following properties.
+
+```
+byte[] result
+RoomData[] roomData
+```
+
+## WarpClient Listeners
+* [ConnectionRequestListener](Java-API-Reference#connectionrequestlistener)
+* [RoomRequestListener](Java-API-Reference#roomrequestlistener)
+* [ZoneRequestListener](Java-API-Reference#zonerequestlistener)
+* [LobbyRequestListener](Java-API-Reference#lobbyrequestlistener)
+* [UpdateRequestListener](Java-API-Reference#updaterequestlistener)
+* [ChatRequestListener](Java-API-Reference#chatrequestlistener)
+* [NotifyListener](Java-API-Reference#notifylistener)
+
+###ConnectionRequestListener
+```
+    /**
+     * Invoked in response to a connect request.
+     * @param event
+     */
+    public void onConnectDone(ConnectEvent event);
+
+    /**
+     * Invoked in response to a disconnect request.
+     * @param event
+     */
+    public void onDisconnectDone(ConnectEvent event);
+
+```
+
+###RoomRequestListener
+```
+    /**
+     * Invoked in response to a subscribeRoom request.
+     * @param event
+     */
+    public void onSubscribeRoomDone(RoomEvent event);
+    /**
+     * Invoked in response to a UnSubscribeRoom request.
+     * @param event
+     */
+    public void onUnSubscribeRoomDone(RoomEvent event);
+    /**
+     * Invoked in response to a joinRoom request.
+     * @param event
+     */
+    public void onJoinRoomDone(RoomEvent event);
+    /**
+     * Invoked in response to a leaveRoom request.
+     * @param event
+     */
+    public void onLeaveRoomDone(RoomEvent event);
+    /**
+     * Invoked in response to a getLiveRoomInfo request.
+     * @param event
+     */
+    public void onGetLiveRoomInfoDone(LiveRoomInfoEvent event);
+    /**
+     * Invoked in response to a setCustomRoomData request.
+     * @param event
+     */
+    public void onSetCustomRoomDataDone(LiveRoomInfoEvent event);
+    /* TODO Added by saurav for match making
+     * Invoked in response to add property to any room
+     */
+    public void onUpdatePropertyDone(LiveRoomInfoEvent event);
+```
+
+###ZoneRequestListener
+```
+    /**
+     * Invoked in response to a deleteRoom request.
+     * @param event
+     */
+    public void onDeleteRoomDone(RoomEvent event);
+    /**
+     * Invoked in response to a getAllRooms request.
+     * @param event
+     */
+    public void onGetAllRoomsDone(AllRoomsEvent event);
+    /**
+     * Invoked in response to a createRoom request.
+     * @param event
+     */
+    public void onCreateRoomDone(RoomEvent event);
+    /**
+     * Invoked in response to a getOnlineUsers request.
+     * @param event
+     */
+    public void onGetOnlineUsersDone(AllUsersEvent event);
+    /**
+     * Invoked in response to a getLiveUserInfo request.
+     * @param event
+     */
+    public void onGetLiveUserInfoDone(LiveUserInfoEvent event);
+    /**
+     * Invoked in response to a setCustomRoomData request.
+     * @param event
+     */
+    public void onSetCustomUserDataDone(LiveUserInfoEvent event);
+    
+     /**
+     * Invoked in response to a getMatchMaking Rooms request.
+     * @param event
+     */
+    public void onGetMatchedRoomsDone(MatchedRoomsEvent event);
+```
+
+###LobbyRequestListener
+```
+    /**
+     * Invoked in response to a joinLobby request.
+     * @param event
+     */
+    public void onJoinLobbyDone(LobbyEvent event);
+    /**
+     * Invoked in response to a leaveLobby request.
+     * @param event
+     */
+    public void onLeaveLobbyDone(LobbyEvent event);
+    /**
+     * Invoked in response to a subscribeLobby request.
+     * @param event
+     */
+    public void onSubscribeLobbyDone(LobbyEvent event);
+    /**
+     * Invoked in response to a UnSubscribeLobby request.
+     * @param event
+     */
+    public void onUnSubscribeLobbyDone(LobbyEvent event);
+    /**
+     * Invoked in response to a getLiveLobbyInfo request.
+     * @param event
+     */
+    public void onGetLiveLobbyInfoDone(LiveRoomInfoEvent event);
+```
+
+###UpdateRequestListener
+```
+    /**
+     * Result of SendUpdatePeers request. The result value maps to a WarpResponseResultCode
+     * @param result
+     */
+    public void onSendUpdateDone(byte result);
+```
+
+###ChatRequestListener
+```
+    /**
+     * Result of SendChat request. The result value maps to a WarpResponseResultCode
+     * @param result
+     */
+    public void onSendChatDone(byte result);
+```
+
+###NotifyListener
+```
+    /**
+     * Invoked when a room is created. Lobby subscribers will receive this.
+     * @param event
+     */
+    public void onRoomCreated(RoomData event);
+    /**
+     * Invoked when a room is deleted. Lobby subscribers will receive this.
+     * @param event
+     */
+    public void onRoomDestroyed(RoomData event);
+    /**
+     * Invoked when a user leaves a room. Lobby and the concerned room subscribers 
+     * will receive this.
+     * @param event
+     * @param username
+     */
+    public void onUserLeftRoom(RoomData event, String username);
+    /**
+     * Invoked when a user joins a room. Lobby and the concerned room subscribers 
+     * will receive this.
+     * @param event
+     * @param username
+     */
+    public void onUserJoinedRoom(RoomData event, String username);
+
+    /**
+     * Invoked when a user leaves a lobby. Lobby subscribers will receive this.
+     * @param event
+     * @param username
+     */
+    public void onUserLeftLobby(LobbyData event, String username);
+    /**
+     * Invoked when a user joins a lobby. Lobby subscribers will receive this.
+     * @param event
+     * @param username
+     */
+    public void onUserJoinedLobby(LobbyData event, String username);    
+    
+    /**
+     * Invoked when a joined user sends a chat. Rooms subscribers will receive this.
+     * @param event
+     */
+    public void onChatReceived(ChatEvent event);
+    /**
+     * Invoked when a joined user sends a updatePeers request. Rooms subscribers 
+     * will receive this.
+     * @param event
+     */
+    public void onUpdatePeersReceived(UpdateEvent event);
+    /**
+     * Invoked when a user change room property. Lobby and the concerned room subscribers 
+     * will receive this.
+     * @param event
+     * @param username
+     */
+    public void onUserChangeRoomProperty(RoomData event, String username, Hashtable properties);
+```
+
+## WarpClient Event Result Codes
+```java
+    public static final byte SUCCESS = 0;    
+    public static final byte AUTH_ERROR = 1;    
+    public static final byte RESOURCE_NOT_FOUND = 2;    
+    public static final byte RESOURCE_MOVED = 3;     
+    public static final byte BAD_REQUEST = 4;
+    public static final byte CONNECTION_ERR = 5;
+    public static final byte UNKNOWN_ERROR = 6;
+    public static final byte RESULT_SIZE_ERROR = 7;
+```
+
+**SUCCESS**
+
+The request was successfully received and processed by the server.
+
+**AUTH_ERROR**
+
+The session id sent in the request was incorrect. This can happen if the client connects without 
+initializing with the correct keys.
+
+**RESOURCE_NOT_FOUND**
+
+The resource for which the request was intended is not known to the server. For example a bad room id is given to a joinRoom request.
+
+**RESOURCE_MOVED**
+
+The resource for which the request was intended to has moved to a state where it can't process the request. For example, if a client sends a chat or updatePeers message and the connected user is not present in any room.
+
+**UNKNOWN_ERROR**
+
+This is an unexpected error. Retrying the request is recommended if this happens.
+
+**BAD_REQUEST**
+
+This occurs if the parameters passed to the request are invalid. For example if null or empty string is passed in the roomId parameter of a joinRoom request.
+
+**CONNECTION_ERR**
+
+This occurs if the underlying TCP connection with AppWarp cloud service got broken. The client will need to reconnect to the service and retry the operation. 
