@@ -1,44 +1,44 @@
-* [**WarpClient APIs**](Java-API-Reference#warpclient-apis)
-* [**WarpClient Events**](Java-API-Reference#warpclient-events)
-* [**WarpClient Listeners**](Java-API-Reference#warpclient-listeners)
-* [**WarpClient Event Result Codes**](Java-API-Reference#warpclient-event-result-codes)
+* [**WarpClient APIs**](CPP-API-Reference#warpclient-apis)
+* [**WarpClient Events**](CPP-API-Reference#warpclient-events)
+* [**WarpClient Listeners**](CPP-API-Reference#warpclient-listeners)
+* [**WarpClient Event Result Codes**](CPP-API-Reference#warpclient-event-result-codes)
 
 ## WarpClient APIs
-* [initialize](Java-API-Reference#initialize)
-* [connectWithUserName](Java-API-Reference#connectwithusername)
-* [disconnect](Java-API-Reference#disconnect)
-* [joinLobby](Java-API-Reference#joinlobby)
-* [leaveLobby](Java-API-Reference#leavelobby) 
-* [subscribeLobby](Java-API-Reference#subscribelobby)
-* [unsubscribeLobby](Java-API-Reference#unsubscribelobby)
-* [joinRoom](Java-API-Reference#joinroom)
-* [joinRoomWithNUser](Java-API-Reference#joinroomwithnuser)
-* [joinRoomWithProperties](Java-API-Reference#joinroomwithproperties)
-* [leaveRoom](Java-API-Reference#leaveroom)
-* [createRoom](Java-API-Reference#createroom)
-* [deleteRoom](Java-API-Reference#deleteroom)
-* [subscribeRoom](Java-API-Reference#subscriberoom)
-* [unsubscribeRoom](Java-API-Reference#unsubscriberoom)
-* [sendChat](Java-API-Reference#sendchat)
-* [sendUpdatePeers](Java-API-Reference#sendupdatePeers)
-* [getLiveRoomInfo](Java-API-Reference#getliveroominfo)
-* [getLiveUserInfo](Java-API-Reference#getliveuserinfo)
-* [getLiveLobbyInfo](Java-API-Reference#getlivelobbyinfo)
-* [setCustomUserData](Java-API-Reference#setcustomuserdata)
-* [updateRoomProperties](Java-API-Reference#updateroomproperties)
-* [getOnlineUsers](Java-API-Reference#getonlineusers)
-* [getAllRooms](Java-API-Reference#getallrooms)
-* [getRoomWithNUser](Java-API-Reference#getroomwithnuser)
-* [getRoomWithProperties](Java-API-Reference#getroomwithproperties)
-* [addZoneRequestListener](Java-API-Reference#addzonerequestlistener)
-* [addRoomRequestListener](Java-API-Reference#addroomrequestlistener)
-* [addLobbyRequestListener](Java-API-Reference#addlobbyrequestlistener)
-* [addNotificationListener](Java-API-Reference#addnotificationlistener)
-* [addConnectionRequestListener](Java-API-Reference#addconnectionrequestlistener)
+* [initialize](CPP-API-Reference#initialize)
+* [connect](CPP-API-Reference#connect)
+* [disconnect](CPP-API-Reference#disconnect)
+* [joinLobby](CPP-API-Reference#joinlobby)
+* [leaveLobby](CPP-API-Reference#leavelobby) 
+* [subscribeLobby](CPP-API-Reference#subscribelobby)
+* [unsubscribeLobby](CPP-API-Reference#unsubscribelobby)
+* [joinRoom](CPP-API-Reference#joinroom)
+* [joinRoomWithNUser](CPP-API-Reference#joinroomwithnuser)
+* [joinRoomWithProperties](CPP-API-Reference#joinroomwithproperties)
+* [leaveRoom](CPP-API-Reference#leaveroom)
+* [createRoom](CPP-API-Reference#createroom)
+* [deleteRoom](CPP-API-Reference#deleteroom)
+* [subscribeRoom](CPP-API-Reference#subscriberoom)
+* [unsubscribeRoom](CPP-API-Reference#unsubscriberoom)
+* [sendChat](CPP-API-Reference#sendchat)
+* [sendUpdatePeers](CPP-API-Reference#sendupdatePeers)
+* [getLiveRoomInfo](CPP-API-Reference#getliveroominfo)
+* [getLiveUserInfo](CPP-API-Reference#getliveuserinfo)
+* [getLiveLobbyInfo](CPP-API-Reference#getlivelobbyinfo)
+* [setCustomUserData](CPP-API-Reference#setcustomuserdata)
+* [updateRoomProperties](CPP-API-Reference#updateroomproperties)
+* [getOnlineUsers](CPP-API-Reference#getonlineusers)
+* [getAllRooms](CPP-API-Reference#getallrooms)
+* [getRoomWithNUser](CPP-API-Reference#getroomwithnuser)
+* [getRoomWithProperties](CPP-API-Reference#getroomwithproperties)
+* [addZoneRequestListener](CPP-API-Reference#setzonerequestlistener)
+* [addRoomRequestListener](CPP-API-Reference#setroomrequestlistener)
+* [addLobbyRequestListener](CPP-API-Reference#setlobbyrequestlistener)
+* [addNotificationListener](CPP-API-Reference#setnotificationlistener)
+* [addConnectionRequestListener](CPP-API-Reference#setconnectionrequestlistener)
 
 ###initialize
-```javascript
-   public static void initialize(String apiKey, String privateKey)
+```C++
+   static void initialize(std::string apiKey, std::string secretKey);
 ```
 Initializes the singleton instance of WarpClient with the developer credentials
 
@@ -53,9 +53,9 @@ secretKey - The secret key corresponding to the application key given when the a
 
 `void`
 
-###connectWithUserName
-```javascript
-  public void connectWithUserName(String username)
+###connect
+```C++
+  void connect(std::string username);
 ```
 Initiates your connection with the WARP server. The result of the operation is provided in the onConnectDone callback of the ConnectionListener.
 
@@ -68,8 +68,8 @@ Initiates your connection with the WARP server. The result of the operation is p
 `void`
 
 ###disconnect
-```javascript
-    public void disconnect()
+```C++
+    void disconnect();
 ```
 Disconnects the connection with the WARP server. The result for this request will be provided in the onDisconnectDone callback of the ConnectionListener
 
@@ -80,8 +80,8 @@ Disconnects the connection with the WARP server. The result for this request wil
 `void`
 
 ###joinLobby
-```javascript
-   public void joinLobby()
+```C++
+   void joinLobby();
 ```
 Sends a join lobby request to the server. Result of the request is provided in the onJoinLobbyDone callback of the LobbyListener
 
@@ -92,8 +92,8 @@ Sends a join lobby request to the server. Result of the request is provided in t
 `void`
 
 ###leaveLobby
-```javascript
-    public void leaveLobby()
+```C++
+    void leaveLobby();
 ```
 Sends a leave lobby request to the server. Result of the request is provided in the onLeaveLobbyDone callback of the LobbyListener
 
@@ -104,8 +104,8 @@ Sends a leave lobby request to the server. Result of the request is provided in 
 `void`
 
 ###subscribeLobby
-```javascript
-    public void subscribeLobby()
+```C++
+    void subscribeLobby();
 ```
 Sends a subscribe lobby request to the server. Result of the request is provided in the onSubscribeLobbyDone callback of the LobbyListener
 
@@ -116,8 +116,8 @@ Sends a subscribe lobby request to the server. Result of the request is provided
 `void`
 
 ###unsubscribeLobby
-```javascript
-    public void unsubscribeLobby()
+```C++
+    void unsubscribeLobby();
 ```
 Sends a unsubscribe lobby request to the server. Result of the request is provided in the onUnsubscribeLobbyDone callback of the LobbyListener
 
@@ -128,8 +128,8 @@ Sends a unsubscribe lobby request to the server. Result of the request is provid
 `void`
 
 ###joinRoom
-```javascript
-    public void joinRoom(String roomId)
+```C++
+    void joinRoom(std::string roomId);
 ```
 Sends a join room request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
 
@@ -142,8 +142,8 @@ Sends a join room request to the server. Result of the request is provided in th
 `void`
 
 ###joinRoomWithNUser
-```javascript
-    public void joinRoomWithNUser(int userCount)
+```C++
+    void joinRoomWithNUser(int userCount);
 ```
 Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
 
@@ -156,8 +156,8 @@ Sends a join room match making request to the server. Result of the request is p
 `void`
 
 ###joinRoomWithProperties
-```javascript
-    public void joinRoomWithProperties(Hashtable<String,Object> tableProperties)
+```C++
+    void joinRoomWithProperties(std::map<std::string,std::string> tableProperties);
 ```
 Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
 
@@ -170,8 +170,8 @@ Sends a join room match making request to the server. Result of the request is p
 `void`
 
 ###leaveRoom
-```javascript
-    public void leaveRoom(String roomId)
+```C++
+    void leaveRoom(std::string roomId);
 ```
 Sends a leave room request to the server. Result of the request is provided in the onLeaveRoomDone callback of the RoomListener
 
@@ -184,8 +184,8 @@ Sends a leave room request to the server. Result of the request is provided in t
 `void`
 
 ###createRoom
-```javascript
-    public void createRoom(String name, String owner, int maxUsers,Hashtable<String,Object> tableProperties)
+```C++
+    void createRoom(std::string name, std::string owner, int maxUsers, std::map<std::string,std::string> tableProperties);
 ```
 Sends a create room request to the server with the given parameters. Result of the request is provided in the onCreateRoomDone callback of the ZoneListener.
 
@@ -203,8 +203,8 @@ tableProperties - properties of room for matchmaking (pass null if not required)
 `void`
 
 ###deleteRoom
-```javascript
-    public void deleteRoom(String roomId)
+```C++
+    void deleteRoom(std::tring roomId);
 ```
 Sends a delete room request to the server. Result of the request is provided in the onDeleteRoomDone callback of the ZoneListener.
 
@@ -217,8 +217,8 @@ Sends a delete room request to the server. Result of the request is provided in 
 `void`
 
 ###subscribeRoom
-```javascript
-    public void subscribeRoom(String roomId)
+```C++
+    void subscribeRoom(std::string roomId);
 ```
 Sends a subscribe room request to the server. Result of the request is provided in the onSubscribeRoomDone callback of the RoomListener.
 
@@ -231,8 +231,8 @@ Sends a subscribe room request to the server. Result of the request is provided 
 'void'
 
 ###unsubscribeRoom
-```javascript
-    public void unsubscribeRoom(String roomId)
+```C++
+    void unsubscribeRoom(std::string roomId);
 ```
 Sends a unsubscribe room request to the server. Result of the request is provided in the onUnsubscribeRoomDone callback of the RoomListener.
 
@@ -245,8 +245,8 @@ Sends a unsubscribe room request to the server. Result of the request is provide
 `void`
 
 ###sendChat
-```javascript
-    public void sendChat(String message)
+```C++
+    void sendChat(std::string message);
 ```
 Sends a chat message to room in which the user is currently joined. Result of the request is provided in the onSendChatDone callback of the ChatListener
 
@@ -259,8 +259,8 @@ Sends a chat message to room in which the user is currently joined. Result of th
 `void`
 
 ###sendupdatePeers
-```javascript
-    public void sendUpdatePeers(byte[] update)
+```C++
+    void sendUpdatePeers(byte* update, int updateLength);
 ```
 Sends a custom update message to room in which the user is currently joined. Result of the request is provided in the onSendUpdateDone callback of the UpdateListener.
 
@@ -273,8 +273,8 @@ Sends a custom update message to room in which the user is currently joined. Res
 `void`
 
 ###getLiveRoomInfo
-```javascript
-    public void getLiveRoomInfo(String roomId)
+```C++
+    void getLiveRoomInfo(std::string roomId);
 ```
 Retrieves live information of the room from the server. Result is provided in the onGetLiveRoomInfo callback of the RoomListener.
 
@@ -287,8 +287,8 @@ Retrieves live information of the room from the server. Result is provided in th
 `void`
 
 ###getLiveUserInfo
-```javascript
-    public void getLiveUserInfo(String username)
+```C++
+    void getLiveUserInfo(std::string username);
 ```
 Retrieves live information of the user from the server. Result is provided in the onGetLiveUserInfo callback of the ZoneListener.
 
@@ -301,8 +301,8 @@ Retrieves live information of the user from the server. Result is provided in th
 `void`
 
 ###getLiveLobbyInfo
-```javascript
-    public void getLiveLobbyInfo()
+```C++
+    void getLiveLobbyInfo();
 ```
 Retrieves live information of the lobby from the server. Result is provided in the onGetLiveLobbyInfo callback of the LobbyListener.
 
@@ -313,8 +313,8 @@ Retrieves live information of the lobby from the server. Result is provided in t
 `void`
 
 ###setCustomUserData
-```javascript
-    public void setCustomUserData(String userName, String customData)
+```C++
+    void setCustomUserData(std::string userName, std::string customData);
 ```
 Updates the custom data associated with the given user on the server. Result is provided in the onSetCustomUserDataDone callback of the ZoneListener.
 
@@ -330,8 +330,8 @@ customData - custom data that will be set for the user
 `void`
 
 ###updateRoomProperties
-```javascript
-   public void updateRoomProperties(String roomID, Hashtable<String,Object> tableProperties, String[] removeArray)
+```C++
+   void updateRoomProperties(std::string roomID, std::map<std::string,std::string> tableProperties, std::vector<std::string> removeArray);
 ```
 Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the RoomListener.
 
@@ -348,8 +348,8 @@ removeArray - properties that will be removed for the room
 `void`
 
 ###getOnlineUsers
-```javascript
-    public void getOnlineUsers()
+```C++
+    void getOnlineUsers();
 ```
 Retrieves usernames of all the users connected to the server. Result is provided in the onGetOnlineUsers callback of the ZoneListener.
 
@@ -360,8 +360,8 @@ Retrieves usernames of all the users connected to the server. Result is provided
 `void`
 
 ###getAllRooms
-```javascript
-    public void getAllRooms()
+```C++
+    void getAllRooms();
 ```
 Retrieves room ids of all the live rooms on the server. Result is provided in the onGetAllRoomsDone callback of the ZoneListener.
 
@@ -372,8 +372,8 @@ Retrieves room ids of all the live rooms on the server. Result is provided in th
 `void`
 
 ###getRoomWithNUser
-```javascript
-    public void getRoomWithNUser(int userCount)
+```C++
+    void getRoomWithNUser(int userCount);
 ```
 Retrieves information of the room that contain n user in it from the server. Result is
 provided in the onGetMatchedRoomsDone callback of the ZoneListener.
@@ -387,8 +387,8 @@ provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 `void`
 
 ###getRoomWithProperties
-```javascript
-    public void getRoomWithProperties(Hashtable<String,Object> properties)
+```C++
+    void getRoomWithProperties(std::map<std::string,std::string> properties);
 ```
 Retrieves information of the room that contain specific properties from the server. Result is
 provided in the onGetMatchedRoomsDone callback of the ZoneListener.
@@ -401,11 +401,11 @@ provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 
 `void`
 
-###addZoneRequestListener
-```javascript
-  public void addZoneRequestListener(ZoneRequestListener listener)
+###setZoneRequestListener
+```C++
+  void setZoneRequestListener(ZoneRequestListener *listener);
 ```
-add your listener object on which callbacks will be invoked when a response from the server is received for Zone level requests like create/deleteRoom, User requests etc.
+Set your listener object on which callbacks will be invoked when a response from the server is received for Zone level requests like create/deleteRoom, User requests etc.
 
 **Parameters**
 
@@ -415,11 +415,11 @@ add your listener object on which callbacks will be invoked when a response from
 
 `void`
 
-###addRoomRequestListener
-```javascript
-   public void addRoomRequestListener(RoomRequestListener listener)
+###setRoomRequestListener
+```C++
+   void setRoomRequestListener(RoomRequestListener *listener);
 ```
-add your listener object on which callbacks will be invoked when a response from the server is received for Room requests like join/leaveRoom, subscribe/unsubscribeRoom and getLiveRoomInfo
+Set your listener object on which callbacks will be invoked when a response from the server is received for Room requests like join/leaveRoom, subscribe/unsubscribeRoom and getLiveRoomInfo
 
 **Parameters**
 
@@ -429,11 +429,11 @@ add your listener object on which callbacks will be invoked when a response from
 
 `void`
 
-###addLobbyRequestListener
-```javascript
-public void addLobbyRequestListener(LobbyRequestListener listener)
+###setLobbyRequestListener
+```C++
+void setLobbyRequestListener(LobbyRequestListener *listener);
 ```
-add your listener object on which callbacks will be invoked when a response from the server is received for Lobby requests like join/leaveLobby, subscribe/unsubscribeLobby and getLiveLobbyInfo
+Set your listener object on which callbacks will be invoked when a response from the server is received for Lobby requests like join/leaveLobby, subscribe/unsubscribeLobby and getLiveLobbyInfo
 
 **Parameters**
 
@@ -443,9 +443,9 @@ add your listener object on which callbacks will be invoked when a response from
 
 `void`
 
-###addNotificationListener
-```javascript
-  public void addNotificationListener(NotifyListener listener)
+###setNotificationListener
+```C++
+  public void setNotificationListener(NotifyListener *listener);
 ```
 add your listener object on which callbacks will be invoked when a notification is received from the server for any resource that has been subscribed to.
 
@@ -457,11 +457,11 @@ add your listener object on which callbacks will be invoked when a notification 
 
 `void`
 
-###addConnectionRequestListener
-```javascript
-   public void addConnectionRequestListener(ConnectionRequestListener listener)
+###setConnectionRequestListener
+```C++
+   void addConnectionRequestListener(ConnectionRequestListener *listener)
 ```
-add your listener object on which callbacks will be invoked when a response from the server is received for connect, joinZone and disconnect APIs.
+Set your listener object on which callbacks will be invoked when a response from the server is received for connect, joinZone and disconnect APIs.
 
 **Parameters**
 
@@ -472,18 +472,18 @@ add your listener object on which callbacks will be invoked when a response from
 `void`
 
 ## WarpClient Events
-* [AllRoomsEvent](Java-API-Reference#allroomsevent)
-* [AllUsersEvent](Java-API-Reference#allusersevent)
-* [ChatEvent](Java-API-Reference#chatevent)
-* [ConnectEvent](Java-API-Reference#connectevent)
-* [LiveRoomInfoEvent](Java-API-Reference#liveroominfoevent)
-* [LiveUserInfoEvent](Java-API-Reference#liveuserinfoevent)
-* [LobbyData](Java-API-Reference#lobbydata)
-* [LobbyEvent](Java-API-Reference#lobbyevent)
-* [RoomEvent](Java-API-Reference#roomevent)
-* [RoomData](Java-API-Reference#roomdata)
-* [UpdateEvent](Java-API-Reference#updateevent)
-* [MatchedRoomEvent](Java-API-Reference#matchedroomevent)
+* [AllRoomsEvent](CPP-API-Reference#allroomsevent)
+* [AllUsersEvent](CPP-API-Reference#allusersevent)
+* [ChatEvent](CPP-API-Reference#chatevent)
+* [ConnectEvent](CPP-API-Reference#connectevent)
+* [LiveRoomInfoEvent](CPP-API-Reference#liveroominfoevent)
+* [LiveUserInfoEvent](CPP-API-Reference#liveuserinfoevent)
+* [LobbyData](CPP-API-Reference#lobbydata)
+* [LobbyEvent](CPP-API-Reference#lobbyevent)
+* [RoomEvent](CPP-API-Reference#roomevent)
+* [RoomData](CPP-API-Reference#roomdata)
+* [UpdateEvent](CPP-API-Reference#updateevent)
+* [MatchedRoomEvent](CPP-API-Reference#matchedroomevent)
 
 ###AllRoomsEvent
 
@@ -606,13 +606,13 @@ RoomData[] roomData
 ```
 
 ## WarpClient Listeners
-* [ConnectionRequestListener](Java-API-Reference#connectionrequestlistener)
-* [RoomRequestListener](Java-API-Reference#roomrequestlistener)
-* [ZoneRequestListener](Java-API-Reference#zonerequestlistener)
-* [LobbyRequestListener](Java-API-Reference#lobbyrequestlistener)
-* [UpdateRequestListener](Java-API-Reference#updaterequestlistener)
-* [ChatRequestListener](Java-API-Reference#chatrequestlistener)
-* [NotifyListener](Java-API-Reference#notifylistener)
+* [ConnectionRequestListener](CPP-API-Reference#connectionrequestlistener)
+* [RoomRequestListener](CPP-API-Reference#roomrequestlistener)
+* [ZoneRequestListener](CPP-API-Reference#zonerequestlistener)
+* [LobbyRequestListener](CPP-API-Reference#lobbyrequestlistener)
+* [UpdateRequestListener](CPP-API-Reference#updaterequestlistener)
+* [ChatRequestListener](CPP-API-Reference#chatrequestlistener)
+* [NotifyListener](CPP-API-Reference#notifylistener)
 
 ###ConnectionRequestListener
 ```
@@ -816,7 +816,7 @@ RoomData[] roomData
 ```
 
 ## WarpClient Event Result Codes
-```java
+```C++
     public static final byte SUCCESS = 0;    
     public static final byte AUTH_ERROR = 1;    
     public static final byte RESOURCE_NOT_FOUND = 2;    
