@@ -478,10 +478,8 @@ Set your listener object on which callbacks will be invoked when a response from
 * [ConnectEvent](CPP-API-Reference#connectevent)
 * [LiveRoomInfoEvent](CPP-API-Reference#liveroominfoevent)
 * [LiveUserInfoEvent](CPP-API-Reference#liveuserinfoevent)
-* [LobbyData](CPP-API-Reference#lobbydata)
 * [LobbyEvent](CPP-API-Reference#lobbyevent)
 * [RoomEvent](CPP-API-Reference#roomevent)
-* [RoomData](CPP-API-Reference#roomdata)
 * [UpdateEvent](CPP-API-Reference#updateevent)
 * [MatchedRoomEvent](CPP-API-Reference#matchedroomevent)
 
@@ -489,18 +487,26 @@ Set your listener object on which callbacks will be invoked when a response from
 
 This event is raised in response to the getAllRooms request. It is passed in the registered ZoneRequestListener's onGetAllRoomsDone request. It exposes the following properties
 
-```
-byte result
-String[] roomIds
+```c++
+	struct liveresult_struct
+	{
+		int result;
+		std::vector<std::string> list;
+	};
+	typedef liveresult_struct liveresult;
 ```
 
 ###AllUsersEvent
 
 This event is raised in response to the getOnlineUsers request. It is passed in the registered ZoneRequestListener's onGetOnlineUsersDone method. It exposes the following properties
 
-```
-byte result
-String[] userNames
+```c++
+	struct liveresult_struct
+	{
+		int result;
+		std::vector<std::string> list;
+	};
+	typedef liveresult_struct liveresult;
 ```
 
 Represents an array of usernames for all the online users if the request is successful.
@@ -509,100 +515,110 @@ Represents an array of usernames for all the online users if the request is succ
 
 This event is raised when a chat notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onChatReceived method. It exposes the following properties
 
-```
-String message
-String sender
-String locationId
-boolean isLocationLobby
+```c++
+	struct chat_struct
+	{
+		std::string chat;
+		std::string sender;
+		int locid;
+		bool isLocationLobby;
+		int result;
+	};
+	typedef chat_struct chat;
 ```
 
 ###ConnectEvent
 
-This event is raised in response to a connectWithUsername request. It is passed in the registered ConnectionRequestListener's onConnectDone method. It exposes the following properties
+This event is raised in response to a connect request. It is passed in the registered ConnectionRequestListener's onConnectDone method. It exposes the following properties
 
-```
-byte result
+```c++
+	int result
 ```
 
 ###LiveRoomInfoEvent
 
 This event is raised in response to the getLiveRoomInfo or getLiveLobbyInfo request. It is passed in the registered RoomRequestListener's onGetLiveRoomInfoDone method and in the LobbyRequestListener's onGetLiveLobbyInfoDone method. It exposes the following properties
 
-```
-String[] joinedUsers
-String customData
-Hashtable<String,Object> properties
+```c++
+	struct liveroom_struct
+	{
+		room rm;
+		std::string customData;
+		std::vector<std::string> users;
+		std::map<std::string, std::string> properties;
+		int result;
+	};
+	typedef liveroom_struct liveroom;
 ```
 
 ###LiveUserInfoEvent
 
 This event is raised in response to the getLiveUserInfo request. It is passed in the registered ZoneRequestListener's onGetLiverUserInfo request method. It exposes the following properties
 
-```
-byte result
-String locationId
-name
-String customData
-boolean isLocationLobby
-```
-
-###LobbyData
-
-This represents a construct for holding lobby information. It exposes the following properties
-
-```
-String roomId
-String owner
-int maxUsers
-String name
-boolean isPrimary
+```c++
+	struct liveuser_struct
+	{
+		std::string name;
+		std::string locationId;
+		std::string customData;
+		int result;
+	};
+	typedef liveuser_struct liveuser;
 ```
 
 ###LobbyEvent
 
 This event is raised in response to requests for join/leave/subscribe/unsubscribe lobby. It is passed in the corresponding methods of the registered LobbyRequestListener. It exposes the following properties.
 
-```
-LobbyData data
-byte result
-```
-
-###RoomData
-
-This represents a construct for holding room information. It exposes the following properties
-
-```
-String roomId
-String owner
-int maxUsers
-String name
+```c++
+	struct lobby_struct
+	{
+		std::string lobbyid;
+		std::string owner;
+		int maxUsers;
+		std::string name;
+		bool isPrimary;
+		int result;
+	};
+	typedef lobby_struct lobby; 
 ```
 
 ###RoomEvent
 
 This event is raised in response to requests for join/leave/subscribe/unsubscribe room. It is passed in the corresponding methods of the registered RoomRequestListener. It exposes the following properties.
 
-```
-RoomData data
-byte result
+```c++
+	struct room_struct
+	{
+		std::string roomId;
+		std::string owner;
+		int maxUsers;
+		std::string name;
+		int result;
+	};
+	typedef room_struct room; 
 ```
 
 ###UpdateEvent
 
 This event is raised when a updatePeers notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onUpdatePeersReceived method. It exposes the following properties
 
-```
-byte[] update
-boolean isUDP
+```c++
+	AppWarp::byte update[]
+	int len
 ```
 
 ###MatchedRoomEvent
 
 This event is raised in response to requests for matchmaking request(getRoomwithNUsers/getRoomWithProperties). It is passed in the corresponding methods of the registered ZoneRequestListener. It exposes the following properties.
 
-```
-byte[] result
-RoomData[] roomData
+```c++
+	struct matchedroom_struct
+	{
+		int result;
+		std::vector<room> roomData;
+	};
+	typedef matchedroom_struct matchedroom;
 ```
 
 ## WarpClient Listeners
@@ -620,13 +636,13 @@ RoomData[] roomData
      * Invoked in response to a connect request.
      * @param event
      */
-    public void onConnectDone(ConnectEvent event);
+    public void onConnectDone(int event);
 
     /**
      * Invoked in response to a disconnect request.
      * @param event
      */
-    public void onDisconnectDone(ConnectEvent event);
+    public void onDisconnectDone(int event);
 
 ```
 
@@ -636,36 +652,36 @@ RoomData[] roomData
      * Invoked in response to a subscribeRoom request.
      * @param event
      */
-    public void onSubscribeRoomDone(RoomEvent event);
+    public void onSubscribeRoomDone(AppWarp::room event);
     /**
      * Invoked in response to a UnSubscribeRoom request.
      * @param event
      */
-    public void onUnSubscribeRoomDone(RoomEvent event);
+    public void onUnSubscribeRoomDone(AppWarp::room event);
     /**
      * Invoked in response to a joinRoom request.
      * @param event
      */
-    public void onJoinRoomDone(RoomEvent event);
+    public void onJoinRoomDone(AppWarp::room event);
     /**
      * Invoked in response to a leaveRoom request.
      * @param event
      */
-    public void onLeaveRoomDone(RoomEvent event);
+    public void onLeaveRoomDone(AppWarp::room event);
     /**
      * Invoked in response to a getLiveRoomInfo request.
      * @param event
      */
-    public void onGetLiveRoomInfoDone(LiveRoomInfoEvent event);
+    public void onGetLiveRoomInfoDone(AppWarp::liveroom event);
     /**
      * Invoked in response to a setCustomRoomData request.
      * @param event
      */
-    public void onSetCustomRoomDataDone(LiveRoomInfoEvent event);
+    public void onSetCustomRoomDataDone(AppWarp::liveroom event);
     /* TODO Added by saurav for match making
      * Invoked in response to add property to any room
      */
-    public void onUpdatePropertyDone(LiveRoomInfoEvent event);
+    public void onUpdatePropertyDone(AppWarp::liveroom event);
 ```
 
 ###ZoneRequestListener
@@ -674,38 +690,38 @@ RoomData[] roomData
      * Invoked in response to a deleteRoom request.
      * @param event
      */
-    public void onDeleteRoomDone(RoomEvent event);
+    public void onDeleteRoomDone(AppWarp::room event);
     /**
      * Invoked in response to a getAllRooms request.
      * @param event
      */
-    public void onGetAllRoomsDone(AllRoomsEvent event);
+    public void onGetAllRoomsDone(AppWarp::liveresult event);
     /**
      * Invoked in response to a createRoom request.
      * @param event
      */
-    public void onCreateRoomDone(RoomEvent event);
+    public void onCreateRoomDone(AppWarp::room event);
     /**
      * Invoked in response to a getOnlineUsers request.
      * @param event
      */
-    public void onGetOnlineUsersDone(AllUsersEvent event);
+    public void onGetOnlineUsersDone(AppWarp::liveresult event);
     /**
      * Invoked in response to a getLiveUserInfo request.
      * @param event
      */
-    public void onGetLiveUserInfoDone(LiveUserInfoEvent event);
+    public void onGetLiveUserInfoDone(AppWarp::liveuser event);
     /**
      * Invoked in response to a setCustomRoomData request.
      * @param event
      */
-    public void onSetCustomUserDataDone(LiveUserInfoEvent event);
+    public void onSetCustomUserDataDone(AppWarp::liveuser event);
     
      /**
      * Invoked in response to a getMatchMaking Rooms request.
      * @param event
      */
-    public void onGetMatchedRoomsDone(MatchedRoomsEvent event);
+    public void onGetMatchedRoomsDone(AppWarp::matchedroom event);
 ```
 
 ###LobbyRequestListener
@@ -714,27 +730,27 @@ RoomData[] roomData
      * Invoked in response to a joinLobby request.
      * @param event
      */
-    public void onJoinLobbyDone(LobbyEvent event);
+    public void onJoinLobbyDone(AppWarp::lobby event);
     /**
      * Invoked in response to a leaveLobby request.
      * @param event
      */
-    public void onLeaveLobbyDone(LobbyEvent event);
+    public void onLeaveLobbyDone(AppWarp::lobby event);
     /**
      * Invoked in response to a subscribeLobby request.
      * @param event
      */
-    public void onSubscribeLobbyDone(LobbyEvent event);
+    public void onSubscribeLobbyDone(AppWarp::lobby event);
     /**
      * Invoked in response to a UnSubscribeLobby request.
      * @param event
      */
-    public void onUnSubscribeLobbyDone(LobbyEvent event);
+    public void onUnSubscribeLobbyDone(AppWarp::lobby event);
     /**
      * Invoked in response to a getLiveLobbyInfo request.
      * @param event
      */
-    public void onGetLiveLobbyInfoDone(LiveRoomInfoEvent event);
+    public void onGetLiveLobbyInfoDone(AppWarp::livelobby event);
 ```
 
 ###UpdateRequestListener
@@ -743,7 +759,7 @@ RoomData[] roomData
      * Result of SendUpdatePeers request. The result value maps to a WarpResponseResultCode
      * @param result
      */
-    public void onSendUpdateDone(byte result);
+    public void onSendUpdateDone(int result);
 ```
 
 ###ChatRequestListener
@@ -752,7 +768,7 @@ RoomData[] roomData
      * Result of SendChat request. The result value maps to a WarpResponseResultCode
      * @param result
      */
-    public void onSendChatDone(byte result);
+    public void onSendChatDone(int result);
 ```
 
 ###NotifyListener
@@ -761,70 +777,73 @@ RoomData[] roomData
      * Invoked when a room is created. Lobby subscribers will receive this.
      * @param event
      */
-    public void onRoomCreated(RoomData event);
+    public void onRoomCreated(AppWarp::room event);
     /**
      * Invoked when a room is deleted. Lobby subscribers will receive this.
      * @param event
      */
-    public void onRoomDestroyed(RoomData event);
+    public void onRoomDestroyed(AppWarp::room event);
     /**
      * Invoked when a user leaves a room. Lobby and the concerned room subscribers 
      * will receive this.
      * @param event
      * @param username
      */
-    public void onUserLeftRoom(RoomData event, String username);
+    public void onUserLeftRoom(AppWarp::room event, std::string username);
     /**
      * Invoked when a user joins a room. Lobby and the concerned room subscribers 
      * will receive this.
      * @param event
      * @param username
      */
-    public void onUserJoinedRoom(RoomData event, String username);
+    public void onUserJoinedRoom(AppWarp::room event, std::string username);
 
     /**
      * Invoked when a user leaves a lobby. Lobby subscribers will receive this.
      * @param event
      * @param username
      */
-    public void onUserLeftLobby(LobbyData event, String username);
+    public void onUserLeftLobby(AppWarp::lobby event, std::string username);
     /**
      * Invoked when a user joins a lobby. Lobby subscribers will receive this.
      * @param event
      * @param username
      */
-    public void onUserJoinedLobby(LobbyData event, String username);    
+    public void onUserJoinedLobby(AppWarp::lobby event, std::string username);    
     
     /**
      * Invoked when a joined user sends a chat. Rooms subscribers will receive this.
      * @param event
      */
-    public void onChatReceived(ChatEvent event);
+    public void onChatReceived(AppWarp::chat event);
     /**
      * Invoked when a joined user sends a updatePeers request. Rooms subscribers 
      * will receive this.
-     * @param event
+     * @param update
+	 * @param len
      */
-    public void onUpdatePeersReceived(UpdateEvent event);
+    public void onUpdatePeersReceived(AppWarp::byte update[], int len);
     /**
      * Invoked when a user change room property. Lobby and the concerned room subscribers 
      * will receive this.
      * @param event
      * @param username
+	 * @param properties
      */
-    public void onUserChangeRoomProperty(RoomData event, String username, Hashtable properties);
+    public void onUserChangeRoomProperty(AppWarp::room event, std::string username,std::map<std::string, std::string> properties);
 ```
 
 ## WarpClient Event Result Codes
 ```C++
-    public static final byte SUCCESS = 0;    
-    public static final byte AUTH_ERROR = 1;    
-    public static final byte RESOURCE_NOT_FOUND = 2;    
-    public static final byte RESOURCE_MOVED = 3;     
-    public static final byte BAD_REQUEST = 4;
-    public static final byte CONNECTION_ERR = 5;
-    public static final byte UNKNOWN_ERROR = 6;
-    public static final byte RESULT_SIZE_ERROR = 7;
+    AppWarp::ResultCode::success = 0;
+    AppWarp::ResultCode::auth_error = 1;
+    AppWarp::ResultCode::resource_not_found = 2;
+    AppWarp::ResultCode::resource_moved = 3;
+    AppWarp::ResultCode::bad_request = 4;
+    AppWarp::ResultCode::connection_error = 5;
+    AppWarp::ResultCode::unknown_error = 6;
+    AppWarp::ResultCode::size_error = 7;
+    AppWarp::ResultCode::api_not_found = 8;	
 ```
 
 **SUCCESS**
@@ -855,3 +874,7 @@ This occurs if the parameters passed to the request are invalid. For example if 
 **CONNECTION_ERR**
 
 This occurs if the underlying TCP connection with AppWarp cloud service got broken. The client will need to reconnect to the service and retry the operation. 
+
+**API NOT FOUND**
+
+This occurs if inavlid API Key was used initialization
