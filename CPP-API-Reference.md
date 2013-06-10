@@ -32,11 +32,11 @@
 * [getAllRooms](CPP-API-Reference#getallrooms)
 * [getRoomWithNUser](CPP-API-Reference#getroomwithnuser)
 * [getRoomWithProperties](CPP-API-Reference#getroomwithproperties)
-* [addZoneRequestListener](CPP-API-Reference#setzonerequestlistener)
+* [setZoneRequestListener](CPP-API-Reference#setzonerequestlistener)
 * [addRoomRequestListener](CPP-API-Reference#setroomrequestlistener)
-* [addLobbyRequestListener](CPP-API-Reference#setlobbyrequestlistener)
-* [addNotificationListener](CPP-API-Reference#setnotificationlistener)
-* [addConnectionRequestListener](CPP-API-Reference#setconnectionrequestlistener)
+* [setLobbyRequestListener](CPP-API-Reference#setlobbyrequestlistener)
+* [setNotificationListener](CPP-API-Reference#setnotificationlistener)
+* [setConnectionRequestListener](CPP-API-Reference#setconnectionrequestlistener)
 
 ###initialize
 ```c++
