@@ -1,12 +1,15 @@
 [**View Source And Download**](https://github.com/shephertz/AppWarpUnity)
 
-To help you get started, we have created a sample project that illustrates how to get the pieces together and set up the basic code required. Complete source code for the sample is available in our Git Repo. Below are some of the relevant code snippets. To initialize the SDK. You need to pass in your Api key and Secret key.
+To help you get started, we have created a sample project that illustrates how to get the pieces together and set up the basic code required. Complete source code for the sample is available in our Git Repo. Below are some of the relevant code snippets. There are two main script files which contain the appwarp integration. 
+
+**appwarp.cs**
+This file implements the main MonoBehaviour class which has the UpdateLoop. You need to replace your API Key, Secret Key and Room Id where indicated in this file. These are the values you get from [AppHq console](Using-AppHq). These values are used to initialize the SDK. You need to pass in your Api key and Secret key.
 
 ```java
 WarpClient.initialize(apiKey,secretKey);
 ```
 
-Now create and add a Listener which implements the relevant WarpClient callback interfaces and connect with the server.
+This file also contains code to send position updates about the local player and handles remote player updates and moves the remote player on screen. To receive notifications, connection and room join/leave callbacks, you need to add corresponding listeners. 
 
 ```java
 Listener warpLayer = new Listener();
@@ -15,6 +18,13 @@ WarpClient.GetInstance().AddNotificationListener(warpLayer);
 WarpClient.GetInstance().AddRoomRequestListener(warpLayer);
 ```
 
+The Listener is defined in the other file **Listener.cs**
+Its important to call the Update API on WarpClent in MonoBehavior's main update loop. This is required so that AppWarp SDK can pump callbacks on to the main thread.
+
+```java
+WarpClient.GetInstance().Update();
+``` 
+
 Now simply call connect to establish your connection with the server.
 
 ```java
@@ -22,7 +32,7 @@ Now simply call connect to establish your connection with the server.
 username = System.DateTime.UtcNow.Ticks.ToString();
 ```
 
-Once your connection is established and authenticated, you will simply join a room and subscribe it to receive its notifications. This is the room that you created from AppHQ (developer console).
+Once your connection is established and authenticated, you will simply join a room and subscribe it to receive its notifications. This is the room that you created from AppHQ (developer console). Code to do this is in Listener.cs file.
 
 ```java
 WarpClient.GetInstance().SubscribeRoom(appwarp.roomid);
