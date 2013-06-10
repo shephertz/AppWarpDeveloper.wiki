@@ -2,8 +2,7 @@
 
 To help you get started, we have created a sample project that illustrates how to get the pieces together and set up the basic code required. Complete source code for the sample is available in our Git Repo. Below are some of the relevant code snippets. There are two main script files which contain the appwarp integration. They are **appwarp.cs** and **Listener.cs**. 
 
-**appwarp.cs**
-This file implements the main MonoBehaviour class which has the UpdateLoop. You need to replace your API Key, Secret Key and Room Id where indicated in this file. These are the values you get from [AppHq console](Using-AppHq). These values are used to initialize the SDK. You need to pass in your Api key and Secret key.
+**appwarp.cs** implements the main MonoBehaviour class which has the UpdateLoop. You need to replace your API Key, Secret Key and Room Id where indicated in this file. These are the values you get from [AppHq console](Using-AppHq). These values are used to initialize the SDK. You need to pass in your Api key and Secret key.
 
 ```java
 WarpClient.initialize(apiKey,secretKey);
