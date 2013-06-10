@@ -8,7 +8,7 @@ To help you get started, we have created a sample project that illustrates how t
 WarpClient.initialize(apiKey,secretKey);
 ```
 
-This file also contains code to send position updates about the local player and handles remote player updates and moves the remote player on screen. To receive notifications, connection and room join/leave callbacks, you need to add corresponding listeners. 
+This file also contains code to send position updates about the local player and handles remote player updates and moves the remote player on screen. To receive notifications, connection and room join/leave callbacks, you need to add corresponding listeners as defined in Listeners.cs 
 
 ```java
 Listener warpLayer = new Listener();
@@ -17,12 +17,11 @@ WarpClient.GetInstance().AddNotificationListener(warpLayer);
 WarpClient.GetInstance().AddRoomRequestListener(warpLayer);
 ```
 
-The Listener is defined in the other file **Listener.cs**
-Its **important** to call the Update API on WarpClent in MonoBehavior's main update loop. This is required so that AppWarp SDK can pump callbacks on to the main thread.
+Its **IMPORTANT** to call the Update API on WarpClent in MonoBehavior's main update loop. This is required so that AppWarp SDK can pump callbacks on to the main thread.
 
 ```java
 WarpClient.GetInstance().Update();
-``` 
+```
 
 Now simply call connect to establish your connection with the server.
 
