@@ -6,7 +6,7 @@ The player can choose a monster from 5 monsters available to him. Once he/she ch
 
 As other players also join the game, they become visible to all players. Everyone can see every other moving on the screen.
 
-**Please note**: The game is build using Maramalade 6.3. From 6.3 on wards, maramalade uses floating values, so if you have 6.2 or older version, you have to change the CIwFVec2() to CIwSVec2() in Drawing functions.
+**Please note**: If you are using Maramalade 6.3, you have to change the CIwSVec2() to CIwFVec2() in Drawing functions.
 
 The game has two screens, one is the selection screen for selecting a monster and the other one is game screen, where players can move. The selection shows 5 monsters, from which 1 monster has to selected by simply tapping on it. The game screen shows the monster selected which can moved on the screen by tapping on the screen, wherever you will tap, the monster will move to that location. You can also observe others players moving.
 
