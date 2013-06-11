@@ -1,5 +1,7 @@
 Monster Move is a basic demo application, where 5 players can simultaneously move around the screen and can view others players also moving on screen.
 
+![AppWarp Marmalade ](https://dl.dropboxusercontent.com/u/61084350/MonsterMove/home.png)
+
 [**View Source And Download**](https://github.com/shephertz/AppWarpMarmalade/tree/master/MonsterMove)
 
 The player can choose a monster from 5 monsters available to him. Once he/she chooses his/her monster, they can move on the screen, by simply tapping on a location. As soon as he/she taps on a place, the player starts to move towards that location. 
@@ -41,6 +43,8 @@ It is **important** to call the update() function on AppWarp instance in the mai
 The very first screen is the selection screen, where the player has to select a monster. Once he/she chooses a monster, the game changes its scene from selection screen to game screen. We have generated a random name for the player, which is like `monster4NOBBZDYJES`, the first character represent the type of the monster i.e. 1-5. and other 10 characters represent a random name. This is because all clients connecting to the same AppWarp app must have a unique username.
 
 As soon as the player gets connected, we send the first location of the player, which is like "120x35" where 120 is the x position and 35 is the y position. Every time the player taps on the screen, his position is also send using the sendChat() function.
+
+![AppWarp Marmalade ](https://dl.dropboxusercontent.com/u/61084350/MonsterMove/remote_monsters.png)
 
 Listeners as defined in the games, listen to the responses and notifications sent by the AppWarp server. OnChatRecieved() is called whenever a chat is received. Here we parse the positions of the other players as other players are sending their positions in chat. We also check if the sender is new, we add him to the game. If he/she already exists on the screen, we simply set his/her target to the new position received in the chat and he/she starts to move to that position. 
 
