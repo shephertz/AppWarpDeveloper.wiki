@@ -28,6 +28,7 @@ Now simply call connect to establish your connection with the server.
 ```java
 // join with a unique name (current time stamp)
 username = System.DateTime.UtcNow.Ticks.ToString();
+WarpClient.GetInstance().Connect(username);
 ```
 
 Once your connection is established and authenticated, you will simply join a room and subscribe it to receive its notifications. This is the room that you created from AppHQ (developer console). Code to do this is in Listener.cs file.
