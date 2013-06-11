@@ -6,7 +6,7 @@ This feature significantly enhances the usability of AppWarp. It allows the deve
 * [Matchmaking on properties](Match-Making-Basic-concept#matchmaking-based-on-the-properties-of-a-room)
 * [Matchmaking on number of users](Match-Making-Basic-concept#matchmaking-based-on-number-of-user-in-room)
 * [Constraints](Match-Making-Basic-concept#constraints)
-* [Sample Code](https://github.com/shephertz/AppWarp_Android_SDK_JAR/tree/master/)
+* [Sample Code](Match-Making-Basic-concept#sample-code)
 
 ### Room properties
 Properties are data associated with room in the form of key-value pair.
@@ -102,3 +102,9 @@ If user add more properties over this limit, he will get failure with WarpRespon
 
 Reason: If room has a very large amount of properties or matchmaking call has a large no of rooms then all info will make this call slow. So for better user experience we put this constraints.
 By defining properties in accurate way you will get fast response.
+
+
+### Sample Code
+
+We have added simple android application which illustrates the use of match making APIs. It can be similarly done for all other SDK flavors.
+[View Code](https://github.com/shephertz/AppWarp_Android_SDK_JAR/tree/master/MatchMakingSample)
