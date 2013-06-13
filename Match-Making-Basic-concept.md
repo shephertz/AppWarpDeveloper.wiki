@@ -1,6 +1,5 @@
-### What is matchmaking:
 
-This feature significantly enhances the usability of AppWarp. It allows the developers to easily support quick play modes and reduces the amount of time spent scanning for the desired game rooms.
+Match making and properties significantly enhances the usability of AppWarp. It allows the developers to easily support quick play modes, add and update properties of rooms, and reduces the amount of time spent scanning for the desired game rooms.
 
 * [Room properties](Match-Making-Basic-concept#room-properties)
 * [Matchmaking on properties](Match-Making-Basic-concept#matchmaking-based-on-the-properties-of-a-room)
