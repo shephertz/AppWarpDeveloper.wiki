@@ -9,26 +9,26 @@ This feature significantly enhances the usability of AppWarp. It allows the deve
 * [Sample Code](Match-Making-Basic-concept#sample-code)
 
 ### Room properties
-Properties are data associated with room in the form of key-value pair.
-If user want to create a room for some specific purpose he can do it very easily with matchmaking methods. For example
-user want to create room according to level and use it, for this user can add properties to a room by calling matchmaking methods on WarpClient.
+Properties is a collection of data associated with a room in the form of key-value pairs.
+If a user want to create a room for some specific purpose he can specify this as a collection of properties. For example the user wants to create room according to his level and use it, then he would add  <"level","beginner"> as a property and pass that to the createRoom api. Users can add or update a room's properties as well.
 
 **updateRoomProperties**
 
-Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the RoomListener. Notification is provided in onUserChangeRoomProperty callBack of the NotificationListener.
+This API updates the properties associated with the given room on the server. The result is provided in the onUpdatePropertyDone callback of the RoomListener. All subscribed users will also receive a notification when this happens in the onUserChangeRoomProperty callBack of the NotificationListener.
 Following parameters are used in this method:
 
 * **roomId** Id of the room.
 * **tableProperties** Properties as key-value pair that will be set for the room.
 * **removeArray** Properties that will be removed for the room
-Note: If key are same in both tableProperties and removeArray , property will be updated with key-value pair of tableProperties.
 
 * **Returns** `void`
 
+To match rooms based on properties, developers can use the following API.
+
 **getRoomWithProperties**
 
-Retrieves information of the room that contain specific properties from the server. Result is
-provided in the onGetMatchedRoomsDone callback of the ZoneListener.
+This retrieves information of all the rooms that contain the specified properties from the server. Result is
+provided in the onGetMatchedRoomsDone callback of the ZoneListener. It is useful in filtering rooms.
 Parameter used is 
 
 * **properties** Properties of the room to be joined.
@@ -38,29 +38,23 @@ Parameter used is
 
 **Create Room with Properties**
 
-If user want to add properties to room at the time of room creation then we have following parameter in **createRoom** method:
+As described above, if user want to add properties to room at the time of room creation then we have following parameter in **createRoom** method:
 
 * **tableProperties** Properties of room for matchmaking (pass null if not required)
 
 ## Matchmaking based on the properties of a room
 
-Before we use this match-making with properties we have to know what are properties.
-
-Now you have created different rooms for specific purpose(e.g. level)
-Now when a player logs in and you determine that it’s a intermediate level player, you will need to use the following method:
+Lets say your app has created multiple different rooms for specific purpose (e.g. level) Now when a player logs in and you want him to join any room with intermediate level, you will need to use the following method by adding <"level", "intermediate"> to the properties collection :
 
 **joinRoomWithProperties**
-
-We can join that particular room with this method providing key-value pair in tableProperties parameter,key will be level and it's value will be intermediate.
-If user want to join any random room then he have to provide tableProperties as null 
-
-It sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
 
 * **tableProperties** Properties of the room to be joined
 
 * **Returns** `void`
 
+Note* If user want to join any random room then he have to provide tableProperties as null 
 
+It sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
 
 ## Matchmaking based on number of user in room
 
