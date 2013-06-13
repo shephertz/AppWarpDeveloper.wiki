@@ -10,6 +10,6 @@ AppWarp provides a Unity Asset that can be added to your project and allows you 
 *  [Download Unity Asset](https://github.com/shephertz/AppWarpUnity/)
 *  [Complete Sample Walkthrough](Unity-Sample-WalkThrough)
 *  [Watch Video Tutorial](http://www.youtube.com/watch?v=PuWl4ilt51o)
-*  [AppWarp Matchmaking Concepts](Match-Making-Basic-concept)
+*  [Matchmaking and Room Properties Concepts](Match-Making-Basic-concept)
 *  [Using AppWarp C# SDK](C%23-Getting-Started)
 *  [AppWarp C# API Reference](C%23-API-Reference)
