@@ -5,7 +5,7 @@
 * [Lobby](Basic-Concepts#lobby)
 * [Request/Response/Subscribe SDK model](Basic-Concepts#requestresponsesubscription-model)
 * [AppWarp Billing](Basic-Concepts#appwarp-billing)
-* [Matchmaking in AppWarp](Match-Making-Basic-concept)
+* [Matchmaking and Room Properties in AppWarp](Match-Making-Basic-concept)
 
 ### AppWarp Introduction
 
