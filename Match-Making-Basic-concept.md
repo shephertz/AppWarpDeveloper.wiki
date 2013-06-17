@@ -1,4 +1,3 @@
-
 Match making and properties significantly enhances the usability of AppWarp. It allows the developers to easily support quick play modes, add and update properties of rooms, and reduces the amount of time spent scanning for the desired game rooms.
 
 * [Room properties](Match-Making-Basic-concept#room-properties)
@@ -71,7 +70,7 @@ This can be solved using a single match-making APIs call
 
 **joinRoomWithNUser**
 
-Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
+Sends a join room match making request to the server with the criterion being that at least N users must be present in the room to be joined. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
 
 * **userCount** Number of users in room to be joined`
 
@@ -81,7 +80,7 @@ or user want all room with specific number if users
 
 **getRoomWithNUser**
 
-Retrieves information of the room that contain n user in it from the server. Result is
+Retrieves information of all the rooms that have at least N joined users. Result is
 provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 
 * **userCount** Number of users in room to be joined`
