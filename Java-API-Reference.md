@@ -145,7 +145,7 @@ Sends a join room request to the server. Result of the request is provided in th
 ```javascript
     public void joinRoomWithNUser(int userCount)
 ```
-Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
+Sends a join room match making request to the server with the criterion being that at least N users must be present in the room to be joined. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
 
 **Parameters**
 
@@ -375,7 +375,7 @@ Retrieves room ids of all the live rooms on the server. Result is provided in th
 ```javascript
     public void getRoomWithNUser(int userCount)
 ```
-Retrieves information of the room that contain n user in it from the server. Result is
+Retrieves information of all the room that contain at least N joined users. Result is
 provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 
 **Parameters**
