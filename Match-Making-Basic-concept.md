@@ -22,7 +22,9 @@ Once created, you can always add or update a room's properties as well.
 
 This API updates the properties associated with the given room on the server. The result is provided in the onUpdatePropertyDone callback of the RoomListener. All subscribed users will also receive a notification when this happens in the onUserChangeRoomProperty callBack of the NotificationListener.
 
-Now to match rooms based on properties, developers can use the following API.
+## Matchmaking based on the properties of a room
+
+To filter rooms based on properties, developers can use the following API.
 
 **getRoomWithProperties**
 
@@ -30,9 +32,8 @@ Now to match rooms based on properties, developers can use the following API.
 
 * **Returns** `void`
 
-This retrieves information of all the rooms that contain the specified properties from the server. Result is provided in the onGetMatchedRoomsDone callback of the ZoneListener. It is useful in filtering rooms.
+This retrieves information of all the rooms that contain the specified properties from the server. Result is provided in the onGetMatchedRoomsDone callback of the ZoneListener. It is useful in filtering rooms if your game can have a large number of game rooms.
 
-## Matchmaking based on the properties of a room
 
 Lets say your game has multiple rooms with different properties (e.g. level) Now when a player logs in and you want him to join any room with "intermediate" level, you will need to use the following method by adding <"level", "intermediate"> to the properties collection :
 
