@@ -807,8 +807,7 @@ RoomData[] roomData
      */
     public void onUpdatePeersReceived(UpdateEvent event);
     /**
-     * Invoked when a user change room property. Lobby and the concerned room subscribers 
-     * will receive this.
+     * Invoked when a user changes the properties of a subscribed room property. 
      * @param event
      * @param username
      */
