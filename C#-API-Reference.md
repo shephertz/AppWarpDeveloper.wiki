@@ -61,11 +61,12 @@ secretKey - The secret key corresponding to the application key given when the a
 `void`
 
 ###Connect
+
+Sets up your connection with the AppWarp cloud server. The username passed in this method must be unique across all other concurrently connected users. If two users with the same name try to connect at the same time, then the last one will win and the older one will get disconnected. The result of the operation is provided in the onConnectDone callback of the [ConnectionRequestListener](C%23-API-Reference#connectionrequestlistener).
+
 ```
     public void Connect(String username)
 ```
-Sets up your connection with the AppWarp cloud server. The username passed in this method must be unique across all other concurrently connected users. If two users with the same name try to connect at the same time, then the last one will win and the older one will get disconnected. The result of the operation is provided in the onConnectDone callback of the [ConnectionRequestListener](C%23-API-Reference#connectionrequestlistener).
-
 **Parameters**
 
 `username - name of the player`
@@ -75,10 +76,12 @@ Sets up your connection with the AppWarp cloud server. The username passed in th
 `void`
 
 ###Disconnect
+
+Disconnects the connection with the AppWarp server. The result for this request will be provided in the onDisConnectDone callback of the [ConnectionRequestListener](C%23-API-Reference#connectionrequestlistener).
+
 ```
     public void Disconnect()
 ```
-Disconnects the Connection with the WARP server. The result for this request will be provided in the onDisConnectDone callback of the ConnectionListener
 
 **Parameters**
 
@@ -88,10 +91,12 @@ Disconnects the Connection with the WARP server. The result for this request wil
 
 
 ###JoinLobby
+
+Sends a join lobby request to the server. Result of the request is provided in the onJoinLobbyDone callback of the registered [LobbyRequestListener](C%23-API-Reference#lobbyrequestlistener) objects.
+
 ```
     public void JoinLobby()
 ```
-Sends a join lobby request to the server. Result of the request is provided in the onJoinLobbyDone callback of the LobbyListener
 
 **Parameters**
 
@@ -100,10 +105,12 @@ Sends a join lobby request to the server. Result of the request is provided in t
 `void`
 
 ### LeaveLobby
+
+Sends a leave lobby request to the server. Result of the request is provided in the onLeaveLobbyDone callback of the registered [LobbyRequestListener](C%23-API-Reference#lobbyrequestlistener) objects.
+
 ```
     public void LeaveLobby()
 ```
-Sends a leave lobby request to the server. Result of the request is provided in the onLeaveLobbyDone callback of the LobbyListener
 
 **Parameters**
 
@@ -112,10 +119,12 @@ Sends a leave lobby request to the server. Result of the request is provided in 
 `void`
 
 ###SubscribeLobby
+
+Sends a subscribe lobby request to the server. Result of the request is provided in the onSubscribeLobbyDone callback of the registered [LobbyRequestListener](C%23-API-Reference#lobbyrequestlistener) objects. Users which have subscribed to the lobby receive chat events from other users in the lobby as well as join/leave notifications about all players to and fro the lobby and all the rooms. In addition, lobby subscribers get notification when a new room is created or deleted. All these notification events are given in the registered [NotifyListener](C%23-API-Reference#notifylistener) object.
+
 ```
     public void SubscribeLobby()
 ```
-Sends a subscribe lobby request to the server. Result of the request is provided in the onSubscribeLobbyDone callback of the LobbyListener
 
 **Parameters**
 
@@ -124,10 +133,12 @@ Sends a subscribe lobby request to the server. Result of the request is provided
 `void`
 
 ###UnSubscribeLobby
+
+Sends a unsubscribe lobby request to the server. Result of the request is provided in the onUnsubscribeLobbyDone callback of the [LobbyRequestListener](C%23-API-Reference#lobbyrequestlistener).
+
 ```
     public void UnsubscribeLobby()
 ```
-Sends a unsubscribe lobby request to the server. Result of the request is provided in the onUnsubscribeLobbyDone callback of the LobbyListener
 
 **Parameters**
 
@@ -136,10 +147,12 @@ Sends a unsubscribe lobby request to the server. Result of the request is provid
 `void`
 
 ###JoinRoom
+
+Sends a join room request to the server. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener) objects. A user can only be joined in one location (room or lobby) at a time. If a user joins a room, it will automatically be removed from its current location.
+
 ```
     public void JoinRoom(String roomId)
 ```
-Sends a join room request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
 
 **Parameters**
 
