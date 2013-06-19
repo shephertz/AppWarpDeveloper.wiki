@@ -120,7 +120,7 @@ Sends a leave lobby request to the server. Result of the request is provided in 
 
 ###SubscribeLobby
 
-Sends a subscribe lobby request to the server. Result of the request is provided in the onSubscribeLobbyDone callback of the registered [LobbyRequestListener](C%23-API-Reference#lobbyrequestlistener) objects. Users which have subscribed to the lobby receive chat events from other users in the lobby as well as join/leave notifications about all players to and fro the lobby and all the rooms. In addition, lobby subscribers get notification when a new room is created or deleted. All these notification events are given in the registered [NotifyListener](C%23-API-Reference#notifylistener) object.
+Sends a subscribe lobby request to the server. Result of the request is provided in the onSubscribeLobbyDone callback of the registered [LobbyRequestListener](C%23-API-Reference#lobbyrequestlistener) objects. Users which have subscribed to the lobby receive chat events from other users in the lobby as well as join/leave notifications about all players to and fro the lobby and all the rooms. In addition, lobby subscribers get notifications when a new room is created or deleted. All these notification events are given in the registered [NotifyListener](C%23-API-Reference#notifylistener) objects.
 
 ```
     public void SubscribeLobby()
@@ -163,24 +163,28 @@ Sends a join room request to the server. Result of the request is provided in th
 `void`
 
 ###JoinRoomWithNUser
+
+Sends a join room request to the server with the condition that the room must have at least the given number of users. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener).  
+
 ```
     public void JoinRoomWithNUser(int userCount)
 ```
-Sends a join room match making request to the server.Result of the request is provided in the onJoinRoomDone callback of the RoomListener.  
 
 **Parameters**
 
-`userCount- No of users in room`
+`userCount- minimum number of users in room`
 
 **Returns**
 
 `void`
 
 ###JoinRoomWithProperties
+
+Sends a join room request to the server with the condition that the room must have a matching set of property value pairs associated with it. This is useful in match making. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener).  
+
 ```
     public void JoinRoomWithProperties(Dictionary<String, Object> tableProperties)
 ```
-Sends a join room match making request to the server.Result of the request is provided in the onJoinRoomDone callback of the RoomListener.  
 
 **Parameters**
 
@@ -191,10 +195,12 @@ Sends a join room match making request to the server.Result of the request is pr
 `void`
 
 ###LeaveRoom
+
+Sends a leave room request to the server. Result of the request is provided in the onLeaveRoomDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener).
+
 ```
     public void LeaveRoom(String roomId)
 ```
-Sends a leave room request to the server. Result of the request is provided in the onLeaveRoomDone callback of the RoomListener
 
 **Parameters**
 
