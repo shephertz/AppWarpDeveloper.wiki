@@ -1,5 +1,5 @@
+Before going through the reference, it is recommended to take a quick look first at the [**AppWarp Request/Response/Notify SDK model**](https://github.com/shephertz/AppWarpDeveloper/wiki/Basic-Concepts#requestresponsesubscription-model). 
 
-Before going through the reference, it is recommended to take a quick look first at the [AppWarp Request/Response/Notify SDK model](https://github.com/shephertz/AppWarpDeveloper/wiki/Basic-Concepts#requestresponsesubscription-model). 
 
 * [**WarpClient APIs**](C%23-API-Reference#warpclient-apis)
 * [**WarpClient Events**](C%23-API-Reference#warpclient-events)
@@ -47,7 +47,7 @@ Before going through the reference, it is recommended to take a quick look first
 ```
     public static void Initialize(String apiKey, String privateKey)
 ```
-Initializes the singleton instance of WarpClient with the developer credentials
+Initializes the singleton instance of WarpClient with the developer credentials. This has to be called only once during the lifetime of the application. It is required before you can call any other API.
 
 **Parameters**
 
@@ -64,7 +64,7 @@ secretKey - The secret key corresponding to the application key given when the a
 ```
     public void Connect(String username)
 ```
-Initiates your Connection with the WARP server. The result of the operation is provided in the onConnectDone callback of the ConnectionListener.
+Sets up your connection with the AppWarp cloud server. The username passed in this method must be unique across all other concurrently connected users. If two users with the same name try to connect at the same time, then the last one will win and the older one will get disconnected. The result of the operation is provided in the onConnectDone callback of the [ConnectionRequestListener](#connectionrequestlistener).
 
 **Parameters**
 
