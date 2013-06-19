@@ -1,3 +1,6 @@
+
+Before going through the reference, it is recommended to take a quick look first at the [AppWarp Request/Response/Notify SDK model](https://github.com/shephertz/AppWarpDeveloper/wiki/Basic-Concepts#requestresponsesubscription-model). 
+
 * [**WarpClient APIs**](C%23-API-Reference#warpclient-apis)
 * [**WarpClient Events**](C%23-API-Reference#warpclient-events)
 * [**WarpClient Listeners**](C%23-API-Reference#warpclient-listeners)
