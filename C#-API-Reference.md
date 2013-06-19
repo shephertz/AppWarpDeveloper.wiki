@@ -736,9 +736,60 @@ RoomData[] roomData
         void onGetLiveLobbyInfoDone(LiveRoomInfoEvent eventObj);
 ```
 
-###NotificationListener
+###NotifyListener
 ```
+        /// <summary>
+        /// Invoked when a room is created.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onRoomCreated(RoomData eventObj);
+
+        /// <summary>
+        /// Invoked when a room is deleted.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onRoomDestroyed(RoomData eventObj);
+        /// <summary>
+        /// Invoked when a user leaves a room.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        /// <param name="username"></param>
+        void onUserLeftRoom(RoomData eventObj, String username);
+        /// <summary>
+        /// Invoked when a user joins a room.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        /// <param name="username"></param>
+        void onUserJoinedRoom(RoomData eventObj, String username);
+
+        /// <summary>
+        /// Invoked when a user leaves the lobby.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        /// <param name="username"></param>
+        void onUserLeftLobby(LobbyData eventObj, String username);
+        /// <summary>
+        /// Invoked when a user joins the lobby.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        /// <param name="username"></param>
+        void onUserJoinedLobby(LobbyData eventObj, String username);    
+ 
+        /// <summary>
+        /// Invoked when a chat message is sent in one of the subscribed rooms.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onChatReceived(ChatEvent eventObj);
+
+        /// <summary>
         /// Invoked when a updatePeers request is sent in one of the subscribed rooms.
+        /// </summary>
+        /// <param name="eventObj"></param>
+        void onUpdatePeersReceived(UpdateEvent eventObj);
+
+        /// <summary>
+        /// Invoked when a user changes the properties of a subscribed rooms.
+        /// </summary>
         /// <param name="eventObj"></param>
         void onUserChangeRoomProperty(RoomData roomData, string sender, Dictionary<string,object> properties);
 ```
