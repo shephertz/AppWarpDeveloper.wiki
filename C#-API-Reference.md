@@ -652,7 +652,7 @@ RoomData[] roomData
 * [RoomRequestListener](C%23-API-Reference#roomrequestlistener)
 * [ZoneRequestListener](C%23-API-Reference#zonerequestlistener)
 * [LobbyRequestListener](C%23-API-Reference#lobbyrequestlistener)
-* [NotificationListener](C%23-API-Reference#notificationlistener)
+* [NotifyListener](C%23-API-Reference#notifylistener)
 * [UpdateRequestListener](C%23-API-Reference#updaterequestlistener)
 * [ChatRequestListener](C%23-API-Reference#chatrequestlistener)
 
