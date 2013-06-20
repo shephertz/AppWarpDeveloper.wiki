@@ -18,9 +18,6 @@ To Run this sample code we need to replace api key and secret key in Constant.ja
 **MainActivity**
 
 In this screen we initialize  warpclient the user using api key and secret key that we have defined in Constant.java.
-
-We wrap the calls to App42 User Service in a helper method which executes the API in a new thread and posts the result back on to the calling thread (UI thread). This prevents the UI thread from blocking while the REST call is happening in the background.
-
 ```java
 private void init(){
 		
@@ -33,23 +30,29 @@ private void init(){
     }
 ```
 
-Similar to authenticate, we write another Async helper method for registerUser.
-
-Once the user is authenticated, we go ahead and connect with AppWarp Cloud Service. In order to receive callback result from the connect operation, we need to add a connection request listener. We make the MainActivity class implement the ConnectionRequestListener and implement the methods.
+Once the warpclient is initialized, we go ahead and connect with AppWarp Cloud Service. In order to receive callback result from the connect operation, we need to add a connection request listener. We make the MainActivity class implement the ConnectionRequestListener and implement the methods.
 
 ```java
-AsyncApp42ServiceApi.getMyWarpClient().connectWithUserName(userName.getText().toString()); 
+theClient.connectWithUserName(userName);
 ```
 
-If we get a successful callback for this operation, we go ahead and enter the UserHomeActivity.
+If we get a successful callback for this operation, we go ahead and enter the RoomlistActivity.
 
 ```java
 	@Override
-	public void onConnectDone(ConnectEvent event) {
-		if(event.getResult() == WarpResponseResultCode.SUCCESS){
-			// yay! we are connected to Warp server
-			gotoHomeActivity(userName.getText().toString());
-		}		
+	public void onConnectDone(final ConnectEvent event) {
+		runOnUiThread(new Runnable() {
+			@Override
+			public void run() {
+				progressDialog.dismiss();
+				if(event.getResult()==0){// go to room  list 
+					Intent intent = new Intent(MainActivity.this, RoomlistActivity.class);
+					startActivity(intent);
+				}else{
+					Utils.showToastAlert(MainActivity.this, "connection failed ");
+				}
+			}
+		});
 	}
 
 	@Override
