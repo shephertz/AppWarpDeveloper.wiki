@@ -42,10 +42,12 @@ Before going through the below API reference, it is recommended to take a quick 
 * [addConnectionRequestListener](Objective-C-API-Reference#addconnectionrequestlistener)
 
 ###initWarp
+
+Initializes the singleton instance of WarpClient with the developer credentials. This has to be called only once during the lifetime of the application. It is required before you can call any other API.
 ```
     +(void)initWarp:(NSString*)apiKey secretKey:(NSString*)secretKey
 ```
-Initializes the singleton instance of WarpClient with the developer credentials. This has to be called only once during the lifetime of the application. It is required before you can call any other API.
+
 
 **Parameters**
 
@@ -59,10 +61,12 @@ secretKey - The secret key corresponding to the application key given when the a
 `void`
 
 ###connectWithUserName
+
+Sets up your connection with the AppWarp cloud server. The username passed in this method must be unique across all other concurrently connected users. If two users with the same name try to connect at the same time, then the last one will win and the older one will get disconnected. The result of the operation is provided in the onConnectDone callback of the [ConnectionRequestListener](Objective-C-API-Reference#connectionrequestlistener).
 ```
     -(void)connectWithUserName:(NSString*)userName
 ```
-Sets up your connection with the AppWarp cloud server. The username passed in this method must be unique across all other concurrently connected users. If two users with the same name try to connect at the same time, then the last one will win and the older one will get disconnected. The result of the operation is provided in the onConnectDone callback of the [ConnectionRequestListener](Objective-C-API-Reference#connectionrequestlistener).
+
 
 **Parameters**
 
@@ -73,10 +77,12 @@ Sets up your connection with the AppWarp cloud server. The username passed in th
 `void`
 
 ###disconnect
+
+Disconnects the connection with the WARP server. The result for this request will be provided in the onDisconnectDone callback of the [ConnectionRequestListener](Objective-C-API-Reference#connectionrequestlistener).
 ```
     -(void)disconnect
 ```
-Disconnects the connection with the WARP server. The result for this request will be provided in the onDisconnectDone callback of the ConnectionListener.
+
 
 **Parameters**
 
@@ -85,10 +91,12 @@ Disconnects the connection with the WARP server. The result for this request wil
 `void`
 
 ###joinLobby
+
+Sends a join lobby request to the server. Result of the request is provided in the onJoinLobbyDone callback of the registered [LobbyRequestListener](Objective-C-API-Reference#lobbyrequestlistener) objects.
+
 ```
     -(void)joinLobby
 ```
-Sends a join lobby request to the server. Result of the request is provided in the onJoinLobbyDone callback of the LobbyListener
 
 **Parameters**
 
@@ -97,11 +105,11 @@ Sends a join lobby request to the server. Result of the request is provided in t
 `void`
 
 ###leaveLobby
+Sends a leave lobby request to the server. Result of the request is provided in the onLeaveLobbyDone callback of the registered [LobbyRequestListener](Objective-C-API-Reference#lobbyrequestlistener) objects.
+
 ```
     -(void)leaveLobby
 ```
-Sends a leave lobby request to the server. Result of the request is provided in the onLeaveLobbyDone callback of the LobbyListener
-
 **Parameters**
 
 **Returns**
