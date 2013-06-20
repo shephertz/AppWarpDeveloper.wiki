@@ -604,8 +604,8 @@ Adds (registers) the given listener object to the list of objects on which callb
 This event is raised in response to the getAllRooms request. It is passed in the registered ZoneRequestListener's onGetAllRoomsDone request. It exposes the following properties
 
 ```
-byte result
-String[] roomIds
+byte result - [Result](C%23-API-Reference#warpclient-event-result-codes) status of the request.
+String[] roomIds - room id array of all the rooms.
 ```
 
 ###AllUsersEvent
