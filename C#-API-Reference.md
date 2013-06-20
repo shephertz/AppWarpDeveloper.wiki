@@ -164,7 +164,7 @@ Sends a join room request to the server. Result of the request is provided in th
 
 ###JoinRoomWithNUser
 
-Sends a join room request to the server with the condition that the room must have at least the given number of users. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener).  
+Sends a join room request to the server with the condition that the room must have at least the given number of users. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener). This is useful is supporting quick play modes.  
 
 ```
     public void JoinRoomWithNUser(int userCount)
@@ -211,17 +211,20 @@ Sends a leave room request to the server. Result of the request is provided in t
 `void`
 
 ###CreateRoom
+
+Sends a create room request to the server with the given meta data. Result of the request is provided in the onCreateRoomDone callback of the registered [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) objects. If successful, this will create a dynamic room at the server. These rooms lifetime is limited till the time users are inside it. Read more about [Rooms here](Basic-Concepts#rooms).
+
 ```
-    public void CreateRoom(String name, String owner, int maxUsers)
+    public void CreateRoom(String name, String owner, int maxUsers, Dictionary<String, Object> tableProperties)
 ```
-Sends a create room request to the server with the given parameters. Result of the request is provided in the onCreateRoomDone callback of the ZoneListener.
 
 **Parameters**
 
 ```
 name - name of the room
-owner - administrator of the room
+owner - owner of the room (behavior and usage of this meta property is up to the developer)
 maxUsers - number of maximum users allowed in the room
+tableProperties - properties of room (can be null)
 ```
 
 **Returns**
@@ -229,10 +232,12 @@ maxUsers - number of maximum users allowed in the room
 `void`
 
 ###DeleteRoom
+
+Sends a delete room request to the server. Result of the request is provided in the onDeleteRoomDone callback of the registered [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) objects. Only dynamic rooms can be deleted through this API. Static rooms (created from AppHQ) can not be deleted through this. Read more about [Rooms here](Basic-Concepts#rooms).
+
 ```
     public void DeleteRoom(String roomId)
 ```
-Sends a delete room request to the server. Result of the request is provided in the onDeleteRoomDone callback of the ZoneListener.
 
 **Parameters**
 
@@ -243,10 +248,12 @@ Sends a delete room request to the server. Result of the request is provided in 
 `void`
 
 ###SubscribeRoom
+
+Sends a subscribe room request to the server. Result of the request is provided in the onSubscribeRoomDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener) objects. Once subscribed, the client will receive all notifications from the room such as chat, update and property change events. In addition the client will also receive notifications when a user joins or leaves the subscribed room. These notifications are given in the registered [NotifyListener](C%23-API-Reference#notifylistener) objects.
+
 ```
     public void SubscribeRoom(String roomId)
 ```
-Sends a subscribe room request to the server. Result of the request is provided in the onSubscribeRoomDone callback of the RoomListener.
 
 **Parameters**
 
@@ -255,10 +262,12 @@ Sends a subscribe room request to the server. Result of the request is provided 
 **Returns**
 
 ###UnSubscribeRoom
+
+Sends a unsubscribe room request to the server. Result of the request is provided in the onUnSubscribeRoomDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener) objects.
+
 ```
     public void UnSubscribeRoom(String roomId)
 ```
-Sends a unsubscribe room request to the server. Result of the request is provided in the onUnSubscribeRoomDone callback of the RoomListener.
 
 **Parameters**
 
