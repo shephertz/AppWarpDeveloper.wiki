@@ -45,7 +45,7 @@ Before going through the below API reference, it is recommended to take a quick 
 ```
     +(void)initWarp:(NSString*)apiKey secretKey:(NSString*)secretKey
 ```
-Initializes the singleton instance of WarpClient with the developer credentials
+Initializes the singleton instance of WarpClient with the developer credentials. This has to be called only once during the lifetime of the application. It is required before you can call any other API.
 
 **Parameters**
 
