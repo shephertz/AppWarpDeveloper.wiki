@@ -465,11 +465,30 @@ propertiesKeyArray - properties that will be removed for the room
 `void`
 
 
+###addConnectionRequestListener
+
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for Connect and Disconnect APIs. The object must implement the [ConnectionRequestListener](Objective-C-API-Reference#connectionrequestlistener) interface.
+
+```
+    -(void)addConnectionRequestListener:(id)connectionListener
+```
+
+**Parameters**
+
+``connectionListener - instance of ConnectionRequestListener for listening to the request``
+
+**Returns**
+
+`void`
+
+
 ###addZoneRequestListener
+
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for zone level requests such as create/delete room or live user info requests. The object must implement the [ZoneRequestListener](Objective-C-API-Reference#zonerequestlistener) interface.
+
 ```
     -(void)addZoneRequestListener:(id)zoneListener
 ```
-add your listener object on which callbacks will be invoked when a response from the server is received for Zone level requests like create/deleteRoom, User requests etc.
 
 **Parameters**
 
@@ -480,10 +499,12 @@ add your listener object on which callbacks will be invoked when a response from
 `void`
 
 ###addRoomRequestListener
+
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for requests pertaining to a room. The object must implement the [RoomRequestListener](Objective-C-API-Reference#roomrequestlistener) interface.
+
 ```
     -(void)addRoomRequestListener:(id)roomListener
 ```
-add your listener object on which callbacks will be invoked when a response from the server is received for Room requests like join/leaveRoom, subscribe/unsubscribeRoom and getLiveRoomInfo
 
 **Parameters**
 
@@ -494,10 +515,12 @@ add your listener object on which callbacks will be invoked when a response from
 `void`
 
 ###addLobbyRequestListener
+
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for lobby level request. The object must implement the [LobbyRequestListener](Objective-C-API-Reference#lobbyrequestlistener) interface.
+
 ```
     -(void)addLobbyRequestListener:(id)lobbyListener
 ```
-add your listener object on which callbacks will be invoked when a response from the server is received for Lobby requests like join/leaveLobby, subscribe/unsubscribeLobby and getLiveLobbyInfo
 
 **Parameters**
 
@@ -508,10 +531,12 @@ add your listener object on which callbacks will be invoked when a response from
 `void`
 
 ###addNotificationListener
+
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a notification is received from the server from any subscribed location (room or lobby). The object must implement the [NotifyListener](Objective-C-API-Reference#notifylistener) interface.
+
 ```
     -(void)addNotificationListener:(id)notifyListener
 ```
-add your listener object on which callbacks will be invoked when a notification is received from the server for any resource that has been subscribed to.
 
 **Parameters**
 
@@ -521,15 +546,35 @@ add your listener object on which callbacks will be invoked when a notification 
 
 `void`
 
-###addConnectionRequestListener
+###AddUpdateRequestListener
+
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendUpdatePeers request. The object must implement the [UpdateRequestListener](Objective-C-API-Reference#updaterequestlistener) interface.
+
+
 ```
-    -(void)addConnectionRequestListener:(id)connectionListener
+    -(void)addUpdateRequestListener:(id)updateListener
 ```
-add your listener object on which callbacks will be invoked when a response from the server is received for connect, joinZone and disconnect APIs.
+
 
 **Parameters**
 
-``connectionListener - instance of ConnectionRequestListener for listening to the request``
+``updateListener - listener object``
+
+**Returns**
+
+`void`
+
+###AddChatRequestListener
+
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendChat request. The object must implement the [ChatRequestListener](Objective-C-API-Reference#chatrequestlistener) interface.
+
+```
+    -(void)addChatRequestListener:(id)chatListener
+```
+
+**Parameters**
+
+``chatListener - listener object``
 
 **Returns**
 
