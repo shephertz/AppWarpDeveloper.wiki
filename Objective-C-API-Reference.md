@@ -37,7 +37,7 @@
 * [addNotificationListener](Objective-C-API-Reference#addnotificationlistener)
 * [addConnectionRequestListener](Objective-C-API-Reference#addconnectionrequestlistener)
 
-#initWarp
+###initWarp
 ```
     +(void)initWarp:(NSString*)apiKey secretKey:(NSString*)secretKey
 ```
@@ -54,7 +54,7 @@ secretKey - The secret key corresponding to the application key given when the a
 
 `void`
 
-#connectWithUserName
+###connectWithUserName
 ```
     -(void)connectWithUserName:(NSString*)userName
 ```
@@ -68,7 +68,7 @@ Initiates your connection with the WARP server and helps you to join the Warp Zo
 
 `void`
 
-#disconnect
+###disconnect
 ```
     -(void)disconnect
 ```
@@ -80,7 +80,7 @@ Disconnects the connection with the WARP server. The result for this request wil
 
 `void`
 
-#joinLobby
+###joinLobby
 ```
     -(void)joinLobby
 ```
@@ -92,7 +92,7 @@ Sends a join lobby request to the server. Result of the request is provided in t
 
 `void`
 
-# leaveLobby
+###leaveLobby
 ```
     -(void)leaveLobby
 ```
@@ -104,7 +104,7 @@ Sends a leave lobby request to the server. Result of the request is provided in 
 
 `void`
 
-#subscribeLobby
+###subscribeLobby
 ```
     -(void)subscribeLobby
 ```
@@ -116,7 +116,7 @@ Sends a subscribe lobby request to the server. Result of the request is provided
 
 `void`
 
-#unsubscribeLobby
+###unsubscribeLobby
 ```
     -(void)unsubscribeLobby
 ```
@@ -128,7 +128,7 @@ Sends a unsubscribe lobby request to the server. Result of the request is provid
 
 `void`
 
-#joinRoom
+###joinRoom
 ```
     -(void)joinRoom:(NSString*)roomId
 ```
@@ -171,7 +171,7 @@ Sends a join room match making request to the server. Result of the request is p
 `void`
 
 
-#leaveRoom
+###leaveRoom
 ```
     -(void)leaveRoom:(NSString*)roomId
 ```
@@ -185,7 +185,7 @@ Sends a leave room request to the server. Result of the request is provided in t
 
 `void`
 
-#createRoom
+###createRoom
 ```
     -(void)createRoomWithRoomName:(NSString*)roomName roomOwner:(NSString*)roomOwner maxUsers:(int)maxUsers
 ```
@@ -203,7 +203,7 @@ maxUsers  - number of maximum users allowed in the room
 
 `void`
 
-#deleteRoom
+###deleteRoom
 ```
     -(void)deleteRoom:(NSString*)roomId
 ```
@@ -217,7 +217,7 @@ Sends a delete room request to the server. Result of the request is provided in 
 
 `void`
 
-#subscribeRoom
+###subscribeRoom
 ```
     -(void)subscribeRoom:(NSString*)roomId
 ```
@@ -229,7 +229,7 @@ Sends a subscribe room request to the server. Result of the request is provided 
 
 **Returns**
 
-#unsubscribeRoom
+###unsubscribeRoom
 ```
     -(void)unsubscribeRoom:(NSString*)roomId
 ```
@@ -243,7 +243,7 @@ Sends a unsubscribe room request to the server. Result of the request is provide
 
 `void`
 
-#sendChat
+###sendChat
 ```
     -(void)sendChat:(NSString*)message
 ```
@@ -257,7 +257,7 @@ Sends a chat message to room in which the user is currently joined. Result of th
 
 `void`
 
-#sendUpdatePeers
+###sendUpdatePeers
 ```
     -(void)sendUpdatePeers:(NSData*)update
 ```
@@ -271,7 +271,7 @@ Sends a custom update message to room in which the user is currently joined. Res
 
 `void`
 
-#getLiveRoomInfo
+###getLiveRoomInfo
 ```
     -(void)getLiveRoomInfo:(NSString*)roomId
 ```
@@ -285,7 +285,7 @@ Retrieves live information of the room from the server. Result is provided in th
 
 `void`
 
-#getLiveUserInfo
+###getLiveUserInfo
 ```
     -(void)getLiveUserInfo:(NSString*)username
 ```
@@ -299,7 +299,7 @@ Retrieves live information of the user from the server. Result is provided in th
 
 `void`
 
-#getLiveLobbyInfo
+###getLiveLobbyInfo
 ```
     -(void)getLiveLobbyInfo
 ```
@@ -311,7 +311,7 @@ Retrieves live information of the lobby from the server. Result is provided in t
 
 `void`
 
-#setCustomUserData
+###setCustomUserData
 ```
     -(void)setCustomUserData:(NSString*)username customData:(NSString*)customData
 ```
@@ -328,7 +328,7 @@ customData - custom data that will be set for the user
 
 `void`
 
-#setCustomRoomData
+###setCustomRoomData
 ```
     -(void)setCustomRoomData:(NSString*)roomId customData:(NSString*)customData
 ```
@@ -345,7 +345,7 @@ customRoomData - custom data that will be set for the room
 
 `void`
 
-#getOnlineUsers
+###getOnlineUsers
 ```
     -(void)getOnlineUsers
 ```
@@ -357,7 +357,7 @@ Retrieves usernames of all the users connected to the server. Result is provided
 
 `void`
 
-#getAllRooms
+###getAllRooms
 ```
     -(void)getAllRooms
 ```
@@ -369,7 +369,7 @@ Retrieves room ids of all the live rooms on the server. Result is provided in th
 
 `void`
 
-#getRoomWithNUser
+###getRoomWithNUser
 ```
     -(void)getRoomWithNUser:(int) userCount
 ```
@@ -383,7 +383,7 @@ userCount - number of users in room to be joined.
 
 `void`
 
-#getRoomWithProperties
+###getRoomWithProperties
 ```
     -(void)getRoomWithProperties:(NSDictionary*) properties
 ```
@@ -397,7 +397,7 @@ properties - properties of the room to be joined.
 
 `void`
 
-#updateRoom
+###updateRoom
 ```
     -(void)updateRoom:(NSString *)roomID  addProperties:(NSDictionary*)properties removeProperties:(NSArray*)propertiesKeyArray
 ```
@@ -414,7 +414,7 @@ propertiesKeyArray - properties that will be removed for the room
 `void`
 
 
-#addZoneRequestListener
+###addZoneRequestListener
 ```
     -(void)addZoneRequestListener:(id)zoneListener
 ```
@@ -428,7 +428,7 @@ add your listener object on which callbacks will be invoked when a response from
 
 `void`
 
-#addRoomRequestListener
+###addRoomRequestListener
 ```
     -(void)addRoomRequestListener:(id)roomListener
 ```
@@ -442,7 +442,7 @@ add your listener object on which callbacks will be invoked when a response from
 
 `void`
 
-#addLobbyRequestListener
+###addLobbyRequestListener
 ```
     -(void)addLobbyRequestListener:(id)lobbyListener
 ```
@@ -456,7 +456,7 @@ add your listener object on which callbacks will be invoked when a response from
 
 `void`
 
-#addNotificationListener
+###addNotificationListener
 ```
     -(void)addNotificationListener:(id)notifyListener
 ```
@@ -470,7 +470,7 @@ add your listener object on which callbacks will be invoked when a notification 
 
 `void`
 
-#addConnectionRequestListener
+###addConnectionRequestListener
 ```
     -(void)addConnectionRequestListener:(id)connectionListener
 ```
