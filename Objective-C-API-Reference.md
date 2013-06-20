@@ -62,7 +62,7 @@ secretKey - The secret key corresponding to the application key given when the a
 ```
     -(void)connectWithUserName:(NSString*)userName
 ```
-Initiates your connection with the WARP server and helps you to join the Warp Zone with the given user name. The result of the operation is provided in the onConnectDone callback of the ConnectionListener.
+Sets up your connection with the AppWarp cloud server. The username passed in this method must be unique across all other concurrently connected users. If two users with the same name try to connect at the same time, then the last one will win and the older one will get disconnected. The result of the operation is provided in the onConnectDone callback of the [ConnectionRequestListener](Objective-C-API-Reference#connectionrequestlistener).
 
 **Parameters**
 
