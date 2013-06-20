@@ -1,3 +1,7 @@
+* [**AppWarp Request/Response/Notify SDK model**](Basic-Concepts#requestresponsesubscription-model)
+
+Before going through the below API reference, it is recommended to take a quick look at SDK model link above. 
+
 * [**WarpClient APIs**](Objective-C-API-Reference#warpclient-apis)
 * [**WarpClient Events**](Objective-C-API-Reference#warpclient-events)
 * [**WarpClient Listeners**](Objective-C-API-Reference#warpclient-listeners)
