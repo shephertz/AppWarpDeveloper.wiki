@@ -635,13 +635,13 @@ This event is raised when a chat notification is received from a subscribed loca
 * boolean isLocationLobby
 
 ```
-        public String getSender();
+public String getSender();
 
-        public String getMessage();
+public String getMessage();
 
-        public String getLocationId();
+public String getLocationId();
 
-        public bool isLocationLobby();
+public bool isLocationLobby();
 ```
 
 ###ConnectEvent
@@ -696,41 +696,65 @@ public String getCustomData();
 
 This represents a construct for holding lobby information. It exposes the following properties
 
+* String Id
+* String owner
+* int maxUsers
+* String name
+* boolean isPrimary
+
 ```
-String roomId
-String owner
-int maxUsers
-String name
-boolean isPrimary
+public String getId();
+
+public String getRoomOwner();
+
+public String getName();
+
+public int getMaxUsers();
+
+public Boolean isPrimary();
 ```
 
 ###LobbyEvent
 
 This event is raised in response to requests for join/leave/subscribe/unsubscribe lobby. It is passed in the corresponding methods of the registered LobbyRequestListener. It exposes the following properties.
 
+* LobbyData data
+* byte result
+
 ```
-LobbyData data
-byte result
+public LobbyData getInfo();
+
+public byte getResult();
 ```
 
 ###RoomData
 
 This represents a construct for holding room information. It exposes the following properties
 
+* String roomId
+* String owner
+* int maxUsers
+* String name
+
 ```
-String roomId
-String owner
-int maxUsers
-String name
+public String getId();
+
+public String getRoomOwner();
+
+public String getName();
+
+public int getMaxUsers();
 ```
 
 ###RoomEvent
 
 This event is raised in response to requests for join/leave/subscribe/unsubscribe room. It is passed in the corresponding methods of the registered RoomRequestListener. It exposes the following properties.
 
+* RoomData data
+* byte result
+
 ```
-RoomData data
-byte result
+
 ```
 
 ###UpdateEvent
