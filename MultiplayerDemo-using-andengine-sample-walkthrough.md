@@ -20,8 +20,7 @@ To Run this sample code we need to replace api key and secret key in Constant.ja
 In this screen we initialize  warpclient the user using api key and secret key that we have defined in Constant.java.
 ```java
 private void init(){
-		
-		WarpClient.initialize(Constants.apiKey, Constants.secretKey);
+	WarpClient.initialize(Constants.apiKey, Constants.secretKey);
         try {
             theClient = WarpClient.getInstance();
         } catch (Exception ex) {
@@ -67,32 +66,27 @@ This screen show room list to the user. Either to join a room with at least one 
 If the user selects to start a new game, we create a room with the name given and the player will join that room.
 
 ```java
-	public void onJoinRandomGameClicked(View view){
-		AsyncApp42ServiceApi.getMyWarpClient().addZoneRequestListener(this);
-		AsyncApp42ServiceApi.getMyWarpClient().getAllRooms();
-		progressDialog = ProgressDialog.show(this, "", "joining a random game..");
-	}
+	theClient.getRoomWithNUser(1);// trying to get room with at least one user
 ```
 
-The above click handler will start the process of finding a relevant room. The first part of this is to get the list of all rooms. To receive the callback for this, we need to add a zone request listener as this is a zone level request. We make the UserHomeActivity implement the zone request listener interface and itself as the listener.
+The above code will send matchmaking request to server to finding a relevant room. To receive the callback for this, we need to add a zone request listener as this is a zone level request. We make the RoomlistActivity implement the zone request listener interface and itself as the listener.
 
 ```java
 	@Override
-	public void onGetAllRoomsDone(AllRoomsEvent event) {
-		if((event.getResult() == WarpResponseResultCode.SUCCESS) && (event.getRoomIds()!=null)){
-			for(int i=0; i<event.getRoomIds().length; i++ ){
-				roomsList.add(event.getRoomIds()[i]);
+	public void onGetMatchedRoomsDone(final MatchedRoomsEvent event) {
+		runOnUiThread(new Runnable() {
+			@Override
+			public void run() {
+				RoomData[] roomDataList = event.getRoomsData();
+				if(roomDataList.length>0){
+					roomlistAdapter.setData(roomDataList);
+					listView.setAdapter(roomlistAdapter);
+				}else{
+					roomlistAdapter.clear();
+				}
 			}
-
-			// start finding first available room to join.	
-			if(roomsList.size() > 0){						
-				AsyncApp42ServiceApi.getMyWarpClient().getLiveRoomInfo(roomsList.remove(0));				
-			}
-		}
-		else{
-			progressDialog.dismiss();
-		}
-
+		});
+		
 	}
 ```
 
