@@ -176,31 +176,34 @@ above code send a chat event whose notification we receive in EventHandler.java
 	}
 ```
 
-Once the user makes his selection, we update the board and use setCustomRoomData and then send an updatePeers Trigger to inform the other player that there is has been an update.
+If user select a fruit and the press on any corner where he has to put the fruit then we send updateRoomProperty Request in which we update the property whose key represent destination e.g.(topLeft)
+and value is index of fruit.
 
 ```java
-	public void onSubmitClicked(View view) {
-		try {
-			String boardState = gameObject.getString(Constants.GameBoardKey);
-			/*
-			make the changes to the board state string and update gameObject json
-			*/
-			AsyncApp42ServiceApi.getMyWarpClient().setCustomRoomData(gameRoomId, gameObject.toString());
-			AsyncApp42ServiceApi.getMyWarpClient().sendUpdatePeers(Constants.UpdateTrigger);
-
-		} catch (JSONException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+	private void updateProperty(String position, String objectType){
+		Hashtable<String, Object> table = new Hashtable<String, Object>();
+		table.put(position, objectType);
+		theClient.updateRoomProperties(roomId, table, null);
 	}
 ```
 
-Then we get an update, we simply need to refresh the UI by getting the current customRoomData which has been updated by the remote player
+user get notification in EventHandler.java if user name is same as Local user then we doesn't update  UI
+because this is already done with click but if this is remote user then we update UI with this new value 
+of property.
 
 ```java
 	@Override
-	public void onUpdatePeersReceived(UpdateEvent event) {
-		AsyncApp42ServiceApi.getMyWarpClient().getLiveRoomInfo(gameRoomId);		
+	public void onUserChangeRoomProperty(RoomData roomData, String userName,Hashtable properties) {
+		if(userName.equals(Utils.userName)){
+			return;
+		}
+		Enumeration<String> keyEnum = properties.keys();
+		while(keyEnum.hasMoreElements()){
+			String key = keyEnum.nextElement();
+			String value = properties.get(key).toString();
+			int fruitId = Integer.parseInt(value);
+			gameScreen.placeObject(fruitId, key, userName);
+		}
 	}
 ```
 
