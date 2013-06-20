@@ -754,25 +754,35 @@ This event is raised in response to requests for join/leave/subscribe/unsubscrib
 * byte result
 
 ```
+public RoomData getData();
 
+public byte getResult();
 ```
 
 ###UpdateEvent
 
 This event is raised when a updatePeers notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onUpdatePeersReceived method. It exposes the following properties
 
+* byte[] update
+* boolean isUDP
+
 ```
-byte[] update
-boolean isUDP
+public byte[] getUpdate();
+
+public bool getIsUdp();
 ```
 
 ###MatchedRoomEvent
 
-This event is raised in response to requests for matchmaking request(getRoomwithNUsers/getRoomWithProperties). It is passed in the corresponding methods of the registered ZoneRequestListener. It exposes the following properties.
+This event is raised in response to requests for matchmaking (getRoomwithNUsers/getRoomWithProperties). It is passed in the corresponding methods of the registered ZoneRequestListener. It exposes the following properties.
+
+* byte[] result
+* RoomData[] roomData
 
 ```
-byte[] result
-RoomData[] roomData
+public byte getResult();
+
+public RoomData[] getRoomsData();
 ```
 
 ## WarpClient Listeners
