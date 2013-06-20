@@ -35,12 +35,13 @@ Before going through the below API reference, it is recommended to take a quick 
 * [getRoomWithNUser](Objective-C-API-Reference#getroomwithnuser)
 * [getRoomWithProperties](Objective-C-API-Reference#getroomwithproperties)
 * [updateRoom](Objective-C-API-Reference#updateroom)
+* [addConnectionRequestListener](Objective-C-API-Reference#addconnectionrequestlistener)
 * [addZoneRequestListener](Objective-C-API-Reference#addzonerequestlistener)
 * [addRoomRequestListener](Objective-C-API-Reference#addroomrequestlistener)
 * [addLobbyRequestListener](Objective-C-API-Reference#addlobbyrequestlistener)
 * [addNotificationListener](Objective-C-API-Reference#addnotificationlistener)
-* [addConnectionRequestListener](Objective-C-API-Reference#addconnectionrequestlistener)
-
+* [addUpdateRequestListener](Objective-C-API-Reference#addupdaterequestlistener)
+* [addChatRequestListener](Objective-C-API-Reference#addchatrequestlistener)
 ###initWarp
 
 Initializes the singleton instance of WarpClient with the developer credentials. This has to be called only once during the lifetime of the application. It is required before you can call any other API.
