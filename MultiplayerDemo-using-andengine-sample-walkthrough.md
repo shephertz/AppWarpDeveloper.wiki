@@ -1,6 +1,6 @@
 We will create Multiplayer Android Demo developed using AppWarp and andengine together as an example.
 
-Lets <a href="https://github.com/shephertz/AppWarp_Android_SDK_JAR/tree/master/Sample" target="_blank">browse through the source code</a> and walkthrough some of the key concepts in building this simple game.
+Lets <a href="https://github.com/shephertz/AppWarp_Android_SDK_JAR/tree/master/MultiplayerDemo" target="_blank">browse through the source code</a> and walkthrough some of the key concepts in building this simple game.
 
 First add the following to your application manifest.
 
