@@ -6,39 +6,13 @@ First add the following to your application manifest.
 
 ``<uses-permission android:name="android.permission.INTERNET"></uses-permission>``
 
-**House Keeping**
+**Constant.java**
 
 We write a helper class which wraps around the functionality exposed by the SDK specific to our scenario. This is done in AsyncApp42ServiceApi.java
 
 ```java
-	private AsyncApp42ServiceApi(){
-		// initialize the singletons.
-		ServiceAPI sp = new ServiceAPI(Constants.App42ApiKey, Constants.App42ApiSecret);
-		WarpClient.initialize(Constants.App42ApiKey, Constants.App42ApiSecret);
-		this.userService = sp.buildUserService();    	
-	}
-
-	public static WarpClient getMyWarpClient(){
-		if(warpClient == null){
-		try {
-	            warpClient = WarpClient.getInstance();
-		} catch (Exception e) {
-	            e.printStackTrace();
-		}
-	    }
-
-	    return warpClient;
-	}
-
-	public static AsyncApp42ServiceApi instance()
-	{
-	    if(mInstance == null)
-	    {
-	        mInstance = new AsyncApp42ServiceApi();
-	    }
-
-	    return mInstance;
-	}
+    public static String apiKey = "<Your API Key Here>";
+    public static String secretKey =  "<Your Secret Key Here>";
 ```
 
 **MainActivity**
