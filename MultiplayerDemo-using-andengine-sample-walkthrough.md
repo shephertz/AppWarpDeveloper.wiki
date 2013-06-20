@@ -17,30 +17,20 @@ To Run this sample code we need to replace api key and secret key in Constant.ja
 
 **MainActivity**
 
-In this screen we authenticate the user using App42 cloud service and then once authenticated we connect with AppWarp cloud service.
+In this screen we initialize  warpclient the user using api key and secret key that we have defined in Constant.java.
 
 We wrap the calls to App42 User Service in a helper method which executes the API in a new thread and posts the result back on to the calling thread (UI thread). This prevents the UI thread from blocking while the REST call is happening in the background.
 
 ```java
-public void authenticateUser(final String name, final String pswd, final App42ServiceListener callBack){
-		final Handler callerThreadHandler = new Handler();
-        new Thread(){
-            @Override public void run() {
-                try {                        
-            		final App42Response response = userService.authenticate(name, pswd);
-            		callerThreadHandler.post(new Runnable() {
-                        @Override
-                        public void run() {      
-                        	callBack.onUserAuthenticated(response);
-                        }            			
-            		});            		
-                }  
-            	catch (App42Exception ex) {   
-            		callBack.onUserAuthenticated(null);
-            	}
-            }
-        }.start();
-}
+private void init(){
+		
+		WarpClient.initialize(Constants.apiKey, Constants.secretKey);
+        try {
+            theClient = WarpClient.getInstance();
+        } catch (Exception ex) {
+        	Utils.showToastAlert(this, "Exception in Initilization");
+        }
+    }
 ```
 
 Similar to authenticate, we write another Async helper method for registerUser.
