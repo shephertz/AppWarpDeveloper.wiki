@@ -660,9 +660,15 @@ This event is raised in response to the getLiveRoomInfo or getLiveLobbyInfo requ
 
 * String[] joinedUsers - Array of usernames who are joined in the room
 * String customData - Custom data associated with the room
-* Hashtable<String,Object> properties - Properties associated with the room.
+* Hashtable<String,Object> properties - Properties associated with the room (empty for lobby).
+* RoomData data - The static information structure of the room (or lobby).
+* byte result - [Result](C%23-API-Reference#warpclient-event-result-codes) status of the request.
 
 ```
+public RoomData getData();
+
+public byte getResult();
+
 public String[] getJoinedUsers();
 
 public String getCustomData();
@@ -694,13 +700,13 @@ public String getCustomData();
 
 ###LobbyData
 
-This represents a construct for holding static lobby information. It exposes the following properties
+This represents a construct for holding static lobby information. It extends the RoomData class and exposes the following properties
 
-* String Id - The id of the lobby.
+* String Id - The id of the lobby. This is always 0 and is reserved for future if multi-lobby support is added.
 * String owner - The owner of the lobby.
 * int maxUsers - The max concurrent users allowed in the lobby.
 * String name - The name of the lobby.
-* boolean isPrimary - Is the lobby the primary one.
+* boolean isPrimary - Is the lobby the primary one. This is always true and is reserved for future if multi-lobby support is added.
 
 ```
 public String getId();
