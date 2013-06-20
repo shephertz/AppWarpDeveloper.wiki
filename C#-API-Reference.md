@@ -603,74 +603,93 @@ Adds (registers) the given listener object to the list of objects on which callb
 
 This event is raised in response to the getAllRooms request. It is passed in the registered ZoneRequestListener's onGetAllRoomsDone request. It exposes the following properties
 
-
 * byte result - [Result](C%23-API-Reference#warpclient-event-result-codes) status of the request.
 * String[] roomIds - room id array of all the rooms.
 
 ```
-        /// <summary>
-        /// gives the result as a WarpResponseResultCode.
-        /// </summary>
-        /// <returns></returns>
-        public byte getResult();
-    
-        /// <summary>
-        /// gives an array of room ids.
-        /// </summary>
-        /// <returns></returns>
-        public String[] getRoomIds();
+public byte getResult();
+
+public String[] getRoomIds();
 ```
 
 ###AllUsersEvent
 
 This event is raised in response to the getOnlineUsers request. It is passed in the registered ZoneRequestListener's onGetOnlineUsersDone method. It exposes the following properties
 
-```
-byte result
-String[] userNames
-```
+* byte result - [Result](C%23-API-Reference#warpclient-event-result-codes) status of the request.
+* String[] usernames - array of usernames for all the online users.
 
-Represents an array of usernames for all the online users if the request is successful.
+```
+public byte getResult();
+
+public String[] getUserNames();
+```
 
 ###ChatEvent
 
 This event is raised when a chat notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onChatReceived method. It exposes the following properties
 
+* String message
+* String sender
+* String locationId
+* boolean isLocationLobby
+
 ```
-String message
-String sender
-String locationId
-boolean isLocationLobby
+        public String getSender();
+
+        public String getMessage();
+
+        public String getLocationId();
+
+        public bool isLocationLobby();
 ```
 
 ###ConnectEvent
 
 This event is raised in response to a connectWithUsername request. It is passed in the registered ConnectionRequestListener's onConnectDone method. It exposes the following properties
 
+* byte result - [Result](C%23-API-Reference#warpclient-event-result-codes) status of the request.
+
 ```
-byte result
+public byte getResult();
 ```
 
 ###LiveRoomInfoEvent
 
 This event is raised in response to the getLiveRoomInfo or getLiveLobbyInfo request. It is passed in the registered RoomRequestListener's onGetLiveRoomInfoDone method and in the LobbyRequestListener's onGetLiveLobbyInfoDone method. It exposes the following properties
 
+* String[] joinedUsers
+* String customData
+* Hashtable<String,Object> properties
+
 ```
-String[] joinedUsers
-String customData
-Hashtable<String,Object> properties
+public String[] getJoinedUsers();
+
+public String getCustomData();
+
+public Dictionary<String, Object> getProperties();
 ```
 
 ###LiveUserInfoEvent
 
 This event is raised in response to the getLiveUserInfo request. It is passed in the registered ZoneRequestListener's onGetLiverUserInfo request method. It exposes the following properties
 
+* byte result
+* String locationId
+* String name
+* String customData
+* boolean isLocationLobby
+
 ```
-byte result
-String locationId
-name
-String customData
-boolean isLocationLobby
+public byte getResult();
+
+public bool isLocationLobby();
+
+public String getLocationId();
+
+public String getName();
+
+public String getCustomData();
 ```
 
 ###LobbyData
