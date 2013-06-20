@@ -64,7 +64,9 @@ If we get a successful callback for this operation, we go ahead and enter the Ro
 
 This screen show room list to the user. Either to join a room with at least one player or to start a new game. If the user wants to join a running game, we fetch the list of all the rooms with at least one player using matchmaking request. 
 If the user selects to start a new game, we create a room with the name given and the player will join that room.
+
 **Join Existing Room**
+
 ```java
 	theClient.getRoomWithNUser(1);// trying to get room with at least one user
 ```
@@ -89,7 +91,9 @@ The above code will send matchmaking request to server to finding a relevant roo
 		
 	}
 ```
+
 **Join New Room**
+
 To join new room we create a new room with defined properties. In this we are defining four location in room that we will user at the time of game play. This will simply create a new room with the name given by the user and specify maxUsers as 4 and the local user as the owner. The result of the request will be invoked on our zone request listener interface.
 
 ```java
@@ -128,10 +132,13 @@ The result of the request will be invoked on our room request listener interface
 ```
 
 
-**Game Activity**
+**AndEngineTutorialActivity**
 
-In this screen we utilize the customRoomData and updatePeers api. We save the game board state as customRoomData and use updatePeers to send a trigger when a player whose turn it is updates the board.
+This screen represents SimpleBaseGameActivity(andengine). In this we have defined hashmap to maintain
+online user those are playing same game. we initilize  andengine in **onCreateEngineOptions()** and load all resources used in game **onCreateResources()**
 
+To handle all event in game we have used EventHandler.java which implement RoomRequestListener and 
+NotifyListener to register all game event.
 ```java
 	@Override
 	public void onCreate(Bundle savedInstanceState) { 
