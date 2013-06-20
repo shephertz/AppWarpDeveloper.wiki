@@ -607,6 +607,19 @@ This event is raised in response to the getAllRooms request. It is passed in the
 * byte result - [Result](C%23-API-Reference#warpclient-event-result-codes) status of the request.
 * String[] roomIds - room id array of all the rooms.
 
+```
+        /// <summary>
+        /// gives the result as a WarpResponseResultCode.
+        /// </summary>
+        /// <returns></returns>
+        public byte getResult();
+    
+        /// <summary>
+        /// gives an array of room ids.
+        /// </summary>
+        /// <returns></returns>
+        public String[] getRoomIds();
+```
 
 ###AllUsersEvent
 
