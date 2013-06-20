@@ -61,10 +61,10 @@ If we get a successful callback for this operation, we go ahead and enter the Ro
 	}
 ```
 
-**UserHomeActivity**
+**RoomlistActivity**
 
-This screen shows two options to the user. Either to join a random game or to start a new game. If the user wants to join a random game, we get the list of all the rooms and then query each one till we find a room in which there is one player present. If found, we go ahead and join that room so the game can start. 
-If the user selects to start a new game, we create a room with the name given and the player will join that room and wait till some other player also joins this room.
+This screen show room list to the user. Either to join a room with at least one player or to start a new game. If the user wants to join a running game, we fetch the list of all the rooms with at least one player using matchmaking request. 
+If the user selects to start a new game, we create a room with the name given and the player will join that room.
 
 ```java
 	public void onJoinRandomGameClicked(View view){
