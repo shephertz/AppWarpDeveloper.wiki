@@ -117,10 +117,11 @@ Sends a leave lobby request to the server. Result of the request is provided in 
 `void`
 
 ###subscribeLobby
+
+Sends a subscribe lobby request to the server. Result of the request is provided in the onSubscribeLobbyDone callback of the registered [LobbyRequestListener](Objective-C-API-Reference#lobbyrequestlistener) objects. Users which have subscribed to the lobby receive chat events from other users in the lobby as well as join/leave notifications about all players to and fro the lobby and all the rooms. In addition, lobby subscribers get notifications when a new room is created or deleted. All these notification events are given in the registered [NotifyListener](Objective-C-API-Reference#notifylistener) objects.
 ```
     -(void)subscribeLobby
 ```
-Sends a subscribe lobby request to the server. Result of the request is provided in the onSubscribeLobbyDone callback of the LobbyListener
 
 **Parameters**
 
@@ -129,10 +130,11 @@ Sends a subscribe lobby request to the server. Result of the request is provided
 `void`
 
 ###unsubscribeLobby
+
+Sends a unsubscribe lobby request to the server. Result of the request is provided in the onUnsubscribeLobbyDone callback of the registered [LobbyRequestListener](Objective-C-API-Reference#lobbyrequestlistener) objects.
 ```
     -(void)unsubscribeLobby
 ```
-Sends a unsubscribe lobby request to the server. Result of the request is provided in the onUnsubscribeLobbyDone callback of the LobbyListener
 
 **Parameters**
 
@@ -141,10 +143,12 @@ Sends a unsubscribe lobby request to the server. Result of the request is provid
 `void`
 
 ###joinRoom
+
+Sends a join room request to the server. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](Objective-C-API-Reference#roomrequestlistener) objects. A user can only be joined in one location (room or lobby) at a time. If a user joins a room, it will automatically be removed from its current location.
+
 ```
     -(void)joinRoom:(NSString*)roomId
 ```
-Sends a join room request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
 
 **Parameters**
 
@@ -158,7 +162,7 @@ Sends a join room request to the server. Result of the request is provided in th
 ```
     -(void)joinRoomWithNUser:(int) userCount
 ```
-Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
+Sends a join room request to the server with the condition that the room must have at least the given number of users. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](Objective-C-API-Reference#roomrequestlistener). This is useful is supporting quick play modes.
 
 **Parameters**
 
@@ -169,10 +173,11 @@ Sends a join room match making request to the server. Result of the request is p
 `void`
 
 ###joinRoomWithProperties
+
+Sends a join room request to the server with the condition that the room must have a matching set of property value pairs associated with it. This is useful in match making. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](Objective-C-API-Reference#roomrequestlistener). 
 ```
     -(void)joinRoomWithProperties:(NSDictionary*)properties
 ```
-Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
 
 **Parameters**
 
@@ -184,10 +189,12 @@ Sends a join room match making request to the server. Result of the request is p
 
 
 ###leaveRoom
+
+Sends a leave room request to the server. Result of the request is provided in the onLeaveRoomDone callback of the registered [RoomRequestListener](Objective-C-API-Reference#roomrequestlistener). 
+
 ```
     -(void)leaveRoom:(NSString*)roomId
 ```
-Sends a leave room request to the server. Result of the request is provided in the onLeaveRoomDone callback of the RoomListener
 
 **Parameters**
 
@@ -198,17 +205,20 @@ Sends a leave room request to the server. Result of the request is provided in t
 `void`
 
 ###createRoom
+
+Sends a create room request to the server with the given meta data. Result of the request is provided in the onCreateRoomDone callback of the registered [ZoneRequestListener](Objective-C-API-Reference#zonerequestlistener) objects. If successful, this will create a dynamic room at the server. These rooms lifetime is limited till the time users are inside it. Read more about [Rooms here](Basic-Concepts#rooms).
+
 ```
-    -(void)createRoomWithRoomName:(NSString*)roomName roomOwner:(NSString*)roomOwner maxUsers:(int)maxUsers
+    -(void)createRoomWithRoomName:(NSString*)roomName roomOwner:(NSString*)roomOwner properties:(NSDictionary*)properties maxUsers:(int)maxUsers
 ```
-Sends a create room request to the server with the given parameters. Result of the request is provided in the onCreateRoomDone callback of the ZoneListener.
 
 **Parameters**
 
 ```
 roomName  - name of the room
-roomOwner - administrator of the room
-maxUsers  - number of maximum users allowed in the room
+roomOwner - owner of the room (behavior and usage of this meta property is up to the developer)
+properties - properties of room (can be null)
+maxUsers - number of maximum users allowed in the room
 ```
 
 **Returns**
@@ -216,10 +226,12 @@ maxUsers  - number of maximum users allowed in the room
 `void`
 
 ###deleteRoom
+
+Sends a delete room request to the server. Result of the request is provided in the onDeleteRoomDone callback of the registered [ZoneRequestListener](Objective-C-API-Reference#zonerequestlistener) objects. Only dynamic rooms can be deleted through this API. Static rooms (created from AppHQ) can not be deleted through this. Read more about [Rooms here](Basic-Concepts#rooms).
+
 ```
     -(void)deleteRoom:(NSString*)roomId
 ```
-Sends a delete room request to the server. Result of the request is provided in the onDeleteRoomDone callback of the ZoneListener.
 
 **Parameters**
 
@@ -230,10 +242,12 @@ Sends a delete room request to the server. Result of the request is provided in 
 `void`
 
 ###subscribeRoom
+
+Sends a subscribe room request to the server. Result of the request is provided in the onSubscribeRoomDone callback of the registered [RoomRequestListener](Objective-C-API-Reference#roomrequestlistener) objects. Once subscribed, the client will receive all notifications from the room such as chat, update and property change events. In addition the client will also receive notifications when a user joins or leaves the subscribed room. These notifications are given in the registered [NotifyListener](Objective-C-API-Reference#notifylistener) objects.
+
 ```
     -(void)subscribeRoom:(NSString*)roomId
 ```
-Sends a subscribe room request to the server. Result of the request is provided in the onSubscribeRoomDone callback of the RoomListener.
 
 **Parameters**
 
@@ -242,10 +256,12 @@ Sends a subscribe room request to the server. Result of the request is provided 
 **Returns**
 
 ###unsubscribeRoom
+
+Sends a unsubscribe room request to the server. Result of the request is provided in the onUnSubscribeRoomDone callback of the registered [RoomRequestListener](Objective-C-API-Reference#roomrequestlistener) objects.
+
 ```
     -(void)unsubscribeRoom:(NSString*)roomId
 ```
-Sends a unsubscribe room request to the server. Result of the request is provided in the onUnsubscribeRoomDone callback of the RoomListener.
 
 **Parameters**
 
@@ -256,10 +272,12 @@ Sends a unsubscribe room request to the server. Result of the request is provide
 `void`
 
 ###sendChat
+
+Sends a chat message to the room (or lobby) in which the user is currently joined. Result of the request is provided in the onSendChatDone callback of the registered [ChatRequestListener](Objective-C-API-Reference#chatrequestlistener) objects. All users who are subscribed to the location in which the message is sent will get a onChatReceived event on their registered [NotifyListener](Objective-C-API-Reference#notifylistener) objects.
+
 ```
     -(void)sendChat:(NSString*)message
 ```
-Sends a chat message to room in which the user is currently joined. Result of the request is provided in the onSendChatDone callback of the ChatListener
 
 **Parameters**
 
@@ -270,10 +288,12 @@ Sends a chat message to room in which the user is currently joined. Result of th
 `void`
 
 ###sendUpdatePeers
+
+Sends a byte array update message to room in which the user is currently joined. Result of the request is provided in the onSendUpdateDone callback of the registered [UpdateRequestListener](Objective-C-API-Reference#updaterequestlistener) objects. All users who are subscribed to the room in which the update is sent will get a onUpdatePeersReceived event on their registered [NotifyListener](Objective-C-API-Reference#notifylistener) objects. This is useful if developers want to send their own binary encoded data across and is useful in minimizing the payload exchanged between the clients and AppWarp cloud server.
+
 ```
     -(void)sendUpdatePeers:(NSData*)update
 ```
-Sends a custom update message to room in which the user is currently joined. Result of the request is provided in the onSendUpdateDone callback of the UpdateListener.
 
 **Parameters**
 
@@ -284,10 +304,12 @@ Sends a custom update message to room in which the user is currently joined. Res
 `void`
 
 ###getLiveRoomInfo
+
+Retrieves the live information of the given room from the server. Result is provided in the onGetLiveRoomInfoDone callback of the registered [RoomRequestListener](Objective-C-API-Reference#roomrequestlistener) objects. The information includes the names of the currently joined users, the rooms properties and any associated customData. This is useful in getting a snapshot of a rooms state. 
+
 ```
     -(void)getLiveRoomInfo:(NSString*)roomId
 ```
-Retrieves live information of the room from the server. Result is provided in the onGetLiveRoomInfo callback of the RoomListener.
 
 **Parameters**
 
@@ -298,6 +320,9 @@ Retrieves live information of the room from the server. Result is provided in th
 `void`
 
 ###getLiveUserInfo
+
+Retrieves the live information of the user from the server. Result is provided in the onGetLiveUserInfo callback of the registered [ZoneRequestListener](Objective-C-API-Reference#zonerequestlistener) objects. The information (if user is online) includes the current location of the user and any associated custom data. It is useful in building scenarios where you want to find if a users friends are online or not and then join their room if found online.
+
 ```
     -(void)getLiveUserInfo:(NSString*)username
 ```
@@ -312,10 +337,12 @@ Retrieves live information of the user from the server. Result is provided in th
 `void`
 
 ###getLiveLobbyInfo
+
+Retrieves live information of the lobby from the server. Result is provided in the onGetLiveLobbyInfo callback of the registered [LobbyRequestListener](Objective-C-API-Reference#lobbyrequestlistener) objects. The information returned includes the names of the users who are currently joined in the lobby.
+
 ```
     -(void)getLiveLobbyInfo
 ```
-Retrieves live information of the lobby from the server. Result is provided in the onGetLiveLobbyInfo callback of the LobbyListener.
 
 **Parameters**
 
@@ -324,10 +351,12 @@ Retrieves live information of the lobby from the server. Result is provided in t
 `void`
 
 ###setCustomUserData
+
+Updates the custom data associated with the given user on the server (if the given user is online). Result is provided in the onSetCustomUserDataDone callback of the registered [ZoneRequestListener](Objective-C-API-Reference#zonerequestlistener) objects. It can be useful in setting status messages or avatar url's etc for online users.
+
 ```
     -(void)setCustomUserData:(NSString*)username customData:(NSString*)customData
 ```
-Updates the custom data associated with the given user on the server. Result is provided in the onSetCustomUserDataDone callback of the ZoneListener.
 
 **Parameters**
 
@@ -341,10 +370,12 @@ customData - custom data that will be set for the user
 `void`
 
 ###setCustomRoomData
+
+Updates the custom data associated with the given room on the server. The result is provided in the onSetCustomRoomDataDone callback of the registered [RoomRequestListener](Objective-C-API-Reference#roomrequestlistener) objects. It is recommended you use the room's properties where ever possible. Use this when you need to associate data with a room which can not be represented as key value pairs.
+
 ```
     -(void)setCustomRoomData:(NSString*)roomId customData:(NSString*)customData
 ```
-Updates the custom data associated with the given room on the server. Result is provided in the onSetCustomRoomDataDone callback of the RoomListener.
 
 **Parameters**
 
@@ -358,10 +389,12 @@ customRoomData - custom data that will be set for the room
 `void`
 
 ###getOnlineUsers
+
+Retrieves usernames of all the users connected (online) to the server. Result is provided in the onGetOnlineUsers callback of the registered [ZoneRequestListener](Objective-C-API-Reference#zonerequestlistener) objects.
+
 ```
     -(void)getOnlineUsers
 ```
-Retrieves usernames of all the users connected to the server. Result is provided in the onGetOnlineUsers callback of the ZoneListener.
 
 **Parameters**
 
@@ -370,10 +403,12 @@ Retrieves usernames of all the users connected to the server. Result is provided
 `void`
 
 ###getAllRooms
+
+Retrieves the room ids of all the rooms on the server. Result is provided in the onGetAllRoomsDone callback of the registered [ZoneRequestListener](Objective-C-API-Reference#zonerequestlistener) objects. To get a filtered list of rooms, use the [GetRoomWithNUser](Objective-C-API-Reference#getroomwithnuser) or [GetRoomWithProperties](Objective-C-API-Reference#getroomwithproperties) APIs.
+
 ```
     -(void)getAllRooms
 ```
-Retrieves room ids of all the live rooms on the server. Result is provided in the onGetAllRoomsDone callback of the ZoneListener.
 
 **Parameters**
 
@@ -385,7 +420,7 @@ Retrieves room ids of all the live rooms on the server. Result is provided in th
 ```
     -(void)getRoomWithNUser:(int) userCount
 ```
-Retrieves information of the room that contain n user in it on the server. Result is provided in the onGetMatchedRoomsDone callback of the ZoneListener.
+Retrieves information of the rooms that contain at least _n_ users in them. Result is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](Objective-C-API-Reference#zonerequestlistener) objects. This is useful in building a filtered list of rooms.
 
 **Parameters**
 ```
@@ -396,10 +431,12 @@ userCount - number of users in room to be joined.
 `void`
 
 ###getRoomWithProperties
+
+Retrieves information of the room that contain properties which match with the given properties. Result is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](Objective-C-API-Reference#zonerequestlistener) objects. This is useful in building a filtered list of rooms.
+
 ```
     -(void)getRoomWithProperties:(NSDictionary*) properties
 ```
-Retrieves information of the room that contain that contain specific properties on the server. Result is provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 
 **Parameters**
 ```
@@ -410,10 +447,12 @@ properties - properties of the room to be joined.
 `void`
 
 ###updateRoom
+
+Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the registered [RoomRequestListener](Objective-C-API-Reference#roomrequestlistener) objects. Properties which are not found on the server, will be added while properties which are already present will simply be updated with the new values. You can also specify the list of properties that you want to remove from the remove. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](Objective-C-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room. 
+
 ```
     -(void)updateRoom:(NSString *)roomID  addProperties:(NSDictionary*)properties removeProperties:(NSArray*)propertiesKeyArray
 ```
-Sends a update room properties request to the server. Result is provided in the onUpdatePropertyDone callback of the RoomListener.
 
 **Parameters**
 ```
