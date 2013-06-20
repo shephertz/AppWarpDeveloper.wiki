@@ -64,7 +64,7 @@ If we get a successful callback for this operation, we go ahead and enter the Ro
 
 This screen show room list to the user. Either to join a room with at least one player or to start a new game. If the user wants to join a running game, we fetch the list of all the rooms with at least one player using matchmaking request. 
 If the user selects to start a new game, we create a room with the name given and the player will join that room.
-
+**Join Existing Room**
 ```java
 	theClient.getRoomWithNUser(1);// trying to get room with at least one user
 ```
@@ -89,90 +89,44 @@ The above code will send matchmaking request to server to finding a relevant roo
 		
 	}
 ```
+**Join New Room**
+To join new room we create a new room with defined properties. In this we are defining four location in room that we will user at the time of game play. This will simply create a new room with the name given by the user and specify maxUsers as 4 and the local user as the owner. The result of the request will be invoked on our zone request listener interface.
 
-We save the list of the rooms and call getLiveRoomInfo on each of the rooms one by one till we find the desired room. To receive a callback for the getLiveRoomInfo request, we need to add a room request listener. We make the UserHomeActivity implement this interface and add itself as a listener.
+```java
+	Hashtable<String, Object> properties = new Hashtable<String, Object>();
+	properties.put("topLeft", "");
+	properties.put("topRight", "");
+	properties.put("bottomLeft", "");
+	properties.put("bottomRight", "");
+	theClient.createRoom(""+System.currentTimeMillis(), "owner", 4, properties);
+```
+
+Once the room created user can join that room or he can also join a existing room
+
+```java
+	theClient.joinRoom(roomId);
+```
+
+The result of the request will be invoked on our room request listener interface.
 
 ```java
 	@Override
-	public void onGetLiveRoomInfoDone(LiveRoomInfoEvent event) {
-		boolean done = false;
-		if(event.getResult() == WarpResponseResultCode.SUCCESS){
-			String[] users = event.getJoinedUsers();
-			if(users!=null && users.length == 1){				
-				// yay found a room I can join!
-				roomIdToJoin = event.getData().getId();				
-				AsyncApp42ServiceApi.getMyWarpClient().joinRoom(roomIdToJoin);
-				done = true;
+	public void onJoinRoomDone(final RoomEvent event) {
+		runOnUiThread(new Runnable() {
+			@Override
+			public void run() {
+				progressDialog.dismiss();
+				Log.d("onJoinRoomDone", ""+event.getResult());
+				if(event.getResult()==0){// Room created successfully
+					goToGameScreen(event.getData().getId());
+				}else{
+					Utils.showToastAlert(RoomlistActivity.this, "Room joining failed");
+				}
 			}
-		}		
-		if(!done){
-			// continue finding first available room to join.
-			if(roomsList.size() > 0){			
-				AsyncApp42ServiceApi.getMyWarpClient().getLiveRoomInfo(roomsList.remove(0));				
-			}			
-			else{
-
-				// callback is not the main UI thread. So post message to UI thread
-				// through its handler. Android UI elements can't be accessed from
-				// non-UI threads.		
-				UIThreadHandler.post(new Runnable() {
-		            @Override
-		            public void run() {    
-		            	progressDialog.dismiss();
-		            }
-		        });			
-			}
-		}
-
+		});
 	}
 ```
 
-The other option a user has here to start a new game.
-
-```java
-	public void onStartGameClicked(View view) {
-		progressDialog = ProgressDialog.show(this, "", "creating new room");
-		AsyncApp42ServiceApi.getMyWarpClient().addZoneRequestListener(this);
-		AsyncApp42ServiceApi.getMyWarpClient().createRoom(newGameName.getText().toString(), userName, 2);
-
-	}
-```
-
-This will simply create a new room with the name given by the user and specify maxUsers as 2 and the local user as the owner. The result of the request will be invoked on our zone request listener interface.
-
-```java
-	@Override
-	public void onCreateRoomDone(RoomEvent arg0) {
-		if(arg0.getResult() == WarpResponseResultCode.SUCCESS){
-			roomIdToJoin = arg0.getData().getId();
-			AsyncApp42ServiceApi.getMyWarpClient().joinRoom(roomIdToJoin);
-		}		
-	}
-```
-
-Once a room is created, we can go ahead and join it as in the previous option of joining a random room. Either way once the room has been joined we are ready to move forward to the game play screen.
-
-```java
-	@Override
-	public void onJoinRoomDone(RoomEvent event) {
-
-		if(event.getResult() == WarpResponseResultCode.SUCCESS){
-			// callback is not the main UI thread. So post message to UI thread
-			// through its handler. Android UI elements can't be accessed from
-			// non-UI threads.		
-			UIThreadHandler.post(new Runnable() {
-	            @Override
-	            public void run() {    
-	            	progressDialog.dismiss();
-	    			Intent myIntent = new Intent(UserHomeActivity.this, GameActivity.class);
-	    			myIntent.putExtra(Constants.IntentGameRoomId, roomIdToJoin);
-	    			myIntent.putExtra(Constants.IntentUserName, userName);
-	    			UserHomeActivity.this.startActivity(myIntent);
-	            }
-	        });
-		}		
-	}
-```
 
 **Game Activity**
 
