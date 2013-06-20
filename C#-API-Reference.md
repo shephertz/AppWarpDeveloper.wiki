@@ -271,17 +271,19 @@ Sends a unsubscribe room request to the server. Result of the request is provide
 
 **Parameters**
 
-`roomId - Id of the room to be subscribed`
+`roomId - Id of the room to be unsubscribed`
 
 **Returns**
 
 `void`
 
 ###SendChat
+
+Sends a chat message to the room (or lobby) in which the user is currently joined. Result of the request is provided in the onSendChatDone callback of the registered [ChatRequestListener](C%23-API-Reference#chatrequestlistener) objects. All users who are subscribed to the location in which the message is sent will get a onChatReceived event on their registered [NotifyListener](C%23-API-Reference#notifylistener) objects.
+
 ```
     public void SendChat(String message)
 ```
-Sends a chat message to room in which the user is currently joined. Result of the request is provided in the onSendChatDone callback of the ChatListener
 
 **Parameters**
 
@@ -291,25 +293,29 @@ Sends a chat message to room in which the user is currently joined. Result of th
 
 `void`
 
-###SendUpdate
+###SendUpdatePeers
+
+Sends a byte array update message to room in which the user is currently joined. Result of the request is provided in the onSendUpdateDone callback of the registered [UpdateRequestListener](C%23-API-Reference#updaterequestlistener) objects. All users who are subscribed to the room in which the update is sent will get a onUpdatePeersReceived event on their registered [NotifyListener](C%23-API-Reference#notifylistener) objects. This is useful if developers want to send their own binary encoded data across and is useful in minimizing the payload exchanged between the clients and AppWarp cloud server.
+
 ```
-    public void SendUpdate(byte[] update)
+    public void SendUpdatePeers(byte[] update)
 ```
-Sends a custom update message to room in which the user is currently joined. Result of the request is provided in the onSendUpdateDone callback of the UpdateListener.
 
 **Parameters**
 
-`update - binary data to be send`
+`update - byte array data to be sent`
 
 **Returns**
 
 `void`
 
 ###GetLiveRoomInfo
+
+Retrieves the live information of the given room from the server. Result is provided in the onGetLiveRoomInfoDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener) objects. The information includes the names of the currently joined users, the rooms properties and any associated customData. This is useful in getting a snapshot of a rooms state. 
+
 ```
     public void GetLiveRoomInfo(String roomId)
 ```
-Retrieves live information of the room from the server. Result is provided in the onGetLiveRoomInfo callback of the RoomListener.
 
 **Parameters**
 
@@ -320,10 +326,12 @@ Retrieves live information of the room from the server. Result is provided in th
 `void`
 
 ###GetLiveUserInfo
+
+Retrieves the live information of the user from the server. Result is provided in the onGetLiveUserInfo callback of the registered [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) objects. The information (if user is online) includes the current location of the user and any associated custom data. It is useful in building scenarios where you want to find if a users friends are online or not and then join their room if found online.
+
 ```
     public void GetLiveUserInfo(String username)
 ```
-Retrieves live information of the user from the server. Result is provided in the onGetLiveUserInfo callback of the ZoneListener.
 
 **Parameters**
 
@@ -334,10 +342,12 @@ Retrieves live information of the user from the server. Result is provided in th
 `void`
 
 ###GetLiveLobbyInfo
+
+Retrieves live information of the lobby from the server. Result is provided in the onGetLiveLobbyInfo callback of the registered [LobbyRequestListener](C%23-API-Reference#lobbyrequestlistener) objects. The information returned includes the names of the users who are currently joined in the lobby.
+
 ```
     public void GetLiveLobbyInfo()
 ```
-Retrieves live information of the lobby from the server. Result is provided in the onGetLiveLobbyInfo callback of the LobbyListener.
 
 **Parameters**
 
@@ -346,10 +356,12 @@ Retrieves live information of the lobby from the server. Result is provided in t
 `void`
 
 ###SetCustomUserData
+
+Updates the custom data associated with the given user on the server (if the given user is online). Result is provided in the onSetCustomUserDataDone callback of the registered [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) objects. It can be useful in setting status messages or avatar url's etc for online users.
+
 ```
     public void SetCustomUserData(String userName, String customData)
 ```
-Updates the custom data associated with the given user on the server. Result is provided in the onSetCustomUserDataDone callback of the ZoneListener.
 
 **Parameters**
 
@@ -363,10 +375,12 @@ customData - custom data that will be set for the user
 `void`
 
 ###SetCustomRoomData
+
+Updates the custom data associated with the given room on the server. The result is provided in the onSetCustomRoomDataDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener) objects. It is recommended you use the room's properties where ever possible. Use this when you need to associate data with a room which can not be represented as key value pairs.
+
 ```
     public void SetCustomRoomData(String roomId, String customRoomData)
 ```
-Updates the custom data associated with the given room on the server. Result is provided in the onSetCustomRoomDataDone callback of the RoomListener.
 
 **Parameters**
 
@@ -380,16 +394,19 @@ customRoomData - custom data that will be set for the room
 `void`
 
 ###UpdateRoomProperties
+
+Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener) objects. Properties which are not found on the server, will be added while properties which are already present will simply be updated with the new values. You can also specify the list of properties that you want to remove from the remove. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](C%23-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room. 
+
 ```
     public void UpdateRoomProperties(String roomID, Dictionary<String, Object> tableProperties, List<string> removeList)
 ```
-Updates the properties associated with the given room on the server.Result is provided in the onUpdatePropertyDone callback of the RoomListener. 
 
 **Parameters**
 
 ```
 roomId - Id of the room
-tableProperties- Properties of the room
+tableProperties- Properties of the room to be added or updated.
+removeList - List of properties to be removed.
 ```
 
 **Returns**
@@ -397,10 +414,12 @@ tableProperties- Properties of the room
 `void`
 
 ###GetOnlineUsers
+
+Retrieves usernames of all the users connected (online) to the server. Result is provided in the onGetOnlineUsers callback of the registered [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) objects.
+
 ```
     public void GetOnlineUsers()
 ```
-Retrieves usernames of all the users Connected to the server. Result is provided in the onGetOnlineUsers callback of the ZoneListener.
 
 **Parameters**
 
@@ -409,10 +428,12 @@ Retrieves usernames of all the users Connected to the server. Result is provided
 `void`
 
 ###GetAllRooms
+
+Retrieves the room ids of all the rooms on the server. Result is provided in the onGetAllRoomsDone callback of the registered [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) objects. To get a filtered list of rooms, use the [GetRoomWithNUser](C%23-API-Reference#getroomwithnuser) or [GetRoomWithProperties](C%23-API-Reference#getroomwithproperties) APIs.
+
 ```
     public void GetAllRooms()
 ```
-Retrieves room ids of all the live rooms on the server. Result is provided in the onGetAllRoomsDone callback of the ZoneListener.
 
 **Parameters**
 
@@ -421,10 +442,12 @@ Retrieves room ids of all the live rooms on the server. Result is provided in th
 `void`
 
 ###GetRoomWithNUser
+
+Retrieves information of the rooms that contain at least _n_ users in them. Result is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) objects. This is useful in building a filtered list of rooms.
+
 ```
     public void GetRoomWithNUser(int userCount)
 ```
-Retrieves information of the room that contain n user in it from the server.Result is provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 
 **Parameters**
 ``userCount - No of user in room``
@@ -434,111 +457,129 @@ Retrieves information of the room that contain n user in it from the server.Resu
 `void`
 
 ###GetRoomWithProperties
+
+Retrieves information of the room that contain properties which match with the given properties. Result is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) objects. This is useful in building a filtered list of rooms.
+
 ```
     public void GetRoomWithProperties(Dictionary<String, Object> properties)
 ```
-Retrieves information of the room that contain specific properties from the server.Result is provided in the onGetMatchedRoomsDone callback of the ZoneListener. 
 
 **Parameters**
-``properties- Properties of the room``
+``properties- Properties of the room to be matched``
 
 **Returns**
 
 `void`
 
 ###AddConnectionRequestListener
+
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for Connect and Disconnect APIs. The object must implement the [ConnectionRequestListener](C%23-API-Reference#connectionrequestlistener) interface.
+
 ```
     public void AddConnectionRequestListener(ConnectionRequestListener listner)
 ```
-add your listener object on which callbacks will be invoked when a response from the server is received for Connect, authenticate and DisConnect APIs.
 
 **Parameters**
 
-``listener - method for listening to the request``
+``listener - listener object``
 
 **Returns**
 
 `void`
 
 ###AddRoomRequestListener
+
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for requests pertaining to a room. The object must implement the [RoomRequestListener](C%23-API-Reference#roomrequestlistener) interface.
+
 ```
     public void AddRoomRequestListener(RoomRequestListener listner)
 ```
-add your listener object on which callbacks will be invoked when a response from the server is received for Room requests like join/leaveRoom, subscribe/UnSubscribeRoom and GetLiveRoomInfo
 
 **Parameters**
 
-``listener - method for listening to the request``
+``listener - listener object``
 
 **Returns**
 
 `void`
 
 ###AddZoneRequestListener
+
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for zone level requests such as create/delete room or live user info requests. The object must implement the [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) interface.
+
 ```
     public void AddZoneRequestListener(ZoneRequestListener listner)
 ```
-add your listener object on which callbacks will be invoked when a response from the server is received for Zone level requests like create/deleteRoom, User requests etc.
 
 **Parameters**
 
-``listener - method for listening to the request``
+``listener - listener object``
 
 **Returns**
 
 `void`
 
 ###AddLobbyRequestListener
+
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for lobby level request. The object must implement the [LobbyRequestListener](C%23-API-Reference#lobbyrequestlistener) interface.
+
 ```
     public void AddLobbyRequestListener(LobbyRequestListener listner)
 ```
-add your listener object on which callbacks will be invoked when a response from the server is received for Lobby requests like join/leaveLobby, subscribe/unsubscribeLobby and GetLiveLobbyInfo
 
 **Parameters**
 
-``listener - method for listening to the request``
+``listener - listener object``
 
 **Returns**
 
 `void`
 
 ###AddNotificationListener
+
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a notification is received from the server from any subscribed location (room or lobby). The object must implement the [NotifyListener](C%23-API-Reference#notifylistener) interface.
+
 ```
-    public void AddNotificationListener(NotificationListener listner)
+    public void AddNotificationListener(NotifyListener listner)
 ```
-add your listener object on which callbacks will be invoked when a notification is received from the server for any resource that has been subscribed to.
 
 **Parameters**
 
-``listener - method for listening to the request``
+``listener - listener object``
 
 **Returns**
 
 `void`
 
 ###AddUpdateRequestListener
+
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendUpdatePeers request. The object must implement the [UpdateRequestListener](C%23-API-Reference#updaterequestlistener) interface.
+
+
 ```
     public void AddUpdateRequestListener(UpdateRequestListener listener)
 ```
-add your listener object on which callbacks will be invoked when a response for SendUpdatePeers is received. Result of the operation is passed as an argument of value WarpResponseResultCode.
+
 
 **Parameters**
 
-``listener - method for listening to the request``
+``listener - listener object``
 
 **Returns**
 
 `void`
 
 ###AddChatRequestListener
+
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendChat request. The object must implement the [ChatRequestListener](C%23-API-Reference#chatrequestlistener) interface.
+
 ```
     public void AddChatRequestListener(ChatRequestListenerlistener listener)
 ```
-add your listener object on which callbacks will be invoked when a response for SendChat is received. Result of the operation is passed as an argument of value WarpResponseResultCode.
 
 **Parameters**
 
-``listener - method for listening to the request``
+``listener - listener object``
 
 **Returns**
 
