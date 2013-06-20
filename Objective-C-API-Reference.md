@@ -549,7 +549,7 @@ Adds (registers) the given listener object to the list of objects on which callb
 
 `void`
 
-###AddUpdateRequestListener
+###addUpdateRequestListener
 
 Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendUpdatePeers request. The object must implement the [UpdateRequestListener](Objective-C-API-Reference#updaterequestlistener) interface.
 
@@ -567,7 +567,7 @@ Adds (registers) the given listener object to the list of objects on which callb
 
 `void`
 
-###AddChatRequestListener
+###addChatRequestListener
 
 Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendChat request. The object must implement the [ChatRequestListener](Objective-C-API-Reference#chatrequestlistener) interface.
 
