@@ -8,7 +8,7 @@ First add the following to your application manifest.
 
 **Constant.java**
 
-We write a helper class which wraps around the functionality exposed by the SDK specific to our scenario. This is done in AsyncApp42ServiceApi.java
+To Run this sample code we need to replace api key and secret key in Constant.java
 
 ```java
     public static String apiKey = "<Your API Key Here>";
