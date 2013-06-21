@@ -596,126 +596,174 @@ Adds (registers) the given listener object to the list of objects on which callb
 * [RoomEvent](Objective-C-API-Reference#roomevent)
 * [RoomData](Objective-C-API-Reference#roomdata)
 * [UpdateEvent](Objective-C-API-Reference#updateevent)
-* [MatchedRoomEvent](Java-API-Reference#matchedroomevent)
+* [MatchedRoomEvent](Objective-C-API-Reference#matchedroomevent)
 
 ###AllRoomsEvent
 
 This event is raised in response to the getAllRooms request. It is passed in the registered ZoneRequestListener's onGetAllRoomsDone request. It exposes the following properties
 
+*result - [Result](Objective-C-API-Reference#warpclient-event-result-codes) status of the request.
+*roomIds - room id array of all the rooms.
+
 ```
-Byte result
-NSMutableArray *roomIds
+@property Byte result;
+@property (nonatomic, retain) NSMutableArray *roomIds;
 ```
 
 ###AllUsersEvent
 
 This event is raised in response to the getOnlineUsers request. It is passed in the registered ZoneRequestListener's onGetOnlineUsersDone method. It exposes the following properties
 
-```
-Byte result
-NSMutableArray* roomIds
-```
+* result - [Result](Objective-C-API-Reference#warpclient-event-result-codes) status of the request.
+* usernames - array of usernames for all the online users.
 
-Represents an array of usernames for all the online users if the request is successful.
+```
+@property Byte result;
+@property (nonatomic, retain) NSMutableArray *userNames;
+```
 
 ###ChatEvent
 
 This event is raised when a chat notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onChatReceived method. It exposes the following properties
 
+* message - The string message sent by the sender.
+* sender - The sender of the message.
+* locationId - The id of the location in which the message was sent (eg: room id)
+* isLocationLobby - Is the location a room or lobby.
+
 ```
-NSString* message
-NSString* sender
-NSString* locationId
-bool isLocationLobby
+@property (nonatomic, retain) NSString* sender;
+@property (nonatomic, retain) NSString* message;
+@property (nonatomic, retain) NSString* locId;
+@property bool isLocationLobby;
 ```
 
 ###ConnectEvent
 
 This event is raised in response to a connectWithUsername request. It is passed in the registered ConnectionRequestListener's onConnectDone method. It exposes the following properties
 
+* result - [Result](Objective-C-API-Reference#warpclient-event-result-codes) status of the request.
+
 ```
-Byte result
+@property Byte result;
 ```
 
 ###LiveRoomInfoEvent
 
 This event is raised in response to the getLiveRoomInfo or getLiveLobbyInfo request. It is passed in the registered RoomRequestListener's onGetLiveRoomInfoDone method and in the LobbyRequestListener's onGetLiveLobbyInfoDone method. It exposes the following properties
 
+* joinedUsers - Array of usernames who are joined in the room
+* customData - Custom data associated with the room
+* properties - Properties associated with the room (empty for lobby).
+* roomData - The static information structure of the room (or lobby).
+* result - [Result](Objective-C-API-Reference#warpclient-event-result-codes) status of the request.
+
 ```
-NSMutableArray* joinedUsers
-NSString* customData
-Byte result
+@property (nonatomic, retain) NSMutableArray *joinedUsers;
+@property (nonatomic, retain) NSString* customData;
+@property (nonatomic, retain) NSDictionary* properties;
+@property(nonatomic,retain)RoomData *roomData;
+@property Byte result;
 ```
 
 ###LiveUserInfoEvent
 
 This event is raised in response to the getLiveUserInfo request. It is passed in the registered ZoneRequestListener's onGetLiverUserInfo request method. It exposes the following properties
 
+* result - [Result](Objective-C-API-Reference#warpclient-event-result-codes) status of the request.
+* locationId - The id of the location in which the user is present.
+* name - The username of the user
+* customData - The custom data associated with the user
+* isLocationLobby - Is the users location a room or a lobby.
+
 ```
-Byte result
-NSString* locationId
-NSString* name
-NSString* customData
-bool isLocationLobby
+@property Byte result;
+@property (nonatomic,retain) NSString *locationId;
+@property (nonatomic,retain) NSString *name;
+@property (nonatomic,retain) NSString *customData;
+@property bool isLocationLobby;
 ```
 
 ###LobbyData
 
-This represents a construct for holding lobby information. It exposes the following properties
+This represents a construct for holding static lobby information. It extends the RoomData class and exposes the following properties
+
+* Id - The id of the lobby. This is always 0 and is reserved for future if multi-lobby support is added.
+* owner - The owner of the lobby.
+* maxUsers - The max concurrent users allowed in the lobby.
+* name - The name of the lobby.
+* isPrimary - Is the lobby the primary one. This is always true and is reserved for future if multi-lobby support is added.
 
 ```
-NSString* roomId
-NSString* owner
-int maxUsers
-NSString* name
-bool isPrimary
+@property(nonatomic,retain)NSString *name;
+@property(nonatomic,retain)NSString *roomId;
+@property(nonatomic,retain)NSString *owner;
+@property int maxUsers;
+@property bool isPrimary;
 ```
 
 ###LobbyEvent
 
 This event is raised in response to requests for join/leave/subscribe/unsubscribe lobby. It is passed in the corresponding methods of the registered LobbyRequestListener. It exposes the following properties.
 
+* result - [Result](Objective-C-API-Reference#warpclient-event-result-codes) status of the request.
+* info - The static information structure of the lobby.
+
 ```
-LobbyData* data
-Byte result
+@property (nonatomic, retain) LobbyData* info;
+@property Byte result;
 ```
 
 ###RoomData
 
 This represents a construct for holding room information. It exposes the following properties
 
+* roomId - unique id of a room. It is unique across all the rooms.
+* owner - owner of the room (behavior and usage of this meta property is up to the developer)
+* name - name of the room
+* maxUsers - number of maximum users allowed in the room
+
 ```
-NSString* roomId
-NSString* owner
-int maxUsers
-NSString* name
+@property(nonatomic,retain)NSString *roomId;
+@property(nonatomic,retain)NSString *owner;
+@property(nonatomic,retain)NSString *name;
+@property int maxUsers;
 ```
 
 ###RoomEvent
 
 This event is raised in response to requests for join/leave/subscribe/unsubscribe room. It is passed in the corresponding methods of the registered RoomRequestListener. It exposes the following properties.
 
+* roomData - The static information structure of the room.
+* result - [Result](Objective-C-API-Reference#warpclient-event-result-codes) status of the request.
+
 ```
-RoomData* data
-Byte result
+@property(nonatomic,retain)RoomData *roomData;
+@property Byte result;
 ```
 
 ###UpdateEvent
 
 This event is raised when a updatePeers notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onUpdatePeersReceived method. It exposes the following properties
 
+* update - The binary data sent in the room.
+* isUDP - Flag to indicate whether the byte array was sent using UDP or TCP.
+
 ```
-NSData* update
-bool isUDP
+@property(nonatomic,retain)NSData *update;
+@property Boolean isUDP;
 ```
 
 ###MatchedRoomEvent
 
-This event is raised in response to requests for matchmaking request(getRoomwithNUsers/getRoomWithProperties). It is passed in the corresponding methods of the registered ZoneRequestListener. It exposes the following properties.
+This event is raised in response to requests for matchmaking request (getRoomwithNUsers/getRoomWithProperties). It is passed in the corresponding methods of the registered ZoneRequestListener. It exposes the following properties.
+
+* result - [Result](Objective-C-API-Reference#warpclient-event-result-codes) status of the request.
+* roomData - Array RoomData objects representing each of the matched rooms.
 
 ```
-Byte result
-NSArray *roomData
+@property Byte result;
+@property(nonatomic,retain)NSArray *roomData;
 ```
 
 ## WarpClient Listeners
@@ -729,97 +777,76 @@ NSArray *roomData
 
 ###ConnectionRequestListener
 ```
-    /**
-     * Invoked in response to a connect request.
-     * @param event
-     */
+    /// Invoked when a response for Connect request is received.
+    /// <param name="event"></param>
     -(void)onConnectDone:(ConnectEvent*) event;
 
-    /**
-     * Invoked in response to a disconnect request.
-     * @param event
-     */
+    /// Invoked when a response for Disconnect request is received.
+    /// <param name="event"></param>
     -(void)onDisconnectDone:(ConnectEvent*) event;
 
 ```
 
 ###RoomRequestListener
 ```
-   /**
-    * Invoked in response to a subscribeRoom request.
-    * @param event
-    */
+   /// Invoked when the response for subscribeRoom request is received.
+   /// <param name="roomEvent"></param>
    -(void)onSubscribeRoomDone:(RoomEvent*)roomEvent;
-  /**
-   * Invoked in response to a UnSubscribeRoom request.
-   * @param event
-   */
+
+  /// Invoked when the response for unsubscribeRoom request is received.
+  /// <param name="roomEvent"></param>
   -(void)onUnSubscribeRoomDone:(RoomEvent*)roomEvent;
-  /**
-   * Invoked in response to a joinRoom request.
-   * @param event
-   */
+
+  /// Invoked when the response for joinRoom request is received.
+  /// <param name="roomEvent"></param>
   -(void)onJoinRoomDone:(RoomEvent*)roomEvent;
-  /**
-   * Invoked in response to a leaveRoom request.
-   * @param event
-   */
+
+  /// Invoked when the response for leaveRoom request is received.
+  /// <param name="roomEvent"></param>
   -(void)onLeaveRoomDone:(RoomEvent*)roomEvent;
-  /**
-   * Invoked in response to a getLiveRoomInfo request.
-   * @param event
-   */
+
+  /// Invoked when the response for GetLiveRoomInfo request is received.
+  /// <param name="event"></param>
   -(void)onGetLiveRoomInfoDone:(LiveRoomInfoEvent*)event;
-  /**
-   * Invoked in response to a setCustomRoomData request.
-   * @param event
-   */
+
+  /// Invoked when the response for setCustomRoomData request is received.
+  /// <param name="event"></param>
   -(void)onSetCustomRoomDataDone:(LiveRoomInfoEvent*)event;
-  /** 
-   * Invoked in response to add property to any room
-   * @param event
-   */
+
+  /// Invoked when the response for UpdateRoomProperties request is received.
+  /// <param name="event"></param>
   -(void)onUpdatePropertyDone:(LiveRoomInfoEvent*)event;
 ```
 
 ###ZoneRequestListener
 ```
-    /**
-     * Invoked in response to a deleteRoom request.
-     * @param event
-     */
+    /// Invoked when a response for DeleteRoom request is receieved.
+    /// <param name="roomEvent"></param>
      -(void)onDeleteRoomDone:(RoomEvent*)roomEvent;
-    /**
-     * Invoked in response to a getAllRooms request.
-     * @param event
-     */
+
+    /// Invoked when a response for GetAllRooms request is receieved.
+    /// <param name="event"></param>
     -(void)onGetAllRoomsDone:(AllRoomsEvent*)event;
-    /**
-     * Invoked in response to a createRoom request.
-     * @param event
-     */
+
+    /// Invoked when a response for CreateRoom request is receieved.
+    /// <param name="roomEvent"></param>
     -(void)onCreateRoomDone:(RoomEvent*)roomEvent;
-    /**
-     * Invoked in response to a getOnlineUsers request.
-     * @param event
-     */
+
+    /// Invoked when a response for GetOnlineUsers request is receieved.
+    /// <param name="event"></param>
     -(void)onGetOnlineUsersDone:(AllUsersEvent*)event;
-    /**
-     * Invoked in response to a getLiveUserInfo request.
-     * @param event
-     */
+
+    /// Invoked when a response for GetLiveUserInfo request is receieved.
+    /// <param name="event"></param>
     -(void)onGetLiveUserInfoDone:(LiveUserInfoEvent*)event;
-    /**
-     * Invoked in response to a setCustomRoomData request.
-     * @param event
-     */
+
+    /// Invoked when a response for SetCustomUserData request is receieved.
+    /// <param name="event"></param>
     -(void)onSetCustomUserDataDone:(LiveUserInfoEvent*)event;
     
-     /**
-     * Invoked in response to a getMatchMaking Rooms request.
-     * @param event
-     */
-    -(void)onGetMatchedRoomsDone:(MatchedRoomsEvent*)event;
+     /// Invoked when a response from GetRoomWithNUser and GetRoomWithProperties 
+     /// <param name="matchedRoomsEvent"></param>
+    -(void)onGetMatchedRoomsDone:(MatchedRoomsEvent*)matchedRoomsEvent;
 ```
 
 ###LobbyRequestListener
