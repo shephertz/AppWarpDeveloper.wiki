@@ -589,7 +589,7 @@ This event is raised in response to the getLiveRoomInfo or getLiveLobbyInfo requ
 * String customData - Custom data associated with the room
 * Hashtable<String,Object> properties - Properties associated with the room (empty for lobby).
 * RoomData data - The static information structure of the room (or lobby).
-* byte result - [Result](C%23-API-Reference#warpclient-event-result-codes) status of the request.
+* byte result - [Result](Java-API-Reference#warpclient-event-result-codes) status of the request.
 
 ```
 public RoomData getData();
