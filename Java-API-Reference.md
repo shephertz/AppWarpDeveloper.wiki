@@ -473,15 +473,13 @@ Adds (registers) the given listener object to the list of objects on which callb
 
 `void`
 
-###AddUpdateRequestListener
+###addUpdateRequestListener
 
 Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendUpdatePeers request. The object must implement the [UpdateRequestListener](Java-API-Reference#updaterequestlistener) interface.
-
 
 ```
     public void addUpdateRequestListener(UpdateRequestListener listener)
 ```
-
 
 **Parameters**
 
