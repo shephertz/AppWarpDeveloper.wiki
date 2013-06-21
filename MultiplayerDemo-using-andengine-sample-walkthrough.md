@@ -15,6 +15,8 @@ To Run this sample code we need to replace api key and secret key in Constants.j
     public static String secretKey =  "<Your Secret Key Here>";
 ```
 
+![AppWarp Android](https://github.com/shephertz/AppWarpDeveloper/blob/master/FruityMonster/Start.png)
+
 **MainActivity**
 
 In this screen we initialize WarpClient with the developer's api key and secret key that we have defined in Constants.java. We then keep a reference of this instance that we will use in this activity.
@@ -55,6 +57,8 @@ If we get a successful callback for this operation, we go ahead and enter the Ro
 		});
 	}
 ```
+
+![AppWarp Android](https://github.com/shephertz/AppWarpDeveloper/blob/master/FruityMonster/GameList.png)
 
 **RoomlistActivity**
 
@@ -128,6 +132,8 @@ The result of the request will be invoked on our room request listener interface
 	}
 ```
 
+![AppWarp Android](https://github.com/shephertz/AppWarpDeveloper/blob/master/FruityMonster/PlaceFruit.png)
+![AppWarp Android](https://github.com/shephertz/AppWarpDeveloper/blob/master/FruityMonster/MonsterMoving.pngg)
 
 **AndEngineTutorialActivity**
 
