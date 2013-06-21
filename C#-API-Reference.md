@@ -1,5 +1,4 @@
 
-
 * [**AppWarp Request/Response/Notify SDK model**](Basic-Concepts#requestresponsesubscription-model)
 
 Before going through the below API reference, it is recommended to take a quick look at SDK model link above. 
@@ -770,7 +769,7 @@ public byte getResult();
 
 ###UpdateEvent
 
-This event is raised when a updatePeers notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onUpdatePeersReceived method. It exposes the following properties
+This event is raised when a updatePeers notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onUpdatePeersReceived method. It exposes the following properties.
 
 * byte[] update - The byte array sent in the room.
 * boolean isUDP - Flag to indicate whether the byte array was sent using UDP or TCP.
