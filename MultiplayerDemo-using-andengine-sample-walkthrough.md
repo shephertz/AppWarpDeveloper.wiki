@@ -132,12 +132,12 @@ The result of the request will be invoked on our room request listener interface
 **AndEngineTutorialActivity**
 
 This screen represents SimpleBaseGameActivity(andengine). In this we have defined hashmap to maintain
-online user those are playing same game. we initilize  andengine in **onCreateEngineOptions()** and load all resources used in game **onCreateResources()**
+online user those are playing same game. we initilize  andengine in **onCreateEngineOptions()** and load all resources used in game in **onCreateResources()**
 
 To handle all event in game we have used EventHandler.java which implement RoomRequestListener and 
-NotifyListener to register all game event.
+NotifyListener to register and listen to all the relevant game events. Whenever the user taps on the screen, we need to notify other players in the room of its movement. We do this by simply constructing a json object representing the <X,Y> coordinates and send that using the WarpClient chat API. 
 
-**sending update **
+**sending update**
 
 ```java
 	private void sendUpdateEvent(float xCord, float yCord){
@@ -152,7 +152,7 @@ NotifyListener to register all game event.
 	}
 ```
 
-above code send a chat event whose notification we receive in EventHandler.java
+The above code will trigger a chat event whose notification will be received by all those inside the room in EventHandler.java
 
 ```java
 	@Override
@@ -173,7 +173,7 @@ above code send a chat event whose notification we receive in EventHandler.java
 	}
 ```
 
-If user select a fruit and the press on any corner where he has to put the fruit then we send updateRoomProperty Request in which we update the property whose key represent destination e.g.(topLeft)
+Now players can move fruits to the four corners of the rooms and others can see all this happen in realtime. To do this the user selects a fruit and the press on any corner where he has to put the fruit. Then we send an updateRoomProperty request in which we update the property whose key represent destination e.g.(topLeft)
 and value is index of fruit.
 
 ```java
@@ -184,14 +184,13 @@ and value is index of fruit.
 	}
 ```
 
-user get notification in EventHandler.java if user name is same as Local user then we doesn't update  UI
-because this is already done with click but if this is remote user then we update UI with this new value 
-of property.
+Finally all users get a notification in EventHandler.java when a property of the room changes. It the property is updated by a remote user then we update UI with this new value according to the property values in the event.
 
 ```java
 	@Override
 	public void onUserChangeRoomProperty(RoomData roomData, String userName,Hashtable properties) {
 		if(userName.equals(Utils.userName)){
+                        properties = tableProperties;
 			return;
 		}
 		Enumeration<String> keyEnum = properties.keys();
