@@ -401,6 +401,20 @@ Retrieves information of the room that contain properties which match with the g
 
 `void`
 
+###addConnectionRequestListener
+```javascript
+   public void addConnectionRequestListener(ConnectionRequestListener listener)
+```
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for Connect and Disconnect APIs. The object must implement the [ConnectionRequestListener](Java-API-Reference#connectionrequestlistener) interface.
+
+**Parameters**
+
+``listener - method for listening to the request``
+
+**Returns**
+
+`void`
+
 ###addZoneRequestListener
 ```javascript
   public void addZoneRequestListener(ZoneRequestListener listener)
@@ -457,15 +471,19 @@ Adds (registers) the given listener object to the list of objects on which callb
 
 `void`
 
-###addConnectionRequestListener
-```javascript
-   public void addConnectionRequestListener(ConnectionRequestListener listener)
+###AddUpdateRequestListener
+
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendUpdatePeers request. The object must implement the [UpdateRequestListener](C%23-API-Reference#updaterequestlistener) interface.
+
+
 ```
-Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for Connect and Disconnect APIs. The object must implement the [ConnectionRequestListener](Java-API-Reference#connectionrequestlistener) interface.
+    public void AddUpdateRequestListener(UpdateRequestListener listener)
+```
+
 
 **Parameters**
 
-``listener - method for listening to the request``
+``listener - listener object``
 
 **Returns**
 
