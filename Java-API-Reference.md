@@ -71,7 +71,7 @@ Sets up your connection with the AppWarp cloud server. The username passed in th
 ```javascript
     public void disconnect()
 ```
-Disconnects the connection with the WARP server. The result for this request will be provided in the onDisconnectDone callback of the ConnectionListener
+Disconnects the connection with the AppWarp server. The result for this request will be provided in the onDisConnectDone callback of the [ConnectionRequestListener](Java-API-Reference#connectionrequestlistener).
 
 **Parameters**
 
@@ -83,7 +83,7 @@ Disconnects the connection with the WARP server. The result for this request wil
 ```javascript
    public void joinLobby()
 ```
-Sends a join lobby request to the server. Result of the request is provided in the onJoinLobbyDone callback of the LobbyListener
+Sends a join lobby request to the server. Result of the request is provided in the onJoinLobbyDone callback of the registered [LobbyRequestListener](Java-API-Reference#lobbyrequestlistener) objects.
 
 **Parameters**
 
@@ -95,7 +95,7 @@ Sends a join lobby request to the server. Result of the request is provided in t
 ```javascript
     public void leaveLobby()
 ```
-Sends a leave lobby request to the server. Result of the request is provided in the onLeaveLobbyDone callback of the LobbyListener
+Sends a leave lobby request to the server. Result of the request is provided in the onLeaveLobbyDone callback of the registered [LobbyRequestListener](Java-API-Reference#lobbyrequestlistener) objects.
 
 **Parameters**
 
@@ -107,7 +107,7 @@ Sends a leave lobby request to the server. Result of the request is provided in 
 ```javascript
     public void subscribeLobby()
 ```
-Sends a subscribe lobby request to the server. Result of the request is provided in the onSubscribeLobbyDone callback of the LobbyListener
+Sends a subscribe lobby request to the server. Result of the request is provided in the onSubscribeLobbyDone callback of the registered [LobbyRequestListener](Java-API-Reference#lobbyrequestlistener) objects. Users which have subscribed to the lobby receive chat events from other users in the lobby as well as join/leave notifications about all players to and fro the lobby and all the rooms. In addition, lobby subscribers get notifications when a new room is created or deleted. All these notification events are given in the registered [NotifyListener](Java-API-Reference#notifylistener) objects.
 
 **Parameters**
 
