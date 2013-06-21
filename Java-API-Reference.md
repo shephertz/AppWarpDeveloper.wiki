@@ -30,11 +30,13 @@
 * [getAllRooms](Java-API-Reference#getallrooms)
 * [getRoomWithNUser](Java-API-Reference#getroomwithnuser)
 * [getRoomWithProperties](Java-API-Reference#getroomwithproperties)
+* [addConnectionRequestListener](Java-API-Reference#addconnectionrequestlistener)
 * [addZoneRequestListener](Java-API-Reference#addzonerequestlistener)
 * [addRoomRequestListener](Java-API-Reference#addroomrequestlistener)
 * [addLobbyRequestListener](Java-API-Reference#addlobbyrequestlistener)
 * [addNotificationListener](Java-API-Reference#addnotificationlistener)
-* [addConnectionRequestListener](Java-API-Reference#addconnectionrequestlistener)
+* [addUpdateRequestListener](Java-API-Reference#addupdaterequestlistener)
+
 
 ###initialize
 ```javascript
@@ -473,17 +475,17 @@ Adds (registers) the given listener object to the list of objects on which callb
 
 ###AddUpdateRequestListener
 
-Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendUpdatePeers request. The object must implement the [UpdateRequestListener](C%23-API-Reference#updaterequestlistener) interface.
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendUpdatePeers request. The object must implement the [UpdateRequestListener](Java-API-Reference#updaterequestlistener) interface.
 
 
 ```
-    public void AddUpdateRequestListener(UpdateRequestListener listener)
+    public void addUpdateRequestListener(UpdateRequestListener listener)
 ```
 
 
 **Parameters**
 
-``listener - listener object``
+``listener - method for listening to the request``
 
 **Returns**
 
