@@ -25,6 +25,7 @@
 * [getLiveUserInfo](Java-API-Reference#getliveuserinfo)
 * [getLiveLobbyInfo](Java-API-Reference#getlivelobbyinfo)
 * [setCustomUserData](Java-API-Reference#setcustomuserdata)
+* [setCustomRoomData](Java-API-Reference#setcustomroomdata)
 * [updateRoomProperties](Java-API-Reference#updateroomproperties)
 * [getOnlineUsers](Java-API-Reference#getonlineusers)
 * [getAllRooms](Java-API-Reference#getallrooms)
@@ -331,6 +332,26 @@ customData - custom data that will be set for the user
 **Returns**
 
 `void`
+
+###SetCustomRoomData
+
+Updates the custom data associated with the given room on the server. The result is provided in the onSetCustomRoomDataDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener) objects. It is recommended you use the room's properties where ever possible. Use this when you need to associate data with a room which can not be represented as key value pairs.
+
+```
+    public void SetCustomRoomData(String roomId, String customRoomData)
+```
+
+**Parameters**
+
+```
+roomId - Id of the room
+customRoomData - custom data that will be set for the room
+```
+
+**Returns**
+
+`void`
+
 
 ###updateRoomProperties
 ```javascript
