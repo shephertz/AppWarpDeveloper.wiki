@@ -777,75 +777,107 @@ This event is raised in response to requests for matchmaking request (getRoomwit
 
 ###ConnectionRequestListener
 ```
-    /// Invoked when a response for Connect request is received.
-    /// <param name="event"></param>
+    /**
+     * Invoked in response to a connect request.
+     * @param event
+     */
     -(void)onConnectDone:(ConnectEvent*) event;
 
-    /// Invoked when a response for Disconnect request is received.
-    /// <param name="event"></param>
+    /**
+     * Invoked in response to a disconnect request.
+     * @param event
+     */
     -(void)onDisconnectDone:(ConnectEvent*) event;
 
 ```
 
 ###RoomRequestListener
 ```
-   /// Invoked when the response for subscribeRoom request is received.
-   /// <param name="roomEvent"></param>
+   /**
+    * Invoked in response to a subscribeRoom request.
+    * @param event
+    */
    -(void)onSubscribeRoomDone:(RoomEvent*)roomEvent;
 
-  /// Invoked when the response for unsubscribeRoom request is received.
-  /// <param name="roomEvent"></param>
+  /**
+   * Invoked in response to a UnSubscribeRoom request.
+   * @param event
+   */
   -(void)onUnSubscribeRoomDone:(RoomEvent*)roomEvent;
 
-  /// Invoked when the response for joinRoom request is received.
-  /// <param name="roomEvent"></param>
+  /**
+   * Invoked in response to a joinRoom request.
+   * @param event
+   */
   -(void)onJoinRoomDone:(RoomEvent*)roomEvent;
 
-  /// Invoked when the response for leaveRoom request is received.
-  /// <param name="roomEvent"></param>
+  /**
+   * Invoked in response to a leaveRoom request.
+   * @param event
+   */
   -(void)onLeaveRoomDone:(RoomEvent*)roomEvent;
 
-  /// Invoked when the response for GetLiveRoomInfo request is received.
-  /// <param name="event"></param>
+  /**
+   * Invoked in response to a getLiveRoomInfo request.
+   * @param event
+   */
   -(void)onGetLiveRoomInfoDone:(LiveRoomInfoEvent*)event;
 
-  /// Invoked when the response for setCustomRoomData request is received.
-  /// <param name="event"></param>
+  /**
+   * Invoked in response to a setCustomRoomData request.
+   * @param event
+   */
   -(void)onSetCustomRoomDataDone:(LiveRoomInfoEvent*)event;
 
-  /// Invoked when the response for UpdateRoomProperties request is received.
-  /// <param name="event"></param>
+  /**
+   * Invoked in response to a updateRoomProperties request.
+   * @param event
+   */
   -(void)onUpdatePropertyDone:(LiveRoomInfoEvent*)event;
 ```
 
 ###ZoneRequestListener
 ```
-    /// Invoked when a response for DeleteRoom request is receieved.
-    /// <param name="roomEvent"></param>
+    /**
+     * Invoked in response to a deleteRoom request.
+     * @param event
+     */
      -(void)onDeleteRoomDone:(RoomEvent*)roomEvent;
 
-    /// Invoked when a response for GetAllRooms request is receieved.
-    /// <param name="event"></param>
+    /**
+     * Invoked in response to a getAllRooms request.
+     * @param event
+     */
     -(void)onGetAllRoomsDone:(AllRoomsEvent*)event;
 
-    /// Invoked when a response for CreateRoom request is receieved.
-    /// <param name="roomEvent"></param>
+    /**
+     * Invoked in response to a createRoom request.
+     * @param event
+     */
     -(void)onCreateRoomDone:(RoomEvent*)roomEvent;
 
-    /// Invoked when a response for GetOnlineUsers request is receieved.
-    /// <param name="event"></param>
+    /**
+     * Invoked in response to a getOnlineUsers request.
+     * @param event
+     */
     -(void)onGetOnlineUsersDone:(AllUsersEvent*)event;
 
-    /// Invoked when a response for GetLiveUserInfo request is receieved.
-    /// <param name="event"></param>
+    /**
+     * Invoked in response to a getLiveUserInfo request.
+     * @param event
+     */
     -(void)onGetLiveUserInfoDone:(LiveUserInfoEvent*)event;
 
-    /// Invoked when a response for SetCustomUserData request is receieved.
-    /// <param name="event"></param>
+    /**
+     * Invoked in response to a setCustomRoomData request.
+     * @param event
+     */
     -(void)onSetCustomUserDataDone:(LiveUserInfoEvent*)event;
     
-     /// Invoked when a response from GetRoomWithNUser and GetRoomWithProperties 
-     /// <param name="matchedRoomsEvent"></param>
+     /**
+      * Invoked in response to a getMatchMaking Rooms request.
+      * @param event
+      */
     -(void)onGetMatchedRoomsDone:(MatchedRoomsEvent*)matchedRoomsEvent;
 ```
 
