@@ -541,7 +541,7 @@ public String[] getRoomIds();
 
 This event is raised in response to the getOnlineUsers request. It is passed in the registered ZoneRequestListener's onGetOnlineUsersDone method. It exposes the following properties
 
-* byte result - [Result](C%23-API-Reference#warpclient-event-result-codes) status of the request.
+* byte result - [Result](Java-API-Reference#warpclient-event-result-codes) status of the request.
 * String[] usernames - array of usernames for all the online users.
 
 ```
@@ -575,7 +575,7 @@ public bool isLocationLobby();
 
 This event is raised in response to a connectWithUsername request. It is passed in the registered ConnectionRequestListener's onConnectDone method. It exposes the following properties
 
-* byte result - [Result](C%23-API-Reference#warpclient-event-result-codes) status of the request.
+* byte result - [Result](Java-API-Reference#warpclient-event-result-codes) status of the request.
 
 ```
 public byte getResult();
@@ -607,7 +607,7 @@ public Dictionary<String, Object> getProperties();
 
 This event is raised in response to the getLiveUserInfo request. It is passed in the registered ZoneRequestListener's onGetLiverUserInfo request method. It exposes the following properties
 
-* byte result - [Result](C%23-API-Reference#warpclient-event-result-codes) status of the request.
+* byte result - [Result](Java-API-Reference#warpclient-event-result-codes) status of the request.
 * String locationId - The id of the location in which the user is present.
 * String name - The username of the user
 * String customData - The custom data associated with the user
@@ -651,7 +651,7 @@ public Boolean isPrimary();
 
 This event is raised in response to requests for join/leave/subscribe/unsubscribe lobby. It is passed in the corresponding methods of the registered LobbyRequestListener. It exposes the following properties.
 
-* byte result - [Result](C%23-API-Reference#warpclient-event-result-codes) status of the request.
+* byte result - [Result](Java-API-Reference#warpclient-event-result-codes) status of the request.
 * LobbyData data - The static information structure of the lobby.
 
 ```
@@ -684,7 +684,7 @@ public int getMaxUsers();
 This event is raised in response to requests for join/leave/subscribe/unsubscribe room. It is passed in the corresponding methods of the registered RoomRequestListener. It exposes the following properties.
 
 * RoomData data - The static information structure of the room.
-* byte result - [Result](C%23-API-Reference#warpclient-event-result-codes) status of the request.
+* byte result - [Result](Java-API-Reference#warpclient-event-result-codes) status of the request.
 
 ```
 public RoomData getData();
@@ -709,7 +709,7 @@ public bool getIsUdp();
 
 This event is raised in response to requests for matchmaking request(getRoomwithNUsers/getRoomWithProperties). It is passed in the corresponding methods of the registered ZoneRequestListener. It exposes the following properties.
 
-* byte[] result - [Result](C%23-API-Reference#warpclient-event-result-codes) status of the request.
+* byte[] result - [Result](Java-API-Reference#warpclient-event-result-codes) status of the request.
 * RoomData[] roomData - Array RoomData objects representing each of the matched rooms.
 
 ```
