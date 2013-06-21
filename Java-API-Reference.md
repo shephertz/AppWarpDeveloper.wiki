@@ -119,7 +119,7 @@ Sends a subscribe lobby request to the server. Result of the request is provided
 ```javascript
     public void unsubscribeLobby()
 ```
-Sends a unsubscribe lobby request to the server. Result of the request is provided in the onUnsubscribeLobbyDone callback of the LobbyListener
+Sends a unsubscribe lobby request to the server. Result of the request is provided in the onUnsubscribeLobbyDone callback of the [LobbyRequestListener](Java-API-Reference#lobbyrequestlistener).
 
 **Parameters**
 
@@ -131,7 +131,8 @@ Sends a unsubscribe lobby request to the server. Result of the request is provid
 ```javascript
     public void joinRoom(String roomId)
 ```
-Sends a join room request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
+Sends a join room request to the server. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener) objects. A user can only be joined in one location (room or lobby) at a time. If a user joins a room, it will automatically be removed from its current location.
+
 
 **Parameters**
 
@@ -145,7 +146,7 @@ Sends a join room request to the server. Result of the request is provided in th
 ```javascript
     public void joinRoomWithNUser(int userCount)
 ```
-Sends a join room match making request to the server with the criterion being that at least N users must be present in the room to be joined. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
+Sends a join room request to the server with the condition that the room must have at least the given number of users. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener). This is useful is supporting quick play modes.  
 
 **Parameters**
 
@@ -159,7 +160,7 @@ Sends a join room match making request to the server with the criterion being th
 ```javascript
     public void joinRoomWithProperties(Hashtable<String,Object> tableProperties)
 ```
-Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
+Sends a join room request to the server with the condition that the room must have a matching set of property value pairs associated with it. This is useful in match making. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener). 
 
 **Parameters**
 
