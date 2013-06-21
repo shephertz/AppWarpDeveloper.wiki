@@ -57,7 +57,7 @@ secretKey - The secret key corresponding to the application key given when the a
 ```javascript
   public void connectWithUserName(String username)
 ```
-Sets up your connection with the AppWarp cloud server. The username passed in this method must be unique across all other concurrently connected users. If two users with the same name try to connect at the same time, then the last one will win and the older one will get disconnected. The result of the operation is provided in the onConnectDone callback of the [ConnectionRequestListener](C%23-API-Reference#connectionrequestlistener).
+Sets up your connection with the AppWarp cloud server. The username passed in this method must be unique across all other concurrently connected users. If two users with the same name try to connect at the same time, then the last one will win and the older one will get disconnected. The result of the operation is provided in the onConnectDone callback of the [ConnectionRequestListener](Java-API-Reference#connectionrequestlistener).
 
 **Parameters**
 
