@@ -174,7 +174,7 @@ Sends a join room request to the server with the condition that the room must ha
 ```javascript
     public void leaveRoom(String roomId)
 ```
-Sends a leave room request to the server. Result of the request is provided in the onLeaveRoomDone callback of the RoomListener
+Sends a leave room request to the server. Result of the request is provided in the onLeaveRoomDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener).
 
 **Parameters**
 
@@ -188,7 +188,7 @@ Sends a leave room request to the server. Result of the request is provided in t
 ```javascript
     public void createRoom(String name, String owner, int maxUsers,Hashtable<String,Object> tableProperties)
 ```
-Sends a create room request to the server with the given parameters. Result of the request is provided in the onCreateRoomDone callback of the ZoneListener.
+Sends a create room request to the server with the given meta data. Result of the request is provided in the onCreateRoomDone callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects. If successful, this will create a dynamic room at the server. These rooms lifetime is limited till the time users are inside it. Read more about [Rooms here](Basic-Concepts#rooms).
 
 **Parameters**
 
@@ -207,7 +207,7 @@ tableProperties - properties of room for matchmaking (pass null if not required)
 ```javascript
     public void deleteRoom(String roomId)
 ```
-Sends a delete room request to the server. Result of the request is provided in the onDeleteRoomDone callback of the ZoneListener.
+Sends a delete room request to the server. Result of the request is provided in the onDeleteRoomDone callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects. Only dynamic rooms can be deleted through this API. Static rooms (created from AppHQ) can not be deleted through this. Read more about [Rooms here](Basic-Concepts#rooms).
 
 **Parameters**
 
@@ -221,7 +221,7 @@ Sends a delete room request to the server. Result of the request is provided in 
 ```javascript
     public void subscribeRoom(String roomId)
 ```
-Sends a subscribe room request to the server. Result of the request is provided in the onSubscribeRoomDone callback of the RoomListener.
+Sends a subscribe room request to the server. Result of the request is provided in the onSubscribeRoomDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener) objects. Once subscribed, the client will receive all notifications from the room such as chat, update and property change events. In addition the client will also receive notifications when a user joins or leaves the subscribed room. These notifications are given in the registered [NotifyListener](Java-API-Reference#notifylistener) objects.
 
 **Parameters**
 
@@ -235,7 +235,7 @@ Sends a subscribe room request to the server. Result of the request is provided 
 ```javascript
     public void unsubscribeRoom(String roomId)
 ```
-Sends a unsubscribe room request to the server. Result of the request is provided in the onUnsubscribeRoomDone callback of the RoomListener.
+Sends a unsubscribe room request to the server. Result of the request is provided in the onUnSubscribeRoomDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener) objects.
 
 **Parameters**
 
@@ -249,7 +249,7 @@ Sends a unsubscribe room request to the server. Result of the request is provide
 ```javascript
     public void sendChat(String message)
 ```
-Sends a chat message to room in which the user is currently joined. Result of the request is provided in the onSendChatDone callback of the ChatListener
+Sends a chat message to the room (or lobby) in which the user is currently joined. Result of the request is provided in the onSendChatDone callback of the registered [ChatRequestListener](Java-API-Reference#chatrequestlistener) objects. All users who are subscribed to the location in which the message is sent will get a onChatReceived event on their registered [NotifyListener](Java-API-Reference#notifylistener) objects.
 
 **Parameters**
 
@@ -263,7 +263,7 @@ Sends a chat message to room in which the user is currently joined. Result of th
 ```javascript
     public void sendUpdatePeers(byte[] update)
 ```
-Sends a custom update message to room in which the user is currently joined. Result of the request is provided in the onSendUpdateDone callback of the UpdateListener.
+Sends a byte array update message to room in which the user is currently joined. Result of the request is provided in the onSendUpdateDone callback of the registered [UpdateRequestListener](Java-API-Reference#updaterequestlistener) objects. All users who are subscribed to the room in which the update is sent will get a onUpdatePeersReceived event on their registered [NotifyListener](Java-API-Reference#notifylistener) objects. This is useful if developers want to send their own binary encoded data across and is useful in minimizing the payload exchanged between the clients and AppWarp cloud server.
 
 **Parameters**
 
@@ -277,7 +277,7 @@ Sends a custom update message to room in which the user is currently joined. Res
 ```javascript
     public void getLiveRoomInfo(String roomId)
 ```
-Retrieves live information of the room from the server. Result is provided in the onGetLiveRoomInfo callback of the RoomListener.
+Retrieves the live information of the given room from the server. Result is provided in the onGetLiveRoomInfoDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener) objects. The information includes the names of the currently joined users, the rooms properties and any associated customData. This is useful in getting a snapshot of a rooms state. 
 
 **Parameters**
 
@@ -291,7 +291,7 @@ Retrieves live information of the room from the server. Result is provided in th
 ```javascript
     public void getLiveUserInfo(String username)
 ```
-Retrieves live information of the user from the server. Result is provided in the onGetLiveUserInfo callback of the ZoneListener.
+Retrieves the live information of the user from the server. Result is provided in the onGetLiveUserInfo callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects. The information (if user is online) includes the current location of the user and any associated custom data. It is useful in building scenarios where you want to find if a users friends are online or not and then join their room if found online.
 
 **Parameters**
 
@@ -305,7 +305,7 @@ Retrieves live information of the user from the server. Result is provided in th
 ```javascript
     public void getLiveLobbyInfo()
 ```
-Retrieves live information of the lobby from the server. Result is provided in the onGetLiveLobbyInfo callback of the LobbyListener.
+Retrieves live information of the lobby from the server. Result is provided in the onGetLiveLobbyInfo callback of the registered [LobbyRequestListener](Java-API-Reference#lobbyrequestlistener) objects. The information returned includes the names of the users who are currently joined in the lobby.
 
 **Parameters**
 
@@ -317,7 +317,7 @@ Retrieves live information of the lobby from the server. Result is provided in t
 ```javascript
     public void setCustomUserData(String userName, String customData)
 ```
-Updates the custom data associated with the given user on the server. Result is provided in the onSetCustomUserDataDone callback of the ZoneListener.
+Updates the custom data associated with the given user on the server (if the given user is online). Result is provided in the onSetCustomUserDataDone callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects. It can be useful in setting status messages or avatar url's etc for online users.
 
 **Parameters**
 
@@ -334,7 +334,8 @@ customData - custom data that will be set for the user
 ```javascript
    public void updateRoomProperties(String roomID, Hashtable<String,Object> tableProperties, String[] removeArray)
 ```
-Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the RoomListener.
+Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener) objects. Properties which are not found on the server, will be added while properties which are already present will simply be updated with the new values. You can also specify the list of properties that you want to remove from the remove. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](Java-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room. 
+
 
 **Parameters**
 
@@ -352,7 +353,7 @@ removeArray - properties that will be removed for the room
 ```javascript
     public void getOnlineUsers()
 ```
-Retrieves usernames of all the users connected to the server. Result is provided in the onGetOnlineUsers callback of the ZoneListener.
+Retrieves usernames of all the users connected (online) to the server. Result is provided in the onGetOnlineUsers callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects.
 
 **Parameters**
 
@@ -364,7 +365,7 @@ Retrieves usernames of all the users connected to the server. Result is provided
 ```javascript
     public void getAllRooms()
 ```
-Retrieves room ids of all the live rooms on the server. Result is provided in the onGetAllRoomsDone callback of the ZoneListener.
+Retrieves the room ids of all the rooms on the server. Result is provided in the onGetAllRoomsDone callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects. To get a filtered list of rooms, use the [GetRoomWithNUser](Java-API-Reference#getroomwithnuser) or [GetRoomWithProperties](Java-API-Reference#getroomwithproperties) APIs.
 
 **Parameters**
 
@@ -376,8 +377,7 @@ Retrieves room ids of all the live rooms on the server. Result is provided in th
 ```javascript
     public void getRoomWithNUser(int userCount)
 ```
-Retrieves information of all the room that contain at least N joined users. Result is
-provided in the onGetMatchedRoomsDone callback of the ZoneListener.
+Retrieves information of the rooms that contain at least _n_ users in them. Result is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects. This is useful in building a filtered list of rooms.
 
 **Parameters**
 
@@ -391,8 +391,7 @@ provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 ```javascript
     public void getRoomWithProperties(Hashtable<String,Object> properties)
 ```
-Retrieves information of the room that contain specific properties from the server. Result is
-provided in the onGetMatchedRoomsDone callback of the ZoneListener.
+Retrieves information of the room that contain properties which match with the given properties. Result is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects. This is useful in building a filtered list of rooms.
 
 **Parameters**
 
@@ -406,7 +405,7 @@ provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 ```javascript
   public void addZoneRequestListener(ZoneRequestListener listener)
 ```
-add your listener object on which callbacks will be invoked when a response from the server is received for Zone level requests like create/deleteRoom, User requests etc.
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for zone level requests such as create/delete room or live user info requests. The object must implement the [ZoneRequestListener](Java-API-Reference#zonerequestlistener) interface.
 
 **Parameters**
 
@@ -420,7 +419,7 @@ add your listener object on which callbacks will be invoked when a response from
 ```javascript
    public void addRoomRequestListener(RoomRequestListener listener)
 ```
-add your listener object on which callbacks will be invoked when a response from the server is received for Room requests like join/leaveRoom, subscribe/unsubscribeRoom and getLiveRoomInfo
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for requests pertaining to a room. The object must implement the [RoomRequestListener](Java-API-Reference#roomrequestlistener) interface.
 
 **Parameters**
 
@@ -434,7 +433,7 @@ add your listener object on which callbacks will be invoked when a response from
 ```javascript
 public void addLobbyRequestListener(LobbyRequestListener listener)
 ```
-add your listener object on which callbacks will be invoked when a response from the server is received for Lobby requests like join/leaveLobby, subscribe/unsubscribeLobby and getLiveLobbyInfo
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for lobby level request. The object must implement the [LobbyRequestListener](Java-API-Reference#lobbyrequestlistener) interface.
 
 **Parameters**
 
@@ -448,7 +447,7 @@ add your listener object on which callbacks will be invoked when a response from
 ```javascript
   public void addNotificationListener(NotifyListener listener)
 ```
-add your listener object on which callbacks will be invoked when a notification is received from the server for any resource that has been subscribed to.
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a notification is received from the server from any subscribed location (room or lobby). The object must implement the [NotifyListener](Java-API-Reference#notifylistener) interface.
 
 **Parameters**
 
@@ -462,7 +461,7 @@ add your listener object on which callbacks will be invoked when a notification 
 ```javascript
    public void addConnectionRequestListener(ConnectionRequestListener listener)
 ```
-add your listener object on which callbacks will be invoked when a response from the server is received for connect, joinZone and disconnect APIs.
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for Connect and Disconnect APIs. The object must implement the [ConnectionRequestListener](Java-API-Reference#connectionrequestlistener) interface.
 
 **Parameters**
 
