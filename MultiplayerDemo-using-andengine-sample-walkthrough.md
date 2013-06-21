@@ -6,9 +6,9 @@ First add the following to your application manifest.
 
 ``<uses-permission android:name="android.permission.INTERNET"></uses-permission>``
 
-**Constant.java**
+**Constants.java**
 
-To Run this sample code we need to replace api key and secret key in Constant.java
+To Run this sample code we need to replace api key and secret key in Constants.java
 
 ```java
     public static String apiKey = "<Your API Key Here>";
@@ -17,7 +17,8 @@ To Run this sample code we need to replace api key and secret key in Constant.ja
 
 **MainActivity**
 
-In this screen we initialize  warpclient the user using api key and secret key that we have defined in Constant.java.
+In this screen we initialize WarpClient with the developer's api key and secret key that we have defined in Constants.java. We then keep a reference of this instance that we will use in this activity.
+
 ```java
 private void init(){
 	WarpClient.initialize(Constants.apiKey, Constants.secretKey);
@@ -29,7 +30,7 @@ private void init(){
     }
 ```
 
-Once the warpclient is initialized, we go ahead and connect with AppWarp Cloud Service. In order to receive callback result from the connect operation, we need to add a connection request listener. We make the MainActivity class implement the ConnectionRequestListener and implement the methods.
+Once WarpClient is initialized, we go ahead and connect with AppWarp Cloud Service. This happens when the user selects a monster, enters a name and clicks on the play button. In order to receive callback result from the connect operation, we need to add a connection request listener. We make the MainActivity class implement the ConnectionRequestListener and implement the required methods.
 
 ```java
 theClient.connectWithUserName(userName);
@@ -44,7 +45,7 @@ If we get a successful callback for this operation, we go ahead and enter the Ro
 			@Override
 			public void run() {
 				progressDialog.dismiss();
-				if(event.getResult()==0){// go to room  list 
+				if(event.getResult()==WarpResponseResultCode.SUCCESS){// go to room  list 
 					Intent intent = new Intent(MainActivity.this, RoomlistActivity.class);
 					startActivity(intent);
 				}else{
@@ -53,25 +54,21 @@ If we get a successful callback for this operation, we go ahead and enter the Ro
 			}
 		});
 	}
-
-	@Override
-	public void onDisconnectDone(ConnectEvent event) {
-		// TODO Handle error
-	}
 ```
 
 **RoomlistActivity**
 
-This screen show room list to the user. Either to join a room with at least one player or to start a new game. If the user wants to join a running game, we fetch the list of all the rooms with at least one player using matchmaking request. 
-If the user selects to start a new game, we create a room with the name given and the player will join that room.
-
-**Join Existing Room**
+This screen shows a list of active game rooms to the user. The list contains rooms with at least one user. We use our matchmaking API to build this list.
 
 ```java
 	theClient.getRoomWithNUser(1);// trying to get room with at least one user
 ```
 
-The above code will send matchmaking request to server to finding a relevant room. To receive the callback for this, we need to add a zone request listener as this is a zone level request. We make the RoomlistActivity implement the zone request listener interface and itself as the listener.
+The user has the option to either join a room from this list or to start a new game. 
+
+**Join Existing Room**
+
+To receive the callback for the above request, we need to add a zone request listener as this is a zone level request. We make the RoomlistActivity implement the zone request listener interface and add itself as the listener. In the callback, we set up the list adapter with the room ids of all the matched rooms.
 
 ```java
 	@Override
@@ -94,7 +91,7 @@ The above code will send matchmaking request to server to finding a relevant roo
 
 **Join New Room**
 
-To join new room we create a new room with defined properties. In this we are defining four location in room that we will user at the time of game play. This will simply create a new room with the name given by the user and specify maxUsers as 4 and the local user as the owner. The result of the request will be invoked on our zone request listener interface.
+To join a new room, we first need to create a room with the defined properties before joining it. In this game we are defining four locations in room which will be used later in the game play. This will simply create a new room with the name given (random in this case) by the user and specify maxUsers as 4 and the local user as the owner. The result of the request will be invoked on our zone request listener interface.
 
 ```java
 	Hashtable<String, Object> properties = new Hashtable<String, Object>();
@@ -105,13 +102,13 @@ To join new room we create a new room with defined properties. In this we are de
 	theClient.createRoom(""+System.currentTimeMillis(), "owner", 4, properties);
 ```
 
-Once the room created user can join that room or he can also join a existing room
+Once the room created successfully, we extract the room id from the event and join that room. Similarly, if the user clicks on the join button of one of the rooms from the list, we go ahead and send a join room request. 
 
 ```java
 	theClient.joinRoom(roomId);
 ```
 
-The result of the request will be invoked on our room request listener interface.
+The result of the request will be invoked on our room request listener interface. If successful, we move to the next activity.
 
 ```java
 	@Override
