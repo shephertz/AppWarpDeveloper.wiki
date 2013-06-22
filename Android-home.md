@@ -9,6 +9,6 @@ Using [AppWarp](http://appwarp.shephertz.com), developers can now add realtime c
 *  [Android Java API Reference](Java-API-Reference)
 *  [Download SDK](https://github.com/shephertz/AppWarp_Android_SDK_JAR/)
 *  [Tic Tac Toe Sample Walkthrough](Android-Sample-WalkThrough)
-*  [Virtual world andengine sample walkthrough](MultiplayerDemo-using-andengine-sample-walkthrough)
+*  [Virtual world andengine sample walkthrough](Fruity-Monster-Multiplayer-AndEngine-Demo-Code-Walk-Through)
 *  [Matchmaking Chatting sample code](https://github.com/shephertz/AppWarp_Android_SDK_JAR/tree/master/MatchMakingSample)
-*  [Watch video tutorial for building chatting application](http://www.youtube.com/watch?v=CPlMzZEYxgU)
+*  [Watch video tutorial for building the chatting application](http://www.youtube.com/watch?v=CPlMzZEYxgU)
