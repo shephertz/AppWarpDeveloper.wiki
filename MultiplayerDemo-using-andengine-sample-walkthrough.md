@@ -15,7 +15,7 @@ To Run this sample code we need to replace api key and secret key in Constants.j
     public static String secretKey =  "<Your Secret Key Here>";
 ```
 
-![AppWarp Android](https://dl.dropboxusercontent.com/u/61084350/FruityMonster/Start.png)
+![AppWarp Android](https://raw.github.com/shephertz/AppWarpDeveloper/master/FruityMonster/Start.png)
 
 **MainActivity**
 
@@ -58,7 +58,7 @@ If we get a successful callback for this operation, we go ahead and enter the Ro
 	}
 ```
 
-![AppWarp Android](https://dl.dropboxusercontent.com/u/61084350/FruityMonster/GameList.png)
+![AppWarp Android](https://raw.github.com/shephertz/AppWarpDeveloper/master/FruityMonster/GameList.png)
 
 **RoomlistActivity**
 
@@ -132,8 +132,8 @@ The result of the request will be invoked on our room request listener interface
 	}
 ```
 
-![AppWarp Android](https://dl.dropboxusercontent.com/u/61084350/FruityMonster/PlaceFruit.png)
-![AppWarp Android](https://dl.dropboxusercontent.com/u/61084350/FruityMonster/MonsterMoving.png)
+![AppWarp Android](https://raw.github.com/shephertz/AppWarpDeveloper/master/FruityMonster/PlaceFruit.png)
+![AppWarp Android](https://raw.github.com/shephertz/AppWarpDeveloper/master/FruityMonster/MonsterMoving.png)
 
 **AndEngineTutorialActivity**
 
