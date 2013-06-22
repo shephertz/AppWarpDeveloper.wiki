@@ -11,8 +11,8 @@ First add the following to your application manifest.
 To Run this sample code we need to replace api key and secret key in Constants.java
 
 ```java
-    public static String apiKey = "<Your API Key Here>";
-    public static String secretKey =  "<Your Secret Key Here>";
+    public static String apiKey = "Your API Key Here";
+    public static String secretKey =  "Your Secret Key Here";
 ```
 
 ![AppWarp Android](https://raw.github.com/shephertz/AppWarpDeveloper/master/FruityMonster/Start.png)
