@@ -1,4 +1,3 @@
-
 * [**AppWarp Request/Response/Notify SDK model**](Basic-Concepts#requestresponsesubscription-model)
 
 Before going through the below API reference, it is recommended to take a quick look at SDK model link above. 
@@ -400,7 +399,7 @@ customRoomData - custom data that will be set for the room
 Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener) objects. Properties which are not found on the server, will be added while properties which are already present will simply be updated with the new values. You can also specify the list of properties that you want to remove from the remove. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](C%23-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room. 
 
 ```
-    public void UpdateRoomProperties(String roomID, Dictionary<String, Object> tableProperties, List<string> removeList)
+    public void UpdateRoomProperties(String roomID, Dictionary<String, Object> tableProperties, List<String> removeList)
 ```
 
 **Parameters**
@@ -937,7 +936,7 @@ public RoomData[] getRoomsData();
         /// Invoked when a user changes the properties of a subscribed rooms.
         /// </summary>
         /// <param name="eventObj"></param>
-        void onUserChangeRoomProperty(RoomData roomData, string sender, Dictionary<string,object> properties);
+        void onUserChangeRoomProperty(RoomData roomData, string sender, Dictionary<String,Object> properties);
 ```
 ###UpdateRequestListener
 ```
