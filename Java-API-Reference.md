@@ -823,11 +823,11 @@ public RoomData[] getRoomsData();
     /* 
      * Invoked in response to lock property to any room
      */
-    public void onLockPropertyDone(byte result);
+    public void onLockPropertiesDone(byte result);
     /* 
      * Invoked in response to unlock property to any room
      */
-    public void onUnlockPropertyDone(byte result);
+    public void onUnlockPropertiesDone(byte result);
 
 ```
 
