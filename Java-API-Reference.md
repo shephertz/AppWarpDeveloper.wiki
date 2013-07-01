@@ -17,6 +17,7 @@ Before going through the below API reference, it is recommended to take a quick 
 * [unsubscribeLobby](Java-API-Reference#unsubscribelobby)
 * [joinRoom](Java-API-Reference#joinroom)
 * [joinRoomWithNUser](Java-API-Reference#joinroomwithnuser)
+* [joinRoomInRange](Java-API-Reference#joinroominrange)
 * [joinRoomWithProperties](Java-API-Reference#joinroomwithproperties)
 * [leaveRoom](Java-API-Reference#leaveroom)
 * [createRoom](Java-API-Reference#createroom)
@@ -160,6 +161,24 @@ Sends a join room request to the server with the condition that the room must ha
 **Parameters**
 
 `userCount- number of users in room to be joined`
+
+**Returns**
+
+`void`
+
+###joinRoomInRange
+```javascript
+    public void joinRoomInRange(int minUesrs, int maxUesrs, boolean maxPreferred)
+```
+Sends a join room request to the server with the condition that the room must have at least minUsers and at Most maxUsers. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener). This is useful is supporting quick play modes.  
+
+**Parameters**
+
+`minUsers- number of minimum users in room to be joined`
+
+`maxUsers- number of maximum users in room to be joined`
+
+`maxPreferred- flag to specify search priority for room to be joined`
 
 **Returns**
 
