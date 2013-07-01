@@ -73,6 +73,18 @@ Sends a join room match making request to the server with the criterion being th
 
 Retrieves information of all the rooms that have at least N joined users. Result is provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 
+**joinRoomInRange**
+
+* **minUsers** Number of minimum users in room to be joined`
+
+* **maxUsers** Number of maximum users in room to be joined`
+
+* **maxPreferred** flag to specify search priority for room to be joined`
+
+* **Returns** `void`
+
+Sends a join room match making request to the server with the criterion being that at least minUsers and atMost maxUsers must be present in the room to be joined. Result of the request is provided in the onJoinRoomDone callback of the RoomListener.
+
 ### Constraints
 * A room has property limit of 2048 bytes (calculated by consider properties as a JsonObject) If the developers add more properties and exceeds this limit, it will result in a failure with 
 WarpResponseCode  = 7 // size issue
