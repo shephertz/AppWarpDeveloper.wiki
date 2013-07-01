@@ -516,7 +516,7 @@ Adds (registers) the given listener object to the list of objects on which callb
 
 ###getConnectionState
 
-Returns the current connection state of the WarpClient instance. The values returned are according to the following values.
+Returns the current connection state of the WarpClient instance. The values returned are according to the following.
 
 ```
 int CONNECTED = 0;
