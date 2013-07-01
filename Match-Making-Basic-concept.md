@@ -3,6 +3,7 @@ Match making and properties significantly enhances the usability of AppWarp. It 
 * [Room properties](Match-Making-Basic-concept#room-properties)
 * [Matchmaking on properties](Match-Making-Basic-concept#matchmaking-based-on-the-properties-of-a-room)
 * [Matchmaking on number of users](Match-Making-Basic-concept#matchmaking-based-on-number-of-user-in-room)
+* [Locking properties](Match-Making-Basic-concept#locking-properties)
 * [Constraints](Match-Making-Basic-concept#constraints)
 * [Sample Code](Match-Making-Basic-concept#sample-code)
 
