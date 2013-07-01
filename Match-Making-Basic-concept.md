@@ -85,6 +85,45 @@ Retrieves information of all the rooms that have at least N joined users. Result
 
 Sends a join room match making request to the server with the criterion being that at least minUsers and atMost maxUsers must be present in the room to be joined. Result of the request is provided in the onJoinRoomDone callback of the RoomListener.
 
+### Locking Properties
+
+what is lock Properties: Appwarp gives api to user to lock specific property with his name. This is helpful when user want 
+some right to do update in the game play. if any user take lock on some property then no other user can update/remove/unlock same 
+property. User can lock properties after joining the room. For locked properties there is a table in the room which maintain all locked
+properties with the owner name. If user leaves the room then locked properties by that user are automatically unlocked.
+
+Lets take an easy arbitration game example:
+
+Rules are: every room has max n(4 here) users.
+To play the game every user have to select an avatar.
+If any user have selected an avatar no other user can select the same.
+if any user leaves the room then this avatar again open to all.
+
+This problem can be easily solved using lock property concept of appwarp.
+
+1. Create room with max four users.
+2. Define four properties corresponding to the avatar.
+3. If user select any avatar then lock this property for this user.
+4. When user leaves room then locked property by this user will automatically be unlocked.
+
+API call
+
+**lockProperties**
+
+* **properties** properties to be lock in joined room
+
+* **Returns** `void`
+
+Sends a lockProperties request to the server. Result of the request is provided in the onLockPropertiesDone callback of the RoomListener.
+
+**unlockProperties**
+
+* **unlockProperties** key of properties to be unlock in room`
+
+* **Returns** `void`
+
+Sends a unlockProperties request to the server. Result of the request is provided in the onunlockPropertiesDone callback of the RoomListener.
+
 ### Constraints
 * A room has property limit of 2048 bytes (calculated by consider properties as a JsonObject) If the developers add more properties and exceeds this limit, it will result in a failure with 
 WarpResponseCode  = 7 // size issue
