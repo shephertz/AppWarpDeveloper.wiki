@@ -31,6 +31,8 @@ Before going through the below API reference, it is recommended to take a quick 
 * [setCustomUserData](Java-API-Reference#setcustomuserdata)
 * [setCustomRoomData](Java-API-Reference#setcustomroomdata)
 * [updateRoomProperties](Java-API-Reference#updateroomproperties)
+* [lockProperties](Java-API-Reference#lockproperties)
+* [unlockProperties](Java-API-Reference#unlockproperties)
 * [getOnlineUsers](Java-API-Reference#getonlineusers)
 * [getAllRooms](Java-API-Reference#getallrooms)
 * [getRoomWithNUser](Java-API-Reference#getroomwithnuser)
