@@ -31,8 +31,6 @@ Before going through the below API reference, it is recommended to take a quick 
 * [setCustomUserData](Java-API-Reference#setcustomuserdata)
 * [setCustomRoomData](Java-API-Reference#setcustomroomdata)
 * [updateRoomProperties](Java-API-Reference#updateroomproperties)
-* [lockProperties](Java-API-Reference#lockproperties)
-* [unlockProperties](Java-API-Reference#unlockproperties)
 * [getOnlineUsers](Java-API-Reference#getonlineusers)
 * [getAllRooms](Java-API-Reference#getallrooms)
 * [getRoomWithNUser](Java-API-Reference#getroomwithnuser)
@@ -377,41 +375,6 @@ removeArray - properties that will be removed for the room
 **Returns**
 
 `void`
-
-###lockProperties
-```javascript
-   public void lockProperties(Hashtable<String,Object> tableProperties)
-```
-Lock the properties associated with the joined room on the server for requested user. Result is provided in the onLockPropertyDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener) objects. Lock properties will fail if any other user has lock on same property, otherwise property will be added in lockTable with owner name. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](Java-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room. 
-
-
-**Parameters**
-
-```
-lockProperties - properties to be lock for the room
-```
-
-**Returns**
-
-`void`
-
-###unlockProperties
-```javascript
-   public void lockProperties(String[] unlockProperties)
-```
-Unlock the properties associated with the joined room on the server for requested user. Result is provided in the onUnlockPropertyDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener) objects. Unlock properties will fail if any other user has lock on same property, otherwise property will be removed from lock table. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](Java-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room. 
-
-
-**Parameters**
-
-```
-unlockProperties - properties to be unlock for the room
-```
-
-**Returns**
-
-`void`
-
 
 ###getOnlineUsers
 ```javascript
@@ -820,14 +783,7 @@ public RoomData[] getRoomsData();
      * Invoked in response to add property to any room
      */
     public void onUpdatePropertyDone(LiveRoomInfoEvent event);
-    /* 
-     * Invoked in response to lock property to any room
-     */
-    public void onLockPropertiesDone(byte result);
-    /* 
-     * Invoked in response to unlock property to any room
-     */
-    public void onUnlockPropertiesDone(byte result);
+    
 
 ```
 
@@ -974,9 +930,8 @@ public RoomData[] getRoomsData();
      * @param event
      * @param username
      * @param properties
-     * @param lockProperties
      */
-    public void onUserChangeRoomProperty(RoomData event, String username, Hashtable<String, Object> properties, Hashtable<String, String> lockProperties);
+    public void onUserChangeRoomProperty(RoomData event, String username, Hashtable<String, Object> properties);
 ```
 
 ## WarpClient Event Result Codes
