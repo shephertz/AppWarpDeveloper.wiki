@@ -88,8 +88,6 @@ Sends a join room match making request to the server with the criterion being th
 
 ### Locking Properties
 
-**what is lock Properties**
-
 Appwarp gives api to user to lock specific property with his name. This is helpful when user want 
 some right to do update in the game play. if any user take lock on some property then no other user can update/remove/unlock same 
 property. User can lock properties after joining the room. For locked properties there is a table in the room which maintain all locked
