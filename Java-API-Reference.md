@@ -380,7 +380,7 @@ removeArray - properties that will be removed for the room
 
 ###lockProperties
 ```javascript
-   public void lockProperties(String roomID, Hashtable<String,Object> tableProperties)
+   public void lockProperties(Hashtable<String,Object> tableProperties)
 ```
 Lock the properties associated with the given room on the server for requested user. Result is provided in the onLockPropertyDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener) objects. Lock properties will fail if any other user has lock on same property, otherwise property will be added in lockTable with owner name. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](Java-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room. 
 
@@ -388,7 +388,6 @@ Lock the properties associated with the given room on the server for requested u
 **Parameters**
 
 ```
-roomId - Id of the room
 lockProperties - properties to be lock for the room
 ```
 
@@ -398,7 +397,7 @@ lockProperties - properties to be lock for the room
 
 ###unlockProperties
 ```javascript
-   public void lockProperties(String roomID, String[] unlockProperties)
+   public void lockProperties(String[] unlockProperties)
 ```
 Unlock the properties associated with the given room on the server for requested user. Result is provided in the onUnlockPropertyDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener) objects. Unlock properties will fail if any other user has lock on same property, otherwise property will be removed from lock table. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](Java-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room. 
 
@@ -406,7 +405,6 @@ Unlock the properties associated with the given room on the server for requested
 **Parameters**
 
 ```
-roomId - Id of the room
 unlockProperties - properties to be unlock for the room
 ```
 
