@@ -41,7 +41,7 @@ Before going through the below API reference, it is recommended to take a quick 
 * [addLobbyRequestListener](Java-API-Reference#addlobbyrequestlistener)
 * [addNotificationListener](Java-API-Reference#addnotificationlistener)
 * [addUpdateRequestListener](Java-API-Reference#addupdaterequestlistener)
-
+* [getConnectionState](Java-API-Reference#getconnectionstate)
 
 ###initialize
 ```javascript
@@ -513,6 +513,28 @@ Adds (registers) the given listener object to the list of objects on which callb
 **Returns**
 
 `void`
+
+###getConnectionState
+
+Returns the current connection state of the WarpClient instance. The values returned are according to the following values.
+
+```
+int CONNECTED = 0;
+int CONNECTING = 1;
+int DISCONNECTED = 2;
+```
+
+```
+    public int getConnectionState()
+```
+
+**Parameters**
+
+``void``
+
+**Returns**
+
+`int`
 
 ## WarpClient Events
 * [AllRoomsEvent](Java-API-Reference#allroomsevent)
