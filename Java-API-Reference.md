@@ -779,10 +779,19 @@ public RoomData[] getRoomsData();
      * @param event
      */
     public void onSetCustomRoomDataDone(LiveRoomInfoEvent event);
-    /* TODO Added by saurav for match making
+    /* 
      * Invoked in response to add property to any room
      */
     public void onUpdatePropertyDone(LiveRoomInfoEvent event);
+    /* 
+     * Invoked in response to lock property to any room
+     */
+    public void onLockPropertyDone(byte result);
+    /* 
+     * Invoked in response to unlock property to any room
+     */
+    public void onUnlockPropertyDone(byte result);
+
 ```
 
 ###ZoneRequestListener
@@ -927,8 +936,10 @@ public RoomData[] getRoomsData();
      * Invoked when a user changes the properties of a subscribed room property. 
      * @param event
      * @param username
+     * @param properties
+     * @param lockProperties
      */
-    public void onUserChangeRoomProperty(RoomData event, String username, Hashtable properties);
+    public void onUserChangeRoomProperty(RoomData event, String username, Hashtable<String, Object> properties, Hashtable<String, String> lockProperties);
 ```
 
 ## WarpClient Event Result Codes
