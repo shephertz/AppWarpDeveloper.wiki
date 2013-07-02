@@ -1,0 +1,1 @@
+This wiki guides you through the code for Smiley Shooter demo game
