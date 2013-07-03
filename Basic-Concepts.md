@@ -13,7 +13,7 @@ AppWarp is a cloud container for your realtime multiplayer games and application
 
 ### Using App42 cloud together with AppWarp
 
-This is optional. While AppWarp provides constructs required for realtime gameplay, it does not provide support for other things such as persistent user management, leader boards, reward management, No SQL storage, push notifications etc. which are required to build a complete game. These are provided through our cloud API product (App42) which is a REST based backend as a service. It is recommended to use [App42 cloud](http://api.shephertz.com) in conjunction with AppWarp as it provides all these important backend operations through its SDK and also you can use the same API Key/Secret Key pair and use the common developer dashboard (AppHQ) for managing your application.
+This is optional. While AppWarp provides constructs required for realtime gameplay, it does not provide support for other essential backend tasks such as persistent user management, leader boards, reward management, JSON storage, push notifications etc. which are often required in a game. These are provided through our cloud API product (App42) which is a REST based backend as a service. It is recommended to use [App42 cloud](http://api.shephertz.com) in conjunction with AppWarp as it provides all these important backend operations through its SDK and also you can use the same API Key/Secret Key pair and use the common developer dashboard (AppHQ) for managing your application.
 
 ### Connecting with the server
 
