@@ -4,7 +4,6 @@ Using [AppWarp](http://appwarp.shephertz.com), developers can now add realtime c
 
 *  [Registering and getting your Application keys](Using-AppHQ)
 *  [Basic Concepts](Basic-Concepts)
-*  [**Adding leaderboard and other backend services**](Together-with-App42-Cloud)
 *  [Room Properties and Matchmaking](Match-Making-Basic-concept)
 *  [ActionScript3 API Reference](AS3-API-Reference)
 *  [Download SDK](https://github.com/shephertz/AppWarpAS3Library)
