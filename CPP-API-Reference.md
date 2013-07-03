@@ -38,8 +38,8 @@
 * [setLobbyRequestListener](CPP-API-Reference#setlobbyrequestlistener)
 * [setNotificationListener](CPP-API-Reference#setnotificationlistener)
 * [setConnectionRequestListener](CPP-API-Reference#setconnectionrequestlistener)
-* [setUpdateRequestListener](C%23-API-Reference#setupdaterequestlistener)
-* [setChatRequestListener](C%23-API-Reference#setchatrequestlistener)
+* [setUpdateRequestListener](CPP-API-Reference#setupdaterequestlistener)
+* [setChatRequestListener](CPP-API-Reference#setchatrequestlistener)
 
 ###initialize
 ```c++
@@ -150,7 +150,7 @@ Sends a subscribe lobby request to the server. Result of the request is provided
 ```c++
     void unsubscribeLobby();
 ```
-Sends a unsubscribe lobby request to the server. Result of the request is provided in the onUnsubscribeLobbyDone callback of the [LobbyRequestListener](C%23-API-Reference#lobbyrequestlistener).
+Sends a unsubscribe lobby request to the server. Result of the request is provided in the onUnsubscribeLobbyDone callback of the [LobbyRequestListener](CPP-API-Reference#lobbyrequestlistener).
 
 **Parameters**
 
@@ -162,7 +162,7 @@ Sends a unsubscribe lobby request to the server. Result of the request is provid
 ```c++
     void joinRoom(std::string roomId);
 ```
-Sends a join room request to the server. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener) objects. A user can only be joined in one location (room or lobby) at a time. If a user joins a room, it will automatically be removed from its current location.
+Sends a join room request to the server. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](CPP-API-Reference#roomrequestlistener) objects. A user can only be joined in one location (room or lobby) at a time. If a user joins a room, it will automatically be removed from its current location.
 
 **Parameters**
 
@@ -176,7 +176,7 @@ Sends a join room request to the server. Result of the request is provided in th
 ```c++
     void joinRoomWithNUser(int userCount);
 ```
-Sends a join room request to the server with the condition that the room must have at least the given number of users. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener). This is useful is supporting quick play modes.  
+Sends a join room request to the server with the condition that the room must have at least the given number of users. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](CPP-API-Reference#roomrequestlistener). This is useful is supporting quick play modes.  
 
 **Parameters**
 
@@ -190,7 +190,7 @@ Sends a join room request to the server with the condition that the room must ha
 ```c++
     void joinRoomWithProperties(std::map<std::string,std::string> tableProperties);
 ```
-Sends a join room request to the server with the condition that the room must have a matching set of property value pairs associated with it. This is useful in match making. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener).  
+Sends a join room request to the server with the condition that the room must have a matching set of property value pairs associated with it. This is useful in match making. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](CPP-API-Reference#roomrequestlistener).  
 
 **Parameters**
 
@@ -204,7 +204,7 @@ Sends a join room request to the server with the condition that the room must ha
 ```c++
     void leaveRoom(std::string roomId);
 ```
-Sends a leave room request to the server. Result of the request is provided in the onLeaveRoomDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener).
+Sends a leave room request to the server. Result of the request is provided in the onLeaveRoomDone callback of the registered [RoomRequestListener](CPP-API-Reference#roomrequestlistener).
 
 **Parameters**
 
@@ -218,7 +218,7 @@ Sends a leave room request to the server. Result of the request is provided in t
 ```c++
     void createRoom(std::string name, std::string owner, int maxUsers, std::map<std::string,std::string> tableProperties);
 ```
-Sends a create room request to the server with the given meta data. Result of the request is provided in the onCreateRoomDone callback of the registered [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) objects. If successful, this will create a dynamic room at the server. These rooms lifetime is limited till the time users are inside it. Read more about [Rooms here](Basic-Concepts#rooms).
+Sends a create room request to the server with the given meta data. Result of the request is provided in the onCreateRoomDone callback of the registered [ZoneRequestListener](CPP-API-Reference#zonerequestlistener) objects. If successful, this will create a dynamic room at the server. These rooms lifetime is limited till the time users are inside it. Read more about [Rooms here](Basic-Concepts#rooms).
 
 **Parameters**
 
@@ -237,7 +237,7 @@ tableProperties - properties of room for matchmaking (pass null if not required)
 ```c++
     void deleteRoom(std::tring roomId);
 ```
-Sends a delete room request to the server. Result of the request is provided in the onDeleteRoomDone callback of the registered [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) objects. Only dynamic rooms can be deleted through this API. Static rooms (created from AppHQ) can not be deleted through this. Read more about [Rooms here](Basic-Concepts#rooms).
+Sends a delete room request to the server. Result of the request is provided in the onDeleteRoomDone callback of the registered [ZoneRequestListener](CPP-API-Reference#zonerequestlistener) objects. Only dynamic rooms can be deleted through this API. Static rooms (created from AppHQ) can not be deleted through this. Read more about [Rooms here](Basic-Concepts#rooms).
 
 **Parameters**
 
@@ -251,7 +251,7 @@ Sends a delete room request to the server. Result of the request is provided in 
 ```c++
     void subscribeRoom(std::string roomId);
 ```
-Sends a subscribe room request to the server. Result of the request is provided in the onSubscribeRoomDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener) objects. Once subscribed, the client will receive all notifications from the room such as chat, update and property change events. In addition the client will also receive notifications when a user joins or leaves the subscribed room. These notifications are given in the registered [NotifyListener](C%23-API-Reference#notifylistener) objects.
+Sends a subscribe room request to the server. Result of the request is provided in the onSubscribeRoomDone callback of the registered [RoomRequestListener](CPP-API-Reference#roomrequestlistener) objects. Once subscribed, the client will receive all notifications from the room such as chat, update and property change events. In addition the client will also receive notifications when a user joins or leaves the subscribed room. These notifications are given in the registered [NotifyListener](CPP-API-Reference#notifylistener) objects.
 
 **Parameters**
 
@@ -265,7 +265,7 @@ Sends a subscribe room request to the server. Result of the request is provided 
 ```c++
     void unsubscribeRoom(std::string roomId);
 ```
-Sends a unsubscribe room request to the server. Result of the request is provided in the onUnSubscribeRoomDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener) objects.
+Sends a unsubscribe room request to the server. Result of the request is provided in the onUnSubscribeRoomDone callback of the registered [RoomRequestListener](CPP-API-Reference#roomrequestlistener) objects.
 
 **Parameters**
 
@@ -279,7 +279,7 @@ Sends a unsubscribe room request to the server. Result of the request is provide
 ```c++
     void sendChat(std::string message);
 ```
-Sends a chat message to the room (or lobby) in which the user is currently joined. Result of the request is provided in the onSendChatDone callback of the registered [ChatRequestListener](C%23-API-Reference#chatrequestlistener) objects. All users who are subscribed to the location in which the message is sent will get a onChatReceived event on their registered [NotifyListener](C%23-API-Reference#notifylistener) objects.
+Sends a chat message to the room (or lobby) in which the user is currently joined. Result of the request is provided in the onSendChatDone callback of the registered [ChatRequestListener](CPP-API-Reference#chatrequestlistener) objects. All users who are subscribed to the location in which the message is sent will get a onChatReceived event on their registered [NotifyListener](CPP-API-Reference#notifylistener) objects.
 
 **Parameters**
 
@@ -293,7 +293,7 @@ Sends a chat message to the room (or lobby) in which the user is currently joine
 ```c++
     void sendUpdatePeers(byte* update, int updateLength);
 ```
-Sends a byte array update message to room in which the user is currently joined. Result of the request is provided in the onSendUpdateDone callback of the registered [UpdateRequestListener](C%23-API-Reference#updaterequestlistener) objects. All users who are subscribed to the room in which the update is sent will get a onUpdatePeersReceived event on their registered [NotifyListener](C%23-API-Reference#notifylistener) objects. This is useful if developers want to send their own binary encoded data across and is useful in minimizing the payload exchanged between the clients and AppWarp cloud server.
+Sends a byte array update message to room in which the user is currently joined. Result of the request is provided in the onSendUpdateDone callback of the registered [UpdateRequestListener](CPP-API-Reference#updaterequestlistener) objects. All users who are subscribed to the room in which the update is sent will get a onUpdatePeersReceived event on their registered [NotifyListener](CPP-API-Reference#notifylistener) objects. This is useful if developers want to send their own binary encoded data across and is useful in minimizing the payload exchanged between the clients and AppWarp cloud server.
 
 **Parameters**
 
@@ -307,7 +307,7 @@ Sends a byte array update message to room in which the user is currently joined.
 ```c++
     void getLiveRoomInfo(std::string roomId);
 ```
-Retrieves the live information of the given room from the server. Result is provided in the onGetLiveRoomInfoDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener) objects. The information includes the names of the currently joined users, the rooms properties and any associated customData. This is useful in getting a snapshot of a rooms state. 
+Retrieves the live information of the given room from the server. Result is provided in the onGetLiveRoomInfoDone callback of the registered [RoomRequestListener](CPP-API-Reference#roomrequestlistener) objects. The information includes the names of the currently joined users, the rooms properties and any associated customData. This is useful in getting a snapshot of a rooms state. 
 
 **Parameters**
 
@@ -321,7 +321,7 @@ Retrieves the live information of the given room from the server. Result is prov
 ```c++
     void getLiveUserInfo(std::string username);
 ```
-Retrieves the live information of the user from the server. Result is provided in the onGetLiveUserInfo callback of the registered [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) objects. The information (if user is online) includes the current location of the user and any associated custom data. It is useful in building scenarios where you want to find if a users friends are online or not and then join their room if found online.
+Retrieves the live information of the user from the server. Result is provided in the onGetLiveUserInfo callback of the registered [ZoneRequestListener](CPP-API-Reference#zonerequestlistener) objects. The information (if user is online) includes the current location of the user and any associated custom data. It is useful in building scenarios where you want to find if a users friends are online or not and then join their room if found online.
 
 **Parameters**
 
@@ -335,7 +335,7 @@ Retrieves the live information of the user from the server. Result is provided i
 ```c++
     void getLiveLobbyInfo();
 ```
-Retrieves live information of the lobby from the server. Result is provided in the onGetLiveLobbyInfo callback of the registered [LobbyRequestListener](C%23-API-Reference#lobbyrequestlistener) objects. The information returned includes the names of the users who are currently joined in the lobby.
+Retrieves live information of the lobby from the server. Result is provided in the onGetLiveLobbyInfo callback of the registered [LobbyRequestListener](CPP-API-Reference#lobbyrequestlistener) objects. The information returned includes the names of the users who are currently joined in the lobby.
 
 **Parameters**
 
@@ -347,7 +347,7 @@ Retrieves live information of the lobby from the server. Result is provided in t
 ```c++
     void setCustomUserData(std::string userName, std::string customData);
 ```
-Updates the custom data associated with the given user on the server (if the given user is online). Result is provided in the onSetCustomUserDataDone callback of the registered [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) objects. It can be useful in setting status messages or avatar url's etc for online users.
+Updates the custom data associated with the given user on the server (if the given user is online). Result is provided in the onSetCustomUserDataDone callback of the registered [ZoneRequestListener](CPP-API-Reference#zonerequestlistener) objects. It can be useful in setting status messages or avatar url's etc for online users.
 
 **Parameters**
 
@@ -362,7 +362,7 @@ customData - custom data that will be set for the user
 
 ###SetCustomRoomData
 
-Updates the custom data associated with the given room on the server. The result is provided in the onSetCustomRoomDataDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener) objects. It is recommended you use the room's properties where ever possible. Use this when you need to associate data with a room which can not be represented as key value pairs.
+Updates the custom data associated with the given room on the server. The result is provided in the onSetCustomRoomDataDone callback of the registered [RoomRequestListener](CPP-API-Reference#roomrequestlistener) objects. It is recommended you use the room's properties where ever possible. Use this when you need to associate data with a room which can not be represented as key value pairs.
 
 ```c++
     void SetCustomRoomData(std::string roomId, std::string customRoomData)
@@ -383,7 +383,7 @@ customRoomData - custom data that will be set for the room
 ```c++
    void updateRoomProperties(std::string roomID, std::map<std::string,std::string> tableProperties, std::vector<std::string> removeArray);
 ```
-Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener) objects. Properties which are not found on the server, will be added while properties which are already present will simply be updated with the new values. You can also specify the list of properties that you want to remove from the remove. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](C%23-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room. 
+Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the registered [RoomRequestListener](CPP-API-Reference#roomrequestlistener) objects. Properties which are not found on the server, will be added while properties which are already present will simply be updated with the new values. You can also specify the list of properties that you want to remove from the remove. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](CPP-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room. 
 
 **Parameters**
 
@@ -401,7 +401,7 @@ removeArray - properties that will be removed for the room
 ```c++
     void getOnlineUsers();
 ```
-Retrieves usernames of all the users connected (online) to the server. Result is provided in the onGetOnlineUsers callback of the registered [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) objects.
+Retrieves usernames of all the users connected (online) to the server. Result is provided in the onGetOnlineUsers callback of the registered [ZoneRequestListener](CPP-API-Reference#zonerequestlistener) objects.
 
 **Parameters**
 
@@ -413,7 +413,7 @@ Retrieves usernames of all the users connected (online) to the server. Result is
 ```c++
     void getAllRooms();
 ```
-Retrieves the room ids of all the rooms on the server. Result is provided in the onGetAllRoomsDone callback of the registered [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) objects. To get a filtered list of rooms, use the [GetRoomWithNUser](C%23-API-Reference#getroomwithnuser) or [GetRoomWithProperties](C%23-API-Reference#getroomwithproperties) APIs.
+Retrieves the room ids of all the rooms on the server. Result is provided in the onGetAllRoomsDone callback of the registered [ZoneRequestListener](CPP-API-Reference#zonerequestlistener) objects. To get a filtered list of rooms, use the [GetRoomWithNUser](CPP-API-Reference#getroomwithnuser) or [GetRoomWithProperties](CPP-API-Reference#getroomwithproperties) APIs.
 
 **Parameters**
 
@@ -425,7 +425,7 @@ Retrieves the room ids of all the rooms on the server. Result is provided in the
 ```c++
     void getRoomWithNUser(int userCount);
 ```
-Retrieves information of the rooms that contain at least _n_ users in them. Result is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) objects. This is useful in building a filtered list of rooms.
+Retrieves information of the rooms that contain at least _n_ users in them. Result is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](CPP-API-Reference#zonerequestlistener) objects. This is useful in building a filtered list of rooms.
 
 
 **Parameters**
@@ -440,7 +440,7 @@ Retrieves information of the rooms that contain at least _n_ users in them. Resu
 ```c++
     void getRoomWithProperties(std::map<std::string,std::string> properties);
 ```
-Retrieves information of the room that contain properties which match with the given properties. Result is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) objects. This is useful in building a filtered list of rooms.
+Retrieves information of the room that contain properties which match with the given properties. Result is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](CPP-API-Reference#zonerequestlistener) objects. This is useful in building a filtered list of rooms.
 
 
 **Parameters**
@@ -455,7 +455,7 @@ Retrieves information of the room that contain properties which match with the g
 ```c++
   void setZoneRequestListener(ZoneRequestListener *listener);
 ```
-Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for zone level requests such as create/delete room or live user info requests. The object must implement the [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) interface.
+Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for zone level requests such as create/delete room or live user info requests. The object must implement the [ZoneRequestListener](CPP-API-Reference#zonerequestlistener) interface.
 
 **Parameters**
 
@@ -469,7 +469,7 @@ Registers the given listener object to the list of objects on which callbacks wi
 ```c++
    void setRoomRequestListener(RoomRequestListener *listener);
 ```
-Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for requests pertaining to a room. The object must implement the [RoomRequestListener](C%23-API-Reference#roomrequestlistener) interface.
+Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for requests pertaining to a room. The object must implement the [RoomRequestListener](CPP-API-Reference#roomrequestlistener) interface.
 
 **Parameters**
 
@@ -483,7 +483,7 @@ Registers the given listener object to the list of objects on which callbacks wi
 ```c++
 void setLobbyRequestListener(LobbyRequestListener *listener);
 ```
-Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for lobby level request. The object must implement the [LobbyRequestListener](C%23-API-Reference#lobbyrequestlistener) interface.
+Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for lobby level request. The object must implement the [LobbyRequestListener](CPP-API-Reference#lobbyrequestlistener) interface.
 
 **Parameters**
 
@@ -497,7 +497,7 @@ Registers the given listener object to the list of objects on which callbacks wi
 ```c++
   public void setNotificationListener(NotifyListener *listener);
 ```
-Registers the given listener object to the list of objects on which callbacks will be invoked when a notification is received from the server from any subscribed location (room or lobby). The object must implement the [NotifyListener](C%23-API-Reference#notifylistener) interface.
+Registers the given listener object to the list of objects on which callbacks will be invoked when a notification is received from the server from any subscribed location (room or lobby). The object must implement the [NotifyListener](CPP-API-Reference#notifylistener) interface.
 
 **Parameters**
 
@@ -511,7 +511,7 @@ Registers the given listener object to the list of objects on which callbacks wi
 ```c++
    void addConnectionRequestListener(ConnectionRequestListener *listener)
 ```
-Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for Connect and Disconnect APIs. The object must implement the [ConnectionRequestListener](C%23-API-Reference#connectionrequestlistener) interface.
+Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for Connect and Disconnect APIs. The object must implement the [ConnectionRequestListener](CPP-API-Reference#connectionrequestlistener) interface.
 
 **Parameters**
 
@@ -523,7 +523,7 @@ Registers the given listener object to the list of objects on which callbacks wi
 
 ###setUpdateRequestListener
 
-Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendUpdatePeers request. The object must implement the [UpdateRequestListener](C%23-API-Reference#updaterequestlistener) interface.
+Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendUpdatePeers request. The object must implement the [UpdateRequestListener](CPP-API-Reference#updaterequestlistener) interface.
 
 ```
     void AddUpdateRequestListener(UpdateRequestListener *listener)
@@ -540,7 +540,7 @@ Registers the given listener object to the list of objects on which callbacks wi
 
 ###setChatRequestListener
 
-Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendChat request. The object must implement the [ChatRequestListener](C%23-API-Reference#chatrequestlistener) interface.
+Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendChat request. The object must implement the [ChatRequestListener](CPP-API-Reference#chatrequestlistener) interface.
 
 ```
     public void AddChatRequestListener(ChatRequestListener *listener)
