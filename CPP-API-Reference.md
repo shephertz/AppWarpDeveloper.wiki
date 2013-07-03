@@ -570,6 +570,9 @@ Registers the given listener object to the list of objects on which callbacks wi
 
 This event is raised in response to the getAllRooms request. It is passed in the registered ZoneRequestListener's onGetAllRoomsDone request. It exposes the following properties
 
+* int result - [Result](CPP-API-Reference#warpclient-event-result-codes) status of the request.
+* std::vector<std::string> list - room id array of all the rooms.
+
 ```c++
 	struct liveresult_struct
 	{
@@ -582,6 +585,9 @@ This event is raised in response to the getAllRooms request. It is passed in the
 ###AllUsersEvent
 
 This event is raised in response to the getOnlineUsers request. It is passed in the registered ZoneRequestListener's onGetOnlineUsersDone method. It exposes the following properties
+
+* int result - [Result](C%23-API-Reference#warpclient-event-result-codes) status of the request.
+* std::vector<std::string> list - array of usernames for all the online users.
 
 ```c++
 	struct liveresult_struct
@@ -598,12 +604,17 @@ Represents an array of usernames for all the online users if the request is succ
 
 This event is raised when a chat notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onChatReceived method. It exposes the following properties
 
+* std::string message - The string message sent by the sender.
+* std::string sender - The sender of the message.
+* std::string locationId - The id of the location in which the message was sent (eg: room id)
+* bool isLocationLobby - Is the location a room or lobby.
+
 ```c++
 	struct chat_struct
 	{
 		std::string chat;
 		std::string sender;
-		int locid;
+		int locationId;
 		bool isLocationLobby;
 		int result;
 	};
@@ -614,6 +625,8 @@ This event is raised when a chat notification is received from a subscribed loca
 
 This event is raised in response to a connect request. It is passed in the registered ConnectionRequestListener's onConnectDone method. It exposes the following properties
 
+* int result - [Result](CPP-API-Reference#warpclient-event-result-codes) status of the request.
+
 ```c++
 	int result
 ```
@@ -621,6 +634,12 @@ This event is raised in response to a connect request. It is passed in the regis
 ###LiveRoomInfoEvent
 
 This event is raised in response to the getLiveRoomInfo or getLiveLobbyInfo request. It is passed in the registered RoomRequestListener's onGetLiveRoomInfoDone method and in the LobbyRequestListener's onGetLiveLobbyInfoDone method. It exposes the following properties
+
+* std::vector<std::string> users - Array of usernames who are joined in the room
+* std::string customData - Custom data associated with the room
+* std::map<std::string, std::string> properties - Properties associated with the room (empty for lobby).
+* room rm - The static information structure of the room (or lobby).
+* int result - [Result](CPP-API-Reference#warpclient-event-result-codes) status of the request.
 
 ```c++
 	struct liveroom_struct
@@ -638,6 +657,11 @@ This event is raised in response to the getLiveRoomInfo or getLiveLobbyInfo requ
 
 This event is raised in response to the getLiveUserInfo request. It is passed in the registered ZoneRequestListener's onGetLiverUserInfo request method. It exposes the following properties
 
+* int result - [Result](CPP-API-Reference#warpclient-event-result-codes) status of the request.
+* std::string locationId - The id of the location in which the user is present.
+* std::string name - The username of the user
+* std::string customData - The custom data associated with the user
+
 ```c++
 	struct liveuser_struct
 	{
@@ -652,6 +676,13 @@ This event is raised in response to the getLiveUserInfo request. It is passed in
 ###LobbyEvent
 
 This event is raised in response to requests for join/leave/subscribe/unsubscribe lobby. It is passed in the corresponding methods of the registered LobbyRequestListener. It exposes the following properties.
+
+* std::string lobbyid - The id of the lobby. This is always 0 and is reserved for future if multi-lobby support is added.
+* std::string owner - The owner of the lobby.
+* int maxUsers - The max concurrent users allowed in the lobby.
+* std::string name - The name of the lobby.
+* bool isPrimary - Is the lobby the primary one. This is always true and is reserved for future if multi-lobby support is added.
+* int result - [Result](CPP-API-Reference#warpclient-event-result-codes) status of the request.
 
 ```c++
 	struct lobby_struct
@@ -670,6 +701,12 @@ This event is raised in response to requests for join/leave/subscribe/unsubscrib
 
 This event is raised in response to requests for join/leave/subscribe/unsubscribe room. It is passed in the corresponding methods of the registered RoomRequestListener. It exposes the following properties.
 
+* std::string roomId - Unique id of a room. It is unique across all the rooms.
+* std::string owner - owner of the room (behavior and usage of this meta property is up to the developer)
+* int maxUsers - number of maximum users allowed in the room
+* std::string name - name of the room
+* int result - [Result](CPP-API-Reference#warpclient-event-result-codes) status of the request.
+
 ```c++
 	struct room_struct
 	{
@@ -686,6 +723,9 @@ This event is raised in response to requests for join/leave/subscribe/unsubscrib
 
 This event is raised when a updatePeers notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onUpdatePeersReceived method. It exposes the following properties
 
+* AppWarp::byte update[] - The byte array sent in the room.
+* int len - Lenght of the update array
+
 ```c++
 	AppWarp::byte update[]
 	int len
@@ -694,6 +734,9 @@ This event is raised when a updatePeers notification is received from a subscrib
 ###MatchedRoomEvent
 
 This event is raised in response to requests for matchmaking request(getRoomwithNUsers/getRoomWithProperties). It is passed in the corresponding methods of the registered ZoneRequestListener. It exposes the following properties.
+
+* int result - [Result](CPP-API-Reference#warpclient-event-result-codes) status of the request.
+* std::vector<room> roomData - Array RoomData objects representing each of the matched rooms.
 
 ```c++
 	struct matchedroom_struct
