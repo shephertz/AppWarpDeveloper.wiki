@@ -491,26 +491,24 @@ Set your listener object on which callbacks will be invoked when a response from
 
 This event is raised in response to the getAllRooms request. It is passed in the registered ZoneRequestListener's onGetAllRoomsDone request. It exposes the following properties
 
-```c++
-	struct liveresult_struct
+```as3
+	public class LiveResult
 	{
-		int result;
-		std::vector<std::string> list;
-	};
-	typedef liveresult_struct liveresult;
+		public var result:int;
+		public var list:Array;
+	}
 ```
 
 ###AllUsersEvent
 
 This event is raised in response to the getOnlineUsers request. It is passed in the registered ZoneRequestListener's onGetOnlineUsersDone method. It exposes the following properties
 
-```c++
-	struct liveresult_struct
+```as3
+	public class LiveResult
 	{
-		int result;
-		std::vector<std::string> list;
-	};
-	typedef liveresult_struct liveresult;
+		public var result:int;
+		public var list:Array;
+	}
 ```
 
 Represents an array of usernames for all the online users if the request is successful.
@@ -519,110 +517,103 @@ Represents an array of usernames for all the online users if the request is succ
 
 This event is raised when a chat notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onChatReceived method. It exposes the following properties
 
-```c++
-	struct chat_struct
+```as3
+	public class Chat
 	{
-		std::string chat;
-		std::string sender;
-		int locid;
-		bool isLocationLobby;
-		int result;
-	};
-	typedef chat_struct chat;
+		public var chat:String;
+		public var sender:String;
+		public var locid:int;
+		public var isLocationLobby:Boolean;
+		public var result:int;
+	}
 ```
 
 ###ConnectEvent
 
 This event is raised in response to a connect request. It is passed in the registered ConnectionRequestListener's onConnectDone method. It exposes the following properties
 
-```c++
-	int result
+```as3
+	result:int;
 ```
 
 ###LiveRoomInfoEvent
 
 This event is raised in response to the getLiveRoomInfo or getLiveLobbyInfo request. It is passed in the registered RoomRequestListener's onGetLiveRoomInfoDone method and in the LobbyRequestListener's onGetLiveLobbyInfoDone method. It exposes the following properties
 
-```c++
-	struct liveroom_struct
+```as3
+	public class LiveRoom
 	{
-		room rm;
-		std::string customData;
-		std::vector<std::string> users;
-		std::map<std::string, std::string> properties;
-		int result;
-	};
-	typedef liveroom_struct liveroom;
+		public var room:Room;
+		public var customData:String;
+		public var users:Array;
+		public var properties:Object;
+		public var result:int;
+	}
 ```
 
 ###LiveUserInfoEvent
 
 This event is raised in response to the getLiveUserInfo request. It is passed in the registered ZoneRequestListener's onGetLiverUserInfo request method. It exposes the following properties
 
-```c++
-	struct liveuser_struct
+```as3
+	public class LiveUser
 	{
-		std::string name;
-		std::string locationId;
-		std::string customData;
-		int result;
-	};
-	typedef liveuser_struct liveuser;
+		public var name:String;
+		public var locationID:String;
+		public var customData:String;
+		public var result:int;
+	}
 ```
 
 ###LobbyEvent
 
 This event is raised in response to requests for join/leave/subscribe/unsubscribe lobby. It is passed in the corresponding methods of the registered LobbyRequestListener. It exposes the following properties.
 
-```c++
-	struct lobby_struct
+```as3
+	public class Lobby
 	{
-		std::string lobbyid;
-		std::string owner;
-		int maxUsers;
-		std::string name;
-		bool isPrimary;
-		int result;
-	};
-	typedef lobby_struct lobby; 
+		public var lobbyid:String;
+		public var owner:String;
+		public var maxUsers:int;
+		public var name:String;
+		public var isPrimary:Boolean;
+		public var result:int;
+	} 
 ```
 
 ###RoomEvent
 
 This event is raised in response to requests for join/leave/subscribe/unsubscribe room. It is passed in the corresponding methods of the registered RoomRequestListener. It exposes the following properties.
 
-```c++
-	struct room_struct
+```as3
+	public class Room
 	{
-		std::string roomId;
-		std::string owner;
-		int maxUsers;
-		std::string name;
-		int result;
-	};
-	typedef room_struct room; 
+		public var roomId:String;
+		public var owner:String;
+		public var maxUsers:int;
+		public var name:String;
+		public var result:int;
+	}
 ```
 
 ###UpdateEvent
 
 This event is raised when a updatePeers notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onUpdatePeersReceived method. It exposes the following properties
 
-```c++
-	AppWarp::byte update[]
-	int len
+```as3
+	update:ByteArray;
 ```
 
 ###MatchedRoomEvent
 
 This event is raised in response to requests for matchmaking request(getRoomwithNUsers/getRoomWithProperties). It is passed in the corresponding methods of the registered ZoneRequestListener. It exposes the following properties.
 
-```c++
-	struct matchedroom_struct
+```as3
+	public class MatchedRooms
 	{
-		int result;
-		std::vector<room> roomData;
-	};
-	typedef matchedroom_struct matchedroom;
+		public var result:int;
+		public var rooms:Array;
+	}
 ```
 
 ## WarpClient Listeners
