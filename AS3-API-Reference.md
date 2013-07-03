@@ -41,8 +41,8 @@ Before going through the below API reference, it is recommended to take a quick 
 * [setConnectionRequestListener](AS3-API-Reference#setconnectionrequestlistener)
 
 ###initialize
-```c++
-   static void initialize(std::string apiKey, std::string secretKey);
+```as3
+   public static function initialize(apiKey:String, secretKey:String):void;
 ```
 Initializes the singleton instance of WarpClient with the developer credentials
 
@@ -58,8 +58,8 @@ secretKey - The secret key corresponding to the application key given when the a
 `void`
 
 ###connect
-```c++
-  void connect(std::string username);
+```as3
+  public function connect(username:String):void;
 ```
 Initiates your connection with the WARP server. The result of the operation is provided in the onConnectDone callback of the ConnectionListener.
 
@@ -72,8 +72,8 @@ Initiates your connection with the WARP server. The result of the operation is p
 `void`
 
 ###disconnect
-```c++
-    void disconnect();
+```as3
+    public function disconnect():void;
 ```
 Disconnects the connection with the WARP server. The result for this request will be provided in the onDisconnectDone callback of the ConnectionListener
 
@@ -84,8 +84,8 @@ Disconnects the connection with the WARP server. The result for this request wil
 `void`
 
 ###joinLobby
-```c++
-   void joinLobby();
+```as3
+   public function joinLobby():void;
 ```
 Sends a join lobby request to the server. Result of the request is provided in the onJoinLobbyDone callback of the LobbyListener
 
@@ -96,8 +96,8 @@ Sends a join lobby request to the server. Result of the request is provided in t
 `void`
 
 ###leaveLobby
-```c++
-    void leaveLobby();
+```as3
+    public function leaveLobby():void;
 ```
 Sends a leave lobby request to the server. Result of the request is provided in the onLeaveLobbyDone callback of the LobbyListener
 
@@ -108,8 +108,8 @@ Sends a leave lobby request to the server. Result of the request is provided in 
 `void`
 
 ###subscribeLobby
-```c++
-    void subscribeLobby();
+```as3
+    public function subscribeLobby():void;
 ```
 Sends a subscribe lobby request to the server. Result of the request is provided in the onSubscribeLobbyDone callback of the LobbyListener
 
@@ -120,8 +120,8 @@ Sends a subscribe lobby request to the server. Result of the request is provided
 `void`
 
 ###unsubscribeLobby
-```c++
-    void unsubscribeLobby();
+```as3
+    public function unsubscribeLobby():void;
 ```
 Sends a unsubscribe lobby request to the server. Result of the request is provided in the onUnsubscribeLobbyDone callback of the LobbyListener
 
@@ -132,8 +132,8 @@ Sends a unsubscribe lobby request to the server. Result of the request is provid
 `void`
 
 ###joinRoom
-```c++
-    void joinRoom(std::string roomId);
+```as3
+    public function joinRoom(roomId:String):void;
 ```
 Sends a join room request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
 
@@ -146,8 +146,8 @@ Sends a join room request to the server. Result of the request is provided in th
 `void`
 
 ###joinRoomWithNUser
-```c++
-    void joinRoomWithNUser(int userCount);
+```as3
+    public function joinRoomWithNUser(userCount:int):void;
 ```
 Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
 
@@ -160,8 +160,8 @@ Sends a join room match making request to the server. Result of the request is p
 `void`
 
 ###joinRoomWithProperties
-```c++
-    void joinRoomWithProperties(std::map<std::string,std::string> tableProperties);
+```as3
+    public function joinRoomWithProperties(tableProperties:Object):void;
 ```
 Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
 
@@ -174,8 +174,8 @@ Sends a join room match making request to the server. Result of the request is p
 `void`
 
 ###leaveRoom
-```c++
-    void leaveRoom(std::string roomId);
+```as3
+    public function leaveRoom(roomId:String):void;
 ```
 Sends a leave room request to the server. Result of the request is provided in the onLeaveRoomDone callback of the RoomListener
 
@@ -188,8 +188,8 @@ Sends a leave room request to the server. Result of the request is provided in t
 `void`
 
 ###createRoom
-```c++
-    void createRoom(std::string name, std::string owner, int maxUsers, std::map<std::string,std::string> tableProperties);
+```as3
+    public function createRoom(name:String, owner:String, maxUsers:int, tableProperties:Object):void;
 ```
 Sends a create room request to the server with the given parameters. Result of the request is provided in the onCreateRoomDone callback of the ZoneListener.
 
@@ -207,8 +207,8 @@ tableProperties - properties of room for matchmaking (pass null if not required)
 `void`
 
 ###deleteRoom
-```c++
-    void deleteRoom(std::tring roomId);
+```as3
+    public function deleteRoom(roomId:String):void;
 ```
 Sends a delete room request to the server. Result of the request is provided in the onDeleteRoomDone callback of the ZoneListener.
 
@@ -221,8 +221,8 @@ Sends a delete room request to the server. Result of the request is provided in 
 `void`
 
 ###subscribeRoom
-```c++
-    void subscribeRoom(std::string roomId);
+```as3
+    public function subscribeRoom(roomId:String):void;
 ```
 Sends a subscribe room request to the server. Result of the request is provided in the onSubscribeRoomDone callback of the RoomListener.
 
@@ -235,8 +235,8 @@ Sends a subscribe room request to the server. Result of the request is provided 
 'void'
 
 ###unsubscribeRoom
-```c++
-    void unsubscribeRoom(std::string roomId);
+```as3
+    public function unsubscribeRoom(roomId:String):void;
 ```
 Sends a unsubscribe room request to the server. Result of the request is provided in the onUnsubscribeRoomDone callback of the RoomListener.
 
@@ -249,8 +249,8 @@ Sends a unsubscribe room request to the server. Result of the request is provide
 `void`
 
 ###sendChat
-```c++
-    void sendChat(std::string message);
+```as3
+    public function sendChat(message:String):void;
 ```
 Sends a chat message to room in which the user is currently joined. Result of the request is provided in the onSendChatDone callback of the ChatListener
 
@@ -263,8 +263,8 @@ Sends a chat message to room in which the user is currently joined. Result of th
 `void`
 
 ###sendupdatePeers
-```c++
-    void sendUpdatePeers(byte* update, int updateLength);
+```as3
+    public function sendUpdatePeers(update:ByteArray):void;
 ```
 Sends a custom update message to room in which the user is currently joined. Result of the request is provided in the onSendUpdateDone callback of the UpdateListener.
 
@@ -277,8 +277,8 @@ Sends a custom update message to room in which the user is currently joined. Res
 `void`
 
 ###getLiveRoomInfo
-```c++
-    void getLiveRoomInfo(std::string roomId);
+```as3
+    public function getLiveRoomInfo(roomId:String):void;
 ```
 Retrieves live information of the room from the server. Result is provided in the onGetLiveRoomInfo callback of the RoomListener.
 
@@ -291,8 +291,8 @@ Retrieves live information of the room from the server. Result is provided in th
 `void`
 
 ###getLiveUserInfo
-```c++
-    void getLiveUserInfo(std::string username);
+```as3
+    public function getLiveUserInfo(username:String):void;
 ```
 Retrieves live information of the user from the server. Result is provided in the onGetLiveUserInfo callback of the ZoneListener.
 
@@ -305,8 +305,8 @@ Retrieves live information of the user from the server. Result is provided in th
 `void`
 
 ###getLiveLobbyInfo
-```c++
-    void getLiveLobbyInfo();
+```as3
+    public function getLiveLobbyInfo():void;
 ```
 Retrieves live information of the lobby from the server. Result is provided in the onGetLiveLobbyInfo callback of the LobbyListener.
 
@@ -317,8 +317,8 @@ Retrieves live information of the lobby from the server. Result is provided in t
 `void`
 
 ###setCustomUserData
-```c++
-    void setCustomUserData(std::string userName, std::string customData);
+```as3
+    public function setCustomUserData(userName:String, customData:String):void;
 ```
 Updates the custom data associated with the given user on the server. Result is provided in the onSetCustomUserDataDone callback of the ZoneListener.
 
@@ -334,8 +334,8 @@ customData - custom data that will be set for the user
 `void`
 
 ###updateRoomProperties
-```c++
-   void updateRoomProperties(std::string roomID, std::map<std::string,std::string> tableProperties, std::vector<std::string> removeArray);
+```as3
+   public function updateRoomProperties(roomID:String, tableProperties:Object, removeArray:Array);
 ```
 Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the RoomListener.
 
@@ -352,8 +352,8 @@ removeArray - properties that will be removed for the room
 `void`
 
 ###getOnlineUsers
-```c++
-    void getOnlineUsers();
+```as3
+    public function getOnlineUsers():void;
 ```
 Retrieves usernames of all the users connected to the server. Result is provided in the onGetOnlineUsers callback of the ZoneListener.
 
@@ -364,8 +364,8 @@ Retrieves usernames of all the users connected to the server. Result is provided
 `void`
 
 ###getAllRooms
-```c++
-    void getAllRooms();
+```as3
+    public function getAllRooms():void;
 ```
 Retrieves room ids of all the live rooms on the server. Result is provided in the onGetAllRoomsDone callback of the ZoneListener.
 
@@ -376,8 +376,8 @@ Retrieves room ids of all the live rooms on the server. Result is provided in th
 `void`
 
 ###getRoomWithNUser
-```c++
-    void getRoomWithNUser(int userCount);
+```as3
+    public function getRoomWithNUser(userCount:int):void;
 ```
 Retrieves information of the room that contain n user in it from the server. Result is
 provided in the onGetMatchedRoomsDone callback of the ZoneListener.
@@ -391,8 +391,8 @@ provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 `void`
 
 ###getRoomWithProperties
-```c++
-    void getRoomWithProperties(std::map<std::string,std::string> properties);
+```as3
+    public function getRoomWithProperties(properties:Object):void;
 ```
 Retrieves information of the room that contain specific properties from the server. Result is
 provided in the onGetMatchedRoomsDone callback of the ZoneListener.
@@ -406,8 +406,8 @@ provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 `void`
 
 ###setZoneRequestListener
-```c++
-  void setZoneRequestListener(ZoneRequestListener *listener);
+```as3
+  public function setZoneRequestListener(listener:ZoneRequestListener):void;
 ```
 Set your listener object on which callbacks will be invoked when a response from the server is received for Zone level requests like create/deleteRoom, User requests etc.
 
@@ -420,8 +420,8 @@ Set your listener object on which callbacks will be invoked when a response from
 `void`
 
 ###setRoomRequestListener
-```c++
-   void setRoomRequestListener(RoomRequestListener *listener);
+```as3
+   public function setRoomRequestListener(listener:RoomRequestListener):void;
 ```
 Set your listener object on which callbacks will be invoked when a response from the server is received for Room requests like join/leaveRoom, subscribe/unsubscribeRoom and getLiveRoomInfo
 
@@ -434,8 +434,8 @@ Set your listener object on which callbacks will be invoked when a response from
 `void`
 
 ###setLobbyRequestListener
-```c++
-void setLobbyRequestListener(LobbyRequestListener *listener);
+```as3
+	public function setLobbyRequestListener(listener:LobbyRequestListener):void;
 ```
 Set your listener object on which callbacks will be invoked when a response from the server is received for Lobby requests like join/leaveLobby, subscribe/unsubscribeLobby and getLiveLobbyInfo
 
@@ -448,8 +448,8 @@ Set your listener object on which callbacks will be invoked when a response from
 `void`
 
 ###setNotificationListener
-```c++
-  public void setNotificationListener(NotifyListener *listener);
+```as3
+  public function setNotificationListener(listener:NotificationListener):void;
 ```
 add your listener object on which callbacks will be invoked when a notification is received from the server for any resource that has been subscribed to.
 
@@ -462,8 +462,8 @@ add your listener object on which callbacks will be invoked when a notification 
 `void`
 
 ###setConnectionRequestListener
-```c++
-   void addConnectionRequestListener(ConnectionRequestListener *listener)
+```as3
+   public function addConnectionRequestListener(listener:ConnectionRequestListener):void;
 ```
 Set your listener object on which callbacks will be invoked when a response from the server is received for connect, joinZone and disconnect APIs.
 
