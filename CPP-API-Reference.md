@@ -570,8 +570,8 @@ Registers the given listener object to the list of objects on which callbacks wi
 
 This event is raised in response to the getAllRooms request. It is passed in the registered ZoneRequestListener's onGetAllRoomsDone request. It exposes the following properties
 
-``int result`` - [Result](CPP-API-Reference#warpclient-event-result-codes) status of the request.
-``std::vector<std::string> list`` - room id array of all the rooms.
+* ``int result`` - [Result](CPP-API-Reference#warpclient-event-result-codes) status of the request.
+* ``std::vector<std::string> list`` - room id array of all the rooms.
 
 ```c++
 	struct liveresult_struct
@@ -586,8 +586,8 @@ This event is raised in response to the getAllRooms request. It is passed in the
 
 This event is raised in response to the getOnlineUsers request. It is passed in the registered ZoneRequestListener's onGetOnlineUsersDone method. It exposes the following properties
 
-``int result`` - [Result](C%23-API-Reference#warpclient-event-result-codes) status of the request.
-``std::vector<std::string> list`` - array of usernames for all the online users.
+* ``int result`` - [Result](C%23-API-Reference#warpclient-event-result-codes) status of the request.
+* ``std::vector<std::string> list`` - array of usernames for all the online users.
 
 ```c++
 	struct liveresult_struct
