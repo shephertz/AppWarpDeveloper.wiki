@@ -9,6 +9,7 @@ You can now build cross-platform iOS and Android games and apps on top of the Mo
 *  <a href="http://blogs.shephertz.com/2013/02/15/build-cross-platform-realtime-games-and-apps-using-mono/" target="_blank">Introduction Blog Post</a>
 *  [Registering and getting your Application keys](Using-AppHQ)
 *  [Basic Concepts](Basic-Concepts)
+*  [**AppWarp together with App42 Cloud**](Together-with-App42-Cloud)
 *  [Using AppWarp C# SDK](C%23-Getting-Started)
 *  [AppWarp C# API Reference](C%23-API-Reference)
 *  [Download AppWarp Mono DLLs](https://github.com/shephertz/AppWarpMono/)
