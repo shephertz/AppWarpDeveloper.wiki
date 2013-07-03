@@ -66,9 +66,6 @@ Gets the Singleton instance of WarpClient
 
 **Parameters**
 
-```
-```
-
 **Returns**
 
 `void`
