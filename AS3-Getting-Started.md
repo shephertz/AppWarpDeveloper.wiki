@@ -1,6 +1,6 @@
-[**How to get your API and Secret Key**](Using-AppHQ)
+[How to get your API and Secret Key](Using-AppHQ)
 
-[**Read AppWarp Concepts**](Basic-Concepts)
+[Read AppWarp Concepts](Basic-Concepts)
 
 **WarpClient** provides an interface for applications to interact with the cloud services. It allows client side applications to connect, subscribe and manage server side rooms, lobbies and users. The APIs are developed to be used asynchronously, which means you simply add the corresponding request listeners to the WarpClient instance to receive responses and updates. This page describes to how to set up your connection with the cloud server and introduces API usage. 
 
@@ -86,4 +86,5 @@ public function setNotificationListener(listener:NotificationListener):void;
 Appwarp also allows you to set custom data for users and rooms through the methods setCustomUserData() and setCustomRoomData(). To retrieve the custom data and other information WarpClient comprises getLiveUserInfo() and getLiveRoomInfo() methods.
 
 [Complete Demo Game Walkthrough](Smiley-Shooter-Walkthrough)
+
 [Back to Developer Home](http://shephertz.github.io/AppWarpDeveloper/)
