@@ -12,6 +12,7 @@ Cocos2D is a popular open source framework for building iPhone games. Its quite 
 *  [Complete Sample Walkthrough](https://github.com/shephertz/Cocos2DSamples)
 *  [Matchmaking in AppWarp](Match-Making-Basic-concept)
 
+***
 
 ![App42 Cloud Box](https://dl.dropboxusercontent.com/u/61084350/App42CloudBox.png)
 
