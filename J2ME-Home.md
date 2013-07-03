@@ -4,7 +4,7 @@ Using [AppWarp](http://appwarp.shephertz.com), developers can now add realtime c
 
 *  [Registering and getting your Application keys](Using-AppHQ)
 *  [Basic Concepts](Basic-Concepts)
-*  [**AppWarp together with App42 Cloud**](Together-with-App42-Cloud)
+*  [**Adding leaderboard and other backend services**](Together-with-App42-Cloud)
 *  [Using J2ME SDK](Java-Getting-Started)
 *  [J2ME API Reference](Java-API-Reference)
 *  [Download SDK](https://github.com/shephertz/AppWarp_JME_SDK_JAR/)
