@@ -4,6 +4,7 @@ Using [AppWarp](http://appwarp.shephertz.com), developers can now add realtime c
 
 *  [Introduction Blog Post](http://blogs.shephertz.com/2012/09/04/introduction-to-appwarp-a-realtime-multiplayer-gaming-network-engine/)
 *  [Registering and getting your Application keys](Using-AppHQ)
+*  [**AppWarp together with App42 Cloud**](Together-with-App42-Cloud)
 *  [Basic Concepts](Basic-Concepts)
 *  [Using iOS SDK](Objective-C-Getting-Started)
 *  [iOS API Reference](Objective-C-API-Reference)
