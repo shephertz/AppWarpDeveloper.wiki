@@ -2,7 +2,9 @@ This wiki guides you through the code for Smiley Shooter demo game.
 
 ![AppWarp Flash](https://dl.dropboxusercontent.com/u/61084350/SmileyShooter.png)
 
-The demo itself is quite simple. The user first needs to click on the "Start Game" bar at the top. Once the status bar changes to "Started!", users can use the arrow keys to move up and down and click to shoot ball towards their opponent. Since its a 2 player game, another user will also do the same steps and voila! they can fight against each other. You can also watch the game video here.
+The demo itself is quite simple. The user first needs to click on the "Start Game" bar at the top. Once the status bar changes to "Started!", users can use the arrow keys to move up and down and click to shoot ball towards their opponent. Since its a 2 player game, another user will also do the same steps and voila! they can fight against each other and see each other move in real-time. 
+
+[You can also watch the game video here]()
 
 
 Now lets understand how the game code works by examining the key code snippets. Entire source code is available and can be downloaded or viewed from our [git repo](https://github.com/shephertz/AppWarpAS3Library). 
@@ -109,4 +111,5 @@ public function onChatReceived(event:Chat):void
 ```
 
 That's it! We saw how you can simply integrate the AppWarp library and add real-time communication to your game.
+
 [Back to ActionScript Home](https://github.com/shephertz/AppWarpDeveloper/wiki/AS3-Home)
