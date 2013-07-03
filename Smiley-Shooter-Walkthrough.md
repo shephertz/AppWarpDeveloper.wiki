@@ -6,7 +6,9 @@ The demo itself is quite simple. The user first needs to click on the "Start Gam
 
 
 
-Now lets understand how the game code works by examining the key code snippets. First we specify the AppWarp concepts that will be used.
+Now lets understand how the game code works by examining the key code snippets. Entire source code is available and can be downloaded or viewed from our git repo. 
+
+First we specify the AppWarp constants that will be used in SpriteMoveDemo.as file
 
 ```
 public var roomID:String = "Your Room Id";
@@ -14,7 +16,7 @@ private var apiKey:String = "Your API Key"
 private var secretKey:String = "Your Secret Key";
 ```
 
-You get your values by registering and creating an AppWarp type of application from AppHq (Shephertz developer dashboard). [This wiki page]() contains a step-by-step guide on how to do this. How you get these. Once you've got these values, replace as indicated.
+You get your values by registering and creating an AppWarp type of application from [AppHq](https://apphq.shephertz.com/register/app42Login?appwarp=true) (Shephertz developer dashboard). [This wiki page](Using-AppHq) contains a step-by-step guide on how to register, creating the app and a game room. Once you've got these values, replace as indicated.
 
 Next we simply add the required UI elements (local player, remote player etc.). For the real-time communication to happen, you need to use AppWarp swc file which can be downloaded from here. Add this swc to your project. Next you need to initialize the WarpClient singleton and set up your listeners through which you will get events.
 
@@ -31,6 +33,22 @@ The listener is defined in AppWarpListener.as file and implements the event inte
 public class AppWarpListener implements ConnectionRequestListener, RoomRequestListener, NotificationListener
 ```
 
+Now we are ready to connect to AppWarp cloud and start our game. Now each user that is concurrently connected to your game must have a unique username. In this demo we will simply use a random number for this and connect. You can use other solutions such as a facebook id, email address etc. to guarantee uniqueness depending on your game.
+
+```
+localUsername = Math.random().toString();
+```
+
+```
+private function connect_click(e:MouseEvent):void
+{
+    if(WarpClient.getInstance().getConnectionState() == ConnectionState.disconnected)
+    {
+        WarpClient.getInstance().connect(localUsername);
+        connectbtn.text = "Connecting..";
+    }
+}
+```
 The game starts once the user has successfully joined the game room. Now the user can move up/down as well as click to shoot in the opponents direction. We handle the keyboard event as follows
 
 ```
