@@ -626,198 +626,197 @@ This event is raised in response to requests for matchmaking request(getRoomwith
 * [NotifyListener](AS3-API-Reference#notifylistener)
 
 ###ConnectionRequestListener
-```c++
+```as3
     /**
      * Invoked in response to a connect request.
      * @param event
      */
-    public void onConnectDone(int event);
+    public function onConnectDone(event:int):void;
 
     /**
      * Invoked in response to a disconnect request.
      * @param event
      */
-    public void onDisconnectDone(int event);
+    public function onDisconnectDone(event:int):void;
 
 ```
 
 ###RoomRequestListener
-```c++
+```as3
     /**
      * Invoked in response to a subscribeRoom request.
      * @param event
      */
-    public void onSubscribeRoomDone(AppWarp::room event);
+    public function onSubscribeRoomDone(event:Room):void;
     /**
      * Invoked in response to a UnSubscribeRoom request.
      * @param event
      */
-    public void onUnSubscribeRoomDone(AppWarp::room event);
+    public function onUnSubscribeRoomDone(event:Room):void;
     /**
      * Invoked in response to a joinRoom request.
      * @param event
      */
-    public void onJoinRoomDone(AppWarp::room event);
+    public function onJoinRoomDone(event:Room):void;
     /**
      * Invoked in response to a leaveRoom request.
      * @param event
      */
-    public void onLeaveRoomDone(AppWarp::room event);
+    public function onLeaveRoomDone(event:Room):void;
     /**
      * Invoked in response to a getLiveRoomInfo request.
      * @param event
      */
-    public void onGetLiveRoomInfoDone(AppWarp::liveroom event);
+    public function onGetLiveRoomInfoDone(event:LiveRoom):void;
     /**
      * Invoked in response to a setCustomRoomData request.
      * @param event
      */
-    public void onSetCustomRoomDataDone(AppWarp::liveroom event);
-    /* TODO Added by saurav for match making
+    public function onSetCustomRoomDataDone(event:LiveRoom):void;
+    /**
      * Invoked in response to add property to any room
      */
-    public void onUpdatePropertyDone(AppWarp::liveroom event);
+    public function onUpdatePropertyDone(event:LiveRoom):void;
 ```
 
 ###ZoneRequestListener
-```c++
+```as3
     /**
      * Invoked in response to a deleteRoom request.
      * @param event
      */
-    public void onDeleteRoomDone(AppWarp::room event);
+    public function onDeleteRoomDone(event:Room):void;
     /**
      * Invoked in response to a getAllRooms request.
      * @param event
      */
-    public void onGetAllRoomsDone(AppWarp::liveresult event);
+    public function onGetAllRoomsDone(event:LiveRoom):void;
     /**
      * Invoked in response to a createRoom request.
      * @param event
      */
-    public void onCreateRoomDone(AppWarp::room event);
+    public function onCreateRoomDone(event:Room):void;
     /**
      * Invoked in response to a getOnlineUsers request.
      * @param event
      */
-    public void onGetOnlineUsersDone(AppWarp::liveresult event);
+    public function onGetOnlineUsersDone(event:LiveResult):void;
     /**
      * Invoked in response to a getLiveUserInfo request.
      * @param event
      */
-    public void onGetLiveUserInfoDone(AppWarp::liveuser event);
+    public function onGetLiveUserInfoDone(event:LiveUser):void;
     /**
      * Invoked in response to a setCustomRoomData request.
      * @param event
      */
-    public void onSetCustomUserDataDone(AppWarp::liveuser event);
+    public function onSetCustomUserDataDone(event:LiveUser):void;
     
      /**
      * Invoked in response to a getMatchMaking Rooms request.
      * @param event
      */
-    public void onGetMatchedRoomsDone(AppWarp::matchedroom event);
+    public function onGetMatchedRoomsDone(event:MatchedRoom):void;
 ```
 
 ###LobbyRequestListener
-```c++
+```as3
     /**
      * Invoked in response to a joinLobby request.
      * @param event
      */
-    public void onJoinLobbyDone(AppWarp::lobby event);
+    public function onJoinLobbyDone(event:Lobby):void;
     /**
      * Invoked in response to a leaveLobby request.
      * @param event
      */
-    public void onLeaveLobbyDone(AppWarp::lobby event);
+    public function onLeaveLobbyDone(event:Lobby):void;
     /**
      * Invoked in response to a subscribeLobby request.
      * @param event
      */
-    public void onSubscribeLobbyDone(AppWarp::lobby event);
+    public function onSubscribeLobbyDone(event:Lobby):void;
     /**
      * Invoked in response to a UnSubscribeLobby request.
      * @param event
      */
-    public void onUnSubscribeLobbyDone(AppWarp::lobby event);
+    public function onUnSubscribeLobbyDone(event:Lobby):void;
     /**
      * Invoked in response to a getLiveLobbyInfo request.
      * @param event
      */
-    public void onGetLiveLobbyInfoDone(AppWarp::livelobby event);
+    public function onGetLiveLobbyInfoDone(event:LiveLobby):void;
 ```
 
 ###UpdateRequestListener
-```c++
+```as3
     /**
      * Result of SendUpdatePeers request. The result value maps to a WarpResponseResultCode
      * @param result
      */
-    public void onSendUpdateDone(int result);
+    public function onSendUpdateDone(result:int):void;
 ```
 
 ###ChatRequestListener
-```c++
+```as3
     /**
      * Result of SendChat request. The result value maps to a WarpResponseResultCode
      * @param result
      */
-    public void onSendChatDone(int result);
+    public function onSendChatDone(result:int):void;
 ```
 
 ###NotifyListener
-```c++
+```as3
     /**
      * Invoked when a room is created. Lobby subscribers will receive this.
      * @param event
      */
-    public void onRoomCreated(AppWarp::room event);
+    public function onRoomCreated(event:Room):void;
     /**
      * Invoked when a room is deleted. Lobby subscribers will receive this.
      * @param event
      */
-    public void onRoomDestroyed(AppWarp::room event);
+    public function onRoomDestroyed(event:Room):void;
     /**
      * Invoked when a user leaves a room. Lobby and the concerned room subscribers 
      * will receive this.
      * @param event
      * @param username
      */
-    public void onUserLeftRoom(AppWarp::room event, std::string username);
+    public function onUserLeftRoom(event:Room, username:String):void;
     /**
      * Invoked when a user joins a room. Lobby and the concerned room subscribers 
      * will receive this.
      * @param event
      * @param username
      */
-    public void onUserJoinedRoom(AppWarp::room event, std::string username);
+    public function onUserJoinedRoom(event:Room, username:String):void;
 
     /**
      * Invoked when a user leaves a lobby. Lobby subscribers will receive this.
      * @param event
      * @param username
      */
-    public void onUserLeftLobby(AppWarp::lobby event, std::string username);
+    public function onUserLeftLobby(event:Lobby, username:String):void;
     /**
      * Invoked when a user joins a lobby. Lobby subscribers will receive this.
      * @param event
      * @param username
      */
-    public void onUserJoinedLobby(AppWarp::lobby event, std::string username);    
+    public function onUserJoinedLobby(event:Lobby, username:String):void;    
     
     /**
      * Invoked when a joined user sends a chat. Rooms subscribers will receive this.
      * @param event
      */
-    public void onChatReceived(AppWarp::chat event);
+    public function onChatReceived(event:Chat):void;
     /**
      * Invoked when a joined user sends a updatePeers request. Rooms subscribers 
      * will receive this.
      * @param update
-	 * @param len
      */
-    public void onUpdatePeersReceived(AppWarp::byte update[], int len);
+    public function onUpdatePeersReceived(update:ByteArray):void;
     /**
      * Invoked when a user change room property. Lobby and the concerned room subscribers 
      * will receive this.
@@ -825,20 +824,20 @@ This event is raised in response to requests for matchmaking request(getRoomwith
      * @param username
 	 * @param properties
      */
-    public void onUserChangeRoomProperty(AppWarp::room event, std::string username,std::map<std::string, std::string> properties);
+    public function onUserChangeRoomProperty(event:Room, username:String,properties:Object):void;
 ```
 
 ## WarpClient Event Result Codes
-```c++
-    AppWarp::ResultCode::success = 0;
-    AppWarp::ResultCode::auth_error = 1;
-    AppWarp::ResultCode::resource_not_found = 2;
-    AppWarp::ResultCode::resource_moved = 3;
-    AppWarp::ResultCode::bad_request = 4;
-    AppWarp::ResultCode::connection_error = 5;
-    AppWarp::ResultCode::unknown_error = 6;
-    AppWarp::ResultCode::size_error = 7;
-    AppWarp::ResultCode::api_not_found = 8;	
+```as3
+    public static const success:int = 0;
+	public static const auth_error:int = 1;
+	public static const resource_not_found:int = 2;
+	public static const resource_moved:int = 3;
+	public static const bad_request:int = 4;	
+	public static const connection_error:int = 5;	
+	public static const unknown_error:int = 6;
+	public static const size_error:int = 7;
+	public static const api_not_found:int = 8;
 ```
 
 **SUCCESS**
