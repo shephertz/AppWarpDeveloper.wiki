@@ -5,8 +5,7 @@ This wiki guides you through the code for Smiley Shooter demo game.
 The demo itself is quite simple. The user first needs to click on the "Start Game" bar at the top. Once the status bar changes to "Started!", users can use the arrow keys to move up and down and click to shoot ball towards their opponent. Since its a 2 player game, another user will also do the same steps and voila! they can fight against each other. You can also watch the game video here.
 
 
-
-Now lets understand how the game code works by examining the key code snippets. Entire source code is available and can be downloaded or viewed from our git repo. 
+Now lets understand how the game code works by examining the key code snippets. Entire source code is available and can be downloaded or viewed from our [git repo](https://github.com/shephertz/AppWarpAS3Library). 
 
 First we specify the AppWarp constants that will be used in SpriteMoveDemo.as file
 
@@ -18,7 +17,7 @@ private var secretKey:String = "Your Secret Key";
 
 You get your values by registering and creating an AppWarp type of application from [AppHq](https://apphq.shephertz.com/register/app42Login?appwarp=true) (Shephertz developer dashboard). [This wiki page](Using-AppHq) contains a step-by-step guide on how to register, creating the app and a game room. Once you've got these values, replace as indicated.
 
-Next we simply add the required UI elements (local player, remote player etc.). For the real-time communication to happen, you need to use AppWarp swc file which can be downloaded from here. Add this swc to your project. Next you need to initialize the WarpClient singleton and set up your listeners through which you will get events.
+Next we simply add the required UI elements (local player, remote player etc.). For the real-time communication to happen, you need to use AppWarp swc library file. The latest version can be download from our [Git Repo here](https://github.com/shephertz/AppWarpAS3Library). Add this swc to your project. Next you need to initialize the WarpClient singleton and set up your listeners through which you will get events.
 
 ```
 WarpClient.initialize(apiKey, secretKey);    
@@ -110,3 +109,4 @@ public function onChatReceived(event:Chat):void
 ```
 
 That's it! We saw how you can simply integrate the AppWarp library and add real-time communication to your game.
+[Back to ActionScript Home](https://github.com/shephertz/AppWarpDeveloper/wiki/AS3-Home)
