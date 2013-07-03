@@ -9,6 +9,7 @@ Before going through the below API reference, it is recommended to take a quick 
 
 ## WarpClient APIs
 * [initialize](AS3-API-Reference#initialize)
+* [getInstance](AS3-API-Reference#getInstance)
 * [connect](AS3-API-Reference#connect)
 * [disconnect](AS3-API-Reference#disconnect)
 * [joinLobby](AS3-API-Reference#joinlobby)
@@ -51,6 +52,21 @@ Initializes the singleton instance of WarpClient with the developer credentials
 ```
 apiKey - The Application key given when the application was created.
 secretKey - The secret key corresponding to the application key given when the application was created.
+```
+
+**Returns**
+
+`void`
+
+###getInstance
+```as3
+   public static function getInstance():WarpClient
+```
+Gets the Singleton instance of WarpClient
+
+**Parameters**
+
+```
 ```
 
 **Returns**
