@@ -30,6 +30,7 @@ Before going through the below API reference, it is recommended to take a quick 
 * [getLiveUserInfo](AS3-API-Reference#getliveuserinfo)
 * [getLiveLobbyInfo](AS3-API-Reference#getlivelobbyinfo)
 * [setCustomUserData](AS3-API-Reference#setcustomuserdata)
+* [setCustomRoomData](AS3-API-Reference#setcustomroomdata)
 * [updateRoomProperties](AS3-API-Reference#updateroomproperties)
 * [getOnlineUsers](AS3-API-Reference#getonlineusers)
 * [getAllRooms](AS3-API-Reference#getallrooms)
@@ -40,12 +41,14 @@ Before going through the below API reference, it is recommended to take a quick 
 * [setLobbyRequestListener](AS3-API-Reference#setlobbyrequestlistener)
 * [setNotificationListener](AS3-API-Reference#setnotificationlistener)
 * [setConnectionRequestListener](AS3-API-Reference#setconnectionrequestlistener)
+* [setUpdateRequestListener](AS3-API-Reference#setupdaterequestlistener)
+* [setChatRequestListener](AS3-API-Reference#setchatrequestlistener)
 
 ###initialize
 ```as3
    public static function initialize(apiKey:String, secretKey:String):void;
 ```
-Initializes the singleton instance of WarpClient with the developer credentials
+Initializes the singleton instance of WarpClient with the developer credentials. This has to be called only once during the lifetime of the application. It is required before you can call any other API.
 
 **Parameters**
 
@@ -74,7 +77,7 @@ Gets the Singleton instance of WarpClient
 ```as3
   public function connect(username:String):void;
 ```
-Initiates your connection with the WARP server. The result of the operation is provided in the onConnectDone callback of the ConnectionListener.
+Sets up your connection with the AppWarp cloud server. The username passed in this method must be unique across all other concurrently connected users. If two users with the same name try to connect at the same time, then the last one will win and the older one will get disconnected. The result of the operation is provided in the onConnectDone callback of the [ConnectionRequestListener](AS3-API-Reference#connectionrequestlistener).
 
 **Parameters**
 
@@ -88,7 +91,7 @@ Initiates your connection with the WARP server. The result of the operation is p
 ```as3
     public function disconnect():void;
 ```
-Disconnects the connection with the WARP server. The result for this request will be provided in the onDisconnectDone callback of the ConnectionListener
+Disconnects the connection with the AppWarp server. The result for this request will be provided in the onDisConnectDone callback of the [ConnectionRequestListener](AS3-API-Reference#connectionrequestlistener).
 
 **Parameters**
 
@@ -100,7 +103,7 @@ Disconnects the connection with the WARP server. The result for this request wil
 ```as3
    public function joinLobby():void;
 ```
-Sends a join lobby request to the server. Result of the request is provided in the onJoinLobbyDone callback of the LobbyListener
+Sends a join lobby request to the server. Result of the request is provided in the onJoinLobbyDone callback of the registered [LobbyRequestListener](AS3-API-Reference#lobbyrequestlistener) objects.
 
 **Parameters**
 
@@ -112,7 +115,7 @@ Sends a join lobby request to the server. Result of the request is provided in t
 ```as3
     public function leaveLobby():void;
 ```
-Sends a leave lobby request to the server. Result of the request is provided in the onLeaveLobbyDone callback of the LobbyListener
+Sends a leave lobby request to the server. Result of the request is provided in the onLeaveLobbyDone callback of the registered [LobbyRequestListener](AS3-API-Reference#lobbyrequestlistener) objects.
 
 **Parameters**
 
@@ -124,7 +127,7 @@ Sends a leave lobby request to the server. Result of the request is provided in 
 ```as3
     public function subscribeLobby():void;
 ```
-Sends a subscribe lobby request to the server. Result of the request is provided in the onSubscribeLobbyDone callback of the LobbyListener
+Sends a subscribe lobby request to the server. Result of the request is provided in the onSubscribeLobbyDone callback of the registered [LobbyRequestListener](AS3-API-Reference#lobbyrequestlistener) objects. Users which have subscribed to the lobby receive chat events from other users in the lobby as well as join/leave notifications about all players to and fro the lobby and all the rooms. In addition, lobby subscribers get notifications when a new room is created or deleted. All these notification events are given in the registered [NotifyListener](AS3-API-Reference#notifylistener) objects.
 
 **Parameters**
 
@@ -136,7 +139,7 @@ Sends a subscribe lobby request to the server. Result of the request is provided
 ```as3
     public function unsubscribeLobby():void;
 ```
-Sends a unsubscribe lobby request to the server. Result of the request is provided in the onUnsubscribeLobbyDone callback of the LobbyListener
+Sends a unsubscribe lobby request to the server. Result of the request is provided in the onUnsubscribeLobbyDone callback of the [LobbyRequestListener](AS3-API-Reference#lobbyrequestlistener).
 
 **Parameters**
 
@@ -148,7 +151,7 @@ Sends a unsubscribe lobby request to the server. Result of the request is provid
 ```as3
     public function joinRoom(roomId:String):void;
 ```
-Sends a join room request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
+Sends a join room request to the server. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](AS3-API-Reference#roomrequestlistener) objects. A user can only be joined in one location (room or lobby) at a time. If a user joins a room, it will automatically be removed from its current location.
 
 **Parameters**
 
@@ -162,7 +165,7 @@ Sends a join room request to the server. Result of the request is provided in th
 ```as3
     public function joinRoomWithNUser(userCount:int):void;
 ```
-Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
+Sends a join room request to the server with the condition that the room must have at least the given number of users. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](AS3-API-Reference#roomrequestlistener). This is useful is supporting quick play modes.  
 
 **Parameters**
 
@@ -176,7 +179,7 @@ Sends a join room match making request to the server. Result of the request is p
 ```as3
     public function joinRoomWithProperties(tableProperties:Object):void;
 ```
-Sends a join room match making request to the server. Result of the request is provided in the onJoinRoomDone callback of the RoomListener
+Sends a join room request to the server with the condition that the room must have a matching set of property value pairs associated with it. This is useful in match making. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](AS3-API-Reference#roomrequestlistener).  
 
 **Parameters**
 
@@ -190,7 +193,7 @@ Sends a join room match making request to the server. Result of the request is p
 ```as3
     public function leaveRoom(roomId:String):void;
 ```
-Sends a leave room request to the server. Result of the request is provided in the onLeaveRoomDone callback of the RoomListener
+Sends a leave room request to the server. Result of the request is provided in the onLeaveRoomDone callback of the registered [RoomRequestListener](AS3-API-Reference#roomrequestlistener).
 
 **Parameters**
 
@@ -204,7 +207,7 @@ Sends a leave room request to the server. Result of the request is provided in t
 ```as3
     public function createRoom(name:String, owner:String, maxUsers:int, tableProperties:Object):void;
 ```
-Sends a create room request to the server with the given parameters. Result of the request is provided in the onCreateRoomDone callback of the ZoneListener.
+Sends a create room request to the server with the given meta data. Result of the request is provided in the onCreateRoomDone callback of the registered [ZoneRequestListener](AS3-API-Reference#zonerequestlistener) objects. If successful, this will create a dynamic room at the server. These rooms lifetime is limited till the time users are inside it. Read more about [Rooms here](Basic-Concepts#rooms).
 
 **Parameters**
 
@@ -223,7 +226,7 @@ tableProperties - properties of room for matchmaking (pass null if not required)
 ```as3
     public function deleteRoom(roomId:String):void;
 ```
-Sends a delete room request to the server. Result of the request is provided in the onDeleteRoomDone callback of the ZoneListener.
+Sends a delete room request to the server. Result of the request is provided in the onDeleteRoomDone callback of the registered [ZoneRequestListener](AS3-API-Reference#zonerequestlistener) objects. Only dynamic rooms can be deleted through this API. Static rooms (created from AppHQ) can not be deleted through this. Read more about [Rooms here](Basic-Concepts#rooms).
 
 **Parameters**
 
@@ -237,7 +240,7 @@ Sends a delete room request to the server. Result of the request is provided in 
 ```as3
     public function subscribeRoom(roomId:String):void;
 ```
-Sends a subscribe room request to the server. Result of the request is provided in the onSubscribeRoomDone callback of the RoomListener.
+Sends a subscribe room request to the server. Result of the request is provided in the onSubscribeRoomDone callback of the registered [RoomRequestListener](AS3-API-Reference#roomrequestlistener) objects. Once subscribed, the client will receive all notifications from the room such as chat, update and property change events. In addition the client will also receive notifications when a user joins or leaves the subscribed room. These notifications are given in the registered [NotifyListener](AS3-API-Reference#notifylistener) objects.
 
 **Parameters**
 
@@ -251,7 +254,7 @@ Sends a subscribe room request to the server. Result of the request is provided 
 ```as3
     public function unsubscribeRoom(roomId:String):void;
 ```
-Sends a unsubscribe room request to the server. Result of the request is provided in the onUnsubscribeRoomDone callback of the RoomListener.
+Sends a unsubscribe room request to the server. Result of the request is provided in the onUnSubscribeRoomDone callback of the registered [RoomRequestListener](AS3-API-Reference#roomrequestlistener) objects.
 
 **Parameters**
 
@@ -265,7 +268,7 @@ Sends a unsubscribe room request to the server. Result of the request is provide
 ```as3
     public function sendChat(message:String):void;
 ```
-Sends a chat message to room in which the user is currently joined. Result of the request is provided in the onSendChatDone callback of the ChatListener
+Sends a chat message to the room (or lobby) in which the user is currently joined. Result of the request is provided in the onSendChatDone callback of the registered [ChatRequestListener](AS3-API-Reference#chatrequestlistener) objects. All users who are subscribed to the location in which the message is sent will get a onChatReceived event on their registered [NotifyListener](AS3-API-Reference#notifylistener) objects.
 
 **Parameters**
 
@@ -279,7 +282,7 @@ Sends a chat message to room in which the user is currently joined. Result of th
 ```as3
     public function sendUpdatePeers(update:ByteArray):void;
 ```
-Sends a custom update message to room in which the user is currently joined. Result of the request is provided in the onSendUpdateDone callback of the UpdateListener.
+Sends a byte array update message to room in which the user is currently joined. Result of the request is provided in the onSendUpdateDone callback of the registered [UpdateRequestListener](AS3-API-Reference#updaterequestlistener) objects. All users who are subscribed to the room in which the update is sent will get a onUpdatePeersReceived event on their registered [NotifyListener](AS3-API-Reference#notifylistener) objects. This is useful if developers want to send their own binary encoded data across and is useful in minimizing the payload exchanged between the clients and AppWarp cloud server.
 
 **Parameters**
 
@@ -293,7 +296,7 @@ Sends a custom update message to room in which the user is currently joined. Res
 ```as3
     public function getLiveRoomInfo(roomId:String):void;
 ```
-Retrieves live information of the room from the server. Result is provided in the onGetLiveRoomInfo callback of the RoomListener.
+Retrieves the live information of the given room from the server. Result is provided in the onGetLiveRoomInfoDone callback of the registered [RoomRequestListener](AS3-API-Reference#roomrequestlistener) objects. The information includes the names of the currently joined users, the rooms properties and any associated customData. This is useful in getting a snapshot of a rooms state. 
 
 **Parameters**
 
@@ -307,7 +310,7 @@ Retrieves live information of the room from the server. Result is provided in th
 ```as3
     public function getLiveUserInfo(username:String):void;
 ```
-Retrieves live information of the user from the server. Result is provided in the onGetLiveUserInfo callback of the ZoneListener.
+Retrieves the live information of the user from the server. Result is provided in the onGetLiveUserInfo callback of the registered [ZoneRequestListener](AS3-API-Reference#zonerequestlistener) objects. The information (if user is online) includes the current location of the user and any associated custom data. It is useful in building scenarios where you want to find if a users friends are online or not and then join their room if found online.
 
 **Parameters**
 
@@ -321,7 +324,7 @@ Retrieves live information of the user from the server. Result is provided in th
 ```as3
     public function getLiveLobbyInfo():void;
 ```
-Retrieves live information of the lobby from the server. Result is provided in the onGetLiveLobbyInfo callback of the LobbyListener.
+Retrieves live information of the lobby from the server. Result is provided in the onGetLiveLobbyInfo callback of the registered [LobbyRequestListener](AS3-API-Reference#lobbyrequestlistener) objects. The information returned includes the names of the users who are currently joined in the lobby.
 
 **Parameters**
 
@@ -333,7 +336,7 @@ Retrieves live information of the lobby from the server. Result is provided in t
 ```as3
     public function setCustomUserData(userName:String, customData:String):void;
 ```
-Updates the custom data associated with the given user on the server. Result is provided in the onSetCustomUserDataDone callback of the ZoneListener.
+Updates the custom data associated with the given user on the server (if the given user is online). Result is provided in the onSetCustomUserDataDone callback of the registered [ZoneRequestListener](AS3-API-Reference#zonerequestlistener) objects. It can be useful in setting status messages or avatar url's etc for online users.
 
 **Parameters**
 
@@ -346,11 +349,30 @@ customData - custom data that will be set for the user
 
 `void`
 
+###SetCustomRoomData
+
+Updates the custom data associated with the given room on the server. The result is provided in the onSetCustomRoomDataDone callback of the registered [RoomRequestListener](AS3-API-Reference#roomrequestlistener) objects. It is recommended you use the room's properties where ever possible. Use this when you need to associate data with a room which can not be represented as key value pairs.
+
+```as3
+    public function SetCustomRoomData(roomId:String, customRoomData:String):void;
+```
+
+**Parameters**
+
+```
+roomId - Id of the room
+customRoomData - custom data that will be set for the room
+```
+
+**Returns**
+
+`void`
+
 ###updateRoomProperties
 ```as3
    public function updateRoomProperties(roomID:String, tableProperties:Object, removeArray:Array);
 ```
-Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the RoomListener.
+Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the registered [RoomRequestListener](AS3-API-Reference#roomrequestlistener) objects. Properties which are not found on the server, will be added while properties which are already present will simply be updated with the new values. You can also specify the list of properties that you want to remove from the remove. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](AS3-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room. 
 
 **Parameters**
 
@@ -368,7 +390,7 @@ removeArray - properties that will be removed for the room
 ```as3
     public function getOnlineUsers():void;
 ```
-Retrieves usernames of all the users connected to the server. Result is provided in the onGetOnlineUsers callback of the ZoneListener.
+Retrieves usernames of all the users connected (online) to the server. Result is provided in the onGetOnlineUsers callback of the registered [ZoneRequestListener](AS3-API-Reference#zonerequestlistener) objects.
 
 **Parameters**
 
@@ -380,7 +402,7 @@ Retrieves usernames of all the users connected to the server. Result is provided
 ```as3
     public function getAllRooms():void;
 ```
-Retrieves room ids of all the live rooms on the server. Result is provided in the onGetAllRoomsDone callback of the ZoneListener.
+Retrieves the room ids of all the rooms on the server. Result is provided in the onGetAllRoomsDone callback of the registered [ZoneRequestListener](AS3-API-Reference#zonerequestlistener) objects. To get a filtered list of rooms, use the [GetRoomWithNUser](AS3-API-Reference#getroomwithnuser) or [GetRoomWithProperties](AS3-API-Reference#getroomwithproperties) APIs.
 
 **Parameters**
 
@@ -392,8 +414,7 @@ Retrieves room ids of all the live rooms on the server. Result is provided in th
 ```as3
     public function getRoomWithNUser(userCount:int):void;
 ```
-Retrieves information of the room that contain n user in it from the server. Result is
-provided in the onGetMatchedRoomsDone callback of the ZoneListener.
+Retrieves information of the rooms that contain at least _n_ users in them. Result is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](AS3-API-Reference#zonerequestlistener) objects. This is useful in building a filtered list of rooms.
 
 **Parameters**
 
@@ -407,8 +428,7 @@ provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 ```as3
     public function getRoomWithProperties(properties:Object):void;
 ```
-Retrieves information of the room that contain specific properties from the server. Result is
-provided in the onGetMatchedRoomsDone callback of the ZoneListener.
+Retrieves information of the room that contain properties which match with the given properties. Result is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](AS3-API-Reference#zonerequestlistener) objects. This is useful in building a filtered list of rooms.
 
 **Parameters**
 
@@ -422,7 +442,7 @@ provided in the onGetMatchedRoomsDone callback of the ZoneListener.
 ```as3
   public function setZoneRequestListener(listener:ZoneRequestListener):void;
 ```
-Set your listener object on which callbacks will be invoked when a response from the server is received for Zone level requests like create/deleteRoom, User requests etc.
+Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for zone level requests such as create/delete room or live user info requests. The object must implement the [ZoneRequestListener](AS3-API-Reference#zonerequestlistener) interface.
 
 **Parameters**
 
@@ -436,7 +456,7 @@ Set your listener object on which callbacks will be invoked when a response from
 ```as3
    public function setRoomRequestListener(listener:RoomRequestListener):void;
 ```
-Set your listener object on which callbacks will be invoked when a response from the server is received for Room requests like join/leaveRoom, subscribe/unsubscribeRoom and getLiveRoomInfo
+Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for requests pertaining to a room. The object must implement the [RoomRequestListener](AS3-API-Reference#roomrequestlistener) interface.
 
 **Parameters**
 
@@ -450,7 +470,7 @@ Set your listener object on which callbacks will be invoked when a response from
 ```as3
 	public function setLobbyRequestListener(listener:LobbyRequestListener):void;
 ```
-Set your listener object on which callbacks will be invoked when a response from the server is received for Lobby requests like join/leaveLobby, subscribe/unsubscribeLobby and getLiveLobbyInfo
+Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for lobby level request. The object must implement the [LobbyRequestListener](AS3-API-Reference#lobbyrequestlistener) interface.
 
 **Parameters**
 
@@ -464,7 +484,7 @@ Set your listener object on which callbacks will be invoked when a response from
 ```as3
   public function setNotificationListener(listener:NotificationListener):void;
 ```
-add your listener object on which callbacks will be invoked when a notification is received from the server for any resource that has been subscribed to.
+Registers the given listener object to the list of objects on which callbacks will be invoked when a notification is received from the server from any subscribed location (room or lobby). The object must implement the [NotifyListener](AS3-API-Reference#notifylistener) interface.
 
 **Parameters**
 
@@ -478,11 +498,44 @@ add your listener object on which callbacks will be invoked when a notification 
 ```as3
    public function addConnectionRequestListener(listener:ConnectionRequestListener):void;
 ```
-Set your listener object on which callbacks will be invoked when a response from the server is received for connect, joinZone and disconnect APIs.
+Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for Connect and Disconnect APIs. The object must implement the [ConnectionRequestListener](AS3-API-Reference#connectionrequestlistener) interface.
 
 **Parameters**
 
 ``listener - method for listening to the request``
+
+**Returns**
+
+`void`
+
+###setUpdateRequestListener
+
+Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendUpdatePeers request. The object must implement the [UpdateRequestListener](AS3-API-Reference#updaterequestlistener) interface.
+
+```as3
+    public function AddUpdateRequestListener(listener:UpdateRequestListener):void;
+```
+
+
+**Parameters**
+
+``listener - listener object``
+
+**Returns**
+
+`void`
+
+###setChatRequestListener
+
+Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendChat request. The object must implement the [ChatRequestListener](AS3-API-Reference#chatrequestlistener) interface.
+
+```
+    public function AddChatRequestListener(listener:ChatRequestListener):void;
+```
+
+**Parameters**
+
+``listener - listener object``
 
 **Returns**
 
@@ -504,6 +557,9 @@ Set your listener object on which callbacks will be invoked when a response from
 
 This event is raised in response to the getAllRooms request. It is passed in the registered ZoneRequestListener's onGetAllRoomsDone request. It exposes the following properties
 
+* result:int - [Result](AS3-API-Reference#warpclient-event-result-codes) status of the request.
+* list:Array - room id array of all the rooms.
+
 ```as3
 	public class LiveResult
 	{
@@ -515,6 +571,9 @@ This event is raised in response to the getAllRooms request. It is passed in the
 ###AllUsersEvent
 
 This event is raised in response to the getOnlineUsers request. It is passed in the registered ZoneRequestListener's onGetOnlineUsersDone method. It exposes the following properties
+
+* result:int - [Result](AS3-API-Reference#warpclient-event-result-codes) status of the request.
+* list:Array - array of usernames for all the online users.
 
 ```as3
 	public class LiveResult
@@ -529,6 +588,11 @@ Represents an array of usernames for all the online users if the request is succ
 ###ChatEvent
 
 This event is raised when a chat notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onChatReceived method. It exposes the following properties
+
+* chat:String - The string message sent by the sender.
+* sender:String - The sender of the message.
+* locid:int - The id of the location in which the message was sent (eg: room id)
+* isLocationLobby:Boolean - Is the location a room or lobby.
 
 ```as3
 	public class Chat
@@ -545,6 +609,8 @@ This event is raised when a chat notification is received from a subscribed loca
 
 This event is raised in response to a connect request. It is passed in the registered ConnectionRequestListener's onConnectDone method. It exposes the following properties
 
+* result:int - [Result](AS3-API-Reference#warpclient-event-result-codes) status of the request.
+
 ```as3
 	result:int;
 ```
@@ -552,6 +618,12 @@ This event is raised in response to a connect request. It is passed in the regis
 ###LiveRoomInfoEvent
 
 This event is raised in response to the getLiveRoomInfo or getLiveLobbyInfo request. It is passed in the registered RoomRequestListener's onGetLiveRoomInfoDone method and in the LobbyRequestListener's onGetLiveLobbyInfoDone method. It exposes the following properties
+
+* users:Array - Array of usernames who are joined in the room
+* customData:String - Custom data associated with the room
+* properties:Object - Properties associated with the room (empty for lobby).
+* room:Room - The static information structure of the room (or lobby).
+* result:int - [Result](AS3-API-Reference#warpclient-event-result-codes) status of the request.
 
 ```as3
 	public class LiveRoom
@@ -568,6 +640,11 @@ This event is raised in response to the getLiveRoomInfo or getLiveLobbyInfo requ
 
 This event is raised in response to the getLiveUserInfo request. It is passed in the registered ZoneRequestListener's onGetLiverUserInfo request method. It exposes the following properties
 
+* result:int - [Result](AS3-API-Reference#warpclient-event-result-codes) status of the request.
+* locationID:String - The id of the location in which the user is present.
+* name:String - The username of the user
+* customData:String - The custom data associated with the user
+
 ```as3
 	public class LiveUser
 	{
@@ -581,6 +658,13 @@ This event is raised in response to the getLiveUserInfo request. It is passed in
 ###LobbyEvent
 
 This event is raised in response to requests for join/leave/subscribe/unsubscribe lobby. It is passed in the corresponding methods of the registered LobbyRequestListener. It exposes the following properties.
+
+* lobbyid:String - The id of the lobby. This is always 0 and is reserved for future if multi-lobby support is added.
+* owner:String - The owner of the lobby.
+* maxUsers:int - The max concurrent users allowed in the lobby.
+* name:String - The name of the lobby.
+* isPrimary:Boolean - Is the lobby the primary one. This is always true and is reserved for future if multi-lobby support is added.
+* result:int - [Result](AS3-API-Reference#warpclient-event-result-codes) status of the request.
 
 ```as3
 	public class Lobby
@@ -598,6 +682,12 @@ This event is raised in response to requests for join/leave/subscribe/unsubscrib
 
 This event is raised in response to requests for join/leave/subscribe/unsubscribe room. It is passed in the corresponding methods of the registered RoomRequestListener. It exposes the following properties.
 
+* roomId:String - Unique id of a room. It is unique across all the rooms.
+* owner:String - owner of the room (behavior and usage of this meta property is up to the developer)
+* maxUsers:int - number of maximum users allowed in the room
+* name:String - name of the room
+* result:int - [Result](AS3-API-Reference#warpclient-event-result-codes) status of the request.
+
 ```as3
 	public class Room
 	{
@@ -613,6 +703,8 @@ This event is raised in response to requests for join/leave/subscribe/unsubscrib
 
 This event is raised when a updatePeers notification is received from a subscribed location such as room or lobby. It is passed in registered NotifyListener's onUpdatePeersReceived method. It exposes the following properties
 
+* update:ByteArray - The byte array sent in the room.
+
 ```as3
 	update:ByteArray;
 ```
@@ -620,6 +712,9 @@ This event is raised when a updatePeers notification is received from a subscrib
 ###MatchedRoomEvent
 
 This event is raised in response to requests for matchmaking request(getRoomwithNUsers/getRoomWithProperties). It is passed in the corresponding methods of the registered ZoneRequestListener. It exposes the following properties.
+
+* result:int - [Result](AS3-API-Reference#warpclient-event-result-codes) status of the request.
+* rooms:Array - Array RoomData objects representing each of the matched rooms.
 
 ```as3
 	public class MatchedRooms
