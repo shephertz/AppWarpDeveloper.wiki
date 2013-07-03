@@ -5,7 +5,7 @@ Develop realtime multiplayer games on Windows Phone using [**AppWarp**](http://a
 *  [Introduction Blog Post](http://blogs.shephertz.com/2013/01/16/realtime-multiplayer-gaming-on-wp8/)
 *  [Registering and getting your Application keys](Using-AppHQ)
 *  [Basic Concepts](Basic-Concepts)
-*  [**AppWarp together with App42 Cloud**](Together-with-App42-Cloud)
+*  [**Adding leaderboard and other backend services**](Together-with-App42-Cloud)
 *  [Using AppWarp C# SDK](C%23-Getting-Started)
 *  [AppWarp C# API Reference](C%23-API-Reference)
 *  [Download AppWarp WP DLLs](https://github.com/shephertz/AppWarp_WP7_SDK_DLL/)
