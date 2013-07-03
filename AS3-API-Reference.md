@@ -9,7 +9,7 @@ Before going through the below API reference, it is recommended to take a quick 
 
 ## WarpClient APIs
 * [initialize](AS3-API-Reference#initialize)
-* [getInstance](AS3-API-Reference#getInstance)
+* [getInstance](AS3-API-Reference#getinstance)
 * [connect](AS3-API-Reference#connect)
 * [disconnect](AS3-API-Reference#disconnect)
 * [joinLobby](AS3-API-Reference#joinlobby)
