@@ -1,5 +1,5 @@
 * [Introduction](Basic-Concepts#appwarp-introduction)
-* [Together with App42](Basic-Concepts#using-app42-cloud-together-with-appwarp)
+* [Together with App42](Together-with-App42-Cloud)
 * [Connecting with the cloud](Basic-Concepts#connecting-with-the-server)
 * [Rooms](Basic-Concepts#rooms)
 * [Lobby](Basic-Concepts#lobby)
@@ -10,19 +10,6 @@
 ### AppWarp Introduction
 
 AppWarp is a cloud container for your realtime multiplayer games and applications. It sandboxes applications based on their API keys. AppWarp client-side SDKs expose the powerful constructs for the application's users to interact in virtual rooms and lobbies. It provides APIs to perform operations such as joining a room, subscribing for notifications, sending chat messages and generic byte arrays to exchange game specific data. All this allows you to easily build real-time multiplayer applications such as card games, board games, first person shooter games etc.
-
-### Using App42 cloud together with AppWarp
-
-![App42 Cloud](http://api.shephertz.com/images/logo.png)
-
-![App42 Cloud Box](https://dl.dropboxusercontent.com/u/61084350/App42CloudBox.png)
-
-While AppWarp provides constructs required for realtime gameplay, it does not provide support for other essential backend tasks such as persistent user management, leader boards, reward management, JSON storage, push notifications etc. which are often required in a game. These are provided through our cloud API product (App42) which is a REST based backend as a service. It is recommended to use App42 cloud in conjunction with AppWarp as it provides all these backend operations through its intuitive SDKs. You don't need to register separately as the same **AppWarp key pair** can be used with App42 cloud SDK and you can sign-in with the same developer account to our [common developer dashboard (AppHQ)](Using-AppHq) for managing your application.
-
-*  [List of App42 Cloud Services](http://api.shephertz.com/apis/)
-*  [Adding App42 leader boards to your iOS game](http://blogs.shephertz.com/2013/04/16/how-to-add-a-leaderboard-to-your-cocos2d-game/)
-*  [Adding App42 leader boards to your Android game](http://blogs.shephertz.com/2013/01/08/social-leaderboard-integration-for-your-games/)
-*  [Learn more about App42 Cloud](http://api.shephertz.com/)
 
 ### Connecting with the server
 
