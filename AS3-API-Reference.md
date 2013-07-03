@@ -9,8 +9,6 @@ Before going through the below API reference, it is recommended to take a quick 
 
 ## WarpClient APIs
 * [initialize](AS3-API-Reference#initialize)
-* [SetPollingMode](AS3-API-Reference#setpollingmode)
-* [update](AS3-API-Reference#update)
 * [connect](AS3-API-Reference#connect)
 * [disconnect](AS3-API-Reference#disconnect)
 * [joinLobby](AS3-API-Reference#joinlobby)
@@ -54,32 +52,6 @@ Initializes the singleton instance of WarpClient with the developer credentials
 apiKey - The Application key given when the application was created.
 secretKey - The secret key corresponding to the application key given when the application was created.
 ```
-
-**Returns**
-
-`void`
-
-###SetPollingMode
-```c++
-  void SetPollingMode(bool mode);
-```
-You can either run AppWarp in a separate thread or in main thread. If you want to run it in main thread then you have to Set Polling Mode to true. By default, this is set to true. If you are running AppWarp in main thread then, you have to call Update() function at-least once in your game loop.
-
-**Parameters**
-
-`mode - True / False `
-
-**Returns**
-
-`void`
-
-###Update
-```c++
-  void Update();
-```
-Call this function at least once in your game loop if you have set polling mode to true. By, default polling mode is set to true. This function will check if there's any update from the AppWarp server.
-
-**Parameters**
 
 **Returns**
 
