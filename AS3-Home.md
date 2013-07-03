@@ -8,4 +8,5 @@ Using [AppWarp](http://appwarp.shephertz.com), developers can now add realtime c
 *  [ActionScript3 API Reference](AS3-API-Reference)
 *  [Download SDK](https://github.com/shephertz/AppWarpAS3Library)
 *  [Smiley Space Shooter Demo Walkthrough](Smiley-Shooter-Walkthrough)
+*  [AS3 Getting Started](AS3-Getting-Started)
 *  [AS3 API Reference](AS3-API-Reference)
