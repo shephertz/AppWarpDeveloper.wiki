@@ -28,6 +28,7 @@ Before going through the below API reference, it is recommended to take a quick 
 * [SubscribeRoom](C%23-API-Reference#subscriberoom)
 * [UnSubscribeRoom](C%23-API-Reference#unsubscriberoom)
 * [SendChat](C%23-API-Reference#sendchat)
+* [SendPrivateChat](C%23-API-Reference#sendprivatechat)
 * [SendUpdate](C%23-API-Reference#sendupdate)
 * [GetLiveRoomInfo](C%23-API-Reference#getliveroominfo)
 * [GetLiveUserInfo](C%23-API-Reference#getliveuserinfo)
@@ -371,6 +372,24 @@ Sends a chat message to the room (or lobby) in which the user is currently joine
 ```
 
 **Parameters**
+
+`message - message to be send`
+
+**Returns**
+
+`void`
+
+###SendPrivateChat
+
+Sends a private message to the given user if its online. Result of the request is provided in the onSendPrivateChatDone callback of the registered [ChatRequestListener](C%23-API-Reference#chatrequestlistener) objects. The sender and receiver don't need to be in the same room or lobby for the private message to be delivered. This is useful in building invite/challenge friend like scenarios. If successful, the receiver will get a onPrivateChatReceived event on its registered [NotifyListener](C%23-API-Reference#notifylistener) objects.
+
+```
+    public void sendPrivateChat(String username, String message)
+```
+
+**Parameters**
+
+`username - recipient of the message`
 
 `message - message to be send`
 
