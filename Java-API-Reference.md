@@ -37,6 +37,7 @@ Before going through the below API reference, it is recommended to take a quick 
 * [getOnlineUsers](Java-API-Reference#getonlineusers)
 * [getAllRooms](Java-API-Reference#getallrooms)
 * [getRoomWithNUser](Java-API-Reference#getroomwithnuser)
+* [getRoomInRange](Java-API-Reference#getroominrange)
 * [getRoomWithProperties](Java-API-Reference#getroomwithproperties)
 * [addConnectionRequestListener](Java-API-Reference#addconnectionrequestlistener)
 * [addZoneRequestListener](Java-API-Reference#addzonerequestlistener)
@@ -468,6 +469,21 @@ Retrieves information of the rooms that contain at least _n_ users in them. Resu
 **Returns**
 
 `void`
+
+###getRoomInRange
+```javascript
+    public void getRoomInRange(int minUsers, int maxUsers)
+```
+Retrieves information of the rooms that contain at least minUsers and at most maxUsers in them. Result is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects. This is useful in building a filtered list of rooms.
+
+**Parameters**
+
+`userCount- number of users in room to be joined`
+
+**Returns**
+
+`void`
+
 
 ###getRoomWithProperties
 ```javascript
