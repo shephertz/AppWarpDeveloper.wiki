@@ -478,7 +478,9 @@ Retrieves information of the rooms that contain at least minUsers and at most ma
 
 **Parameters**
 
-`userCount- number of users in room to be joined`
+`minUsers- number of minimun users in room to be joined`
+
+`maxUsers- number of maximum users in room to be joined`
 
 **Returns**
 
