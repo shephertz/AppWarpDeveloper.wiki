@@ -18,7 +18,7 @@ Before going through the below API reference, it is recommended to take a quick 
 * [JoinRoom](C%23-API-Reference#joinroom)
 * [JoinRoomWithNUser](C%23-API-Reference#joinroomwithnuser)
 * [JoinRoomInRange](C%23-API-Reference#joinroominrange)
-* [GetRoomsInRange](C%23-API-Reference#getroomsinRange)
+* [GetRoomsInRange](C%23-API-Reference#getroomsinrange)
 * [JoinRoomWithProperties](C%23-API-Reference#joinroomwithproperties)
 * [LeaveRoom](C%23-API-Reference#leaveroom)
 * [CreateRoom](C%23-API-Reference#createroom)
@@ -176,7 +176,9 @@ Sends a join room request to the server with the given range of joined users. Re
 **Parameters**
 
 `minUserCount - minimum users in the room`
+
 `maxUserCount - maximum users in the room`
+
 `maxPreferred - prefer joining a room with more users`
 
 **Returns**
@@ -194,6 +196,7 @@ Sends a request to the server to fetch a list of rooms with the given range of j
 **Parameters**
 
 `minUserCount - minimum users in the room`
+
 `maxUserCount - maximum users in the room`
 
 **Returns**
