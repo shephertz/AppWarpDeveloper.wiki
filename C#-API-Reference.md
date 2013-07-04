@@ -33,6 +33,8 @@ Before going through the below API reference, it is recommended to take a quick 
 * [SetCustomUserData](C%23-API-Reference#setcustomuserdata)
 * [SetCustomRoomData](C%23-API-Reference#setcustomroomdata)
 * [UpdateRoomProperties](C%23-API-Reference#updateroomproperties)
+* [LockProperties](C%23-API-Reference#lockproperties)
+* [UnlockProperties](C%23-API-Reference#unlockproperties)
 * [GetOnlineUsers](C%23-API-Reference#getonlineusers)
 * [GetRoomWithNUser](C%23-API-Reference#getroomwithnuser)
 * [GetRoomWithProperties](C%23-API-Reference#getroomwithproperties)
@@ -448,6 +450,42 @@ Updates the properties associated with the given room on the server. Result is p
 roomId - Id of the room
 tableProperties- Properties of the room to be added or updated.
 removeList - List of properties to be removed.
+```
+
+**Returns**
+
+`void`
+
+###LockProperties
+
+Locks the given room properties associated with the currently joined room on the server. Result is provided in the onLockPropertiesDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener) objects. If any property is currently locked by another user, this request will fail. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](C%23-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room. 
+
+```
+    public void LockProperties(Dictionary<String, Object> lockedProperties)
+```
+
+**Parameters**
+
+```
+lockedProperties - dictionary of keys and their values to be locked for the user
+```
+
+**Returns**
+
+`void`
+
+###UnlockProperties
+
+Unlocks the given room properties associated with the currently joined room on the server. Result is provided in the onUnlockPropertiesDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener) objects. If any property is currently locked by another user, this request will fail. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](C%23-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room. 
+
+```
+    public void UnlockProperties(Dictionary<String, Object> lockedProperties)
+```
+
+**Parameters**
+
+```
+properties - list of keys to be unlocked for the user
 ```
 
 **Returns**
