@@ -300,7 +300,7 @@ turnTime - the time (in seconds) allowed for a user to complete its turn and sen
 
 ###SendMove
 
-Sends a move to the server for the joined turn based room.Result of the request is provided in the onSendMoveDone callback of the registered [TurnBasedRoomListener](C%23-API-Reference#turnbasedroomrequestlistener) objects. If the joined user is not a turn based room or if its not the users turn, this request will fail. If successful, this will result in onMoveCompleted notification for all the subscribed users on the registered [NotifyListener](C%23-API-Reference#notifylistener) objects.
+Sends a move to the server for the joined turn based room.Result of the request is provided in the onSendMoveDone callback of the registered [TurnBasedRoomListener](C%23-API-Reference#turnbasedroomlistener) objects. If the joined user is not a turn based room or if its not the users turn, this request will fail. If successful, this will result in onMoveCompleted notification for all the subscribed users on the registered [NotifyListener](C%23-API-Reference#notifylistener) objects.
 
 ```
     public void sendMove(String moveData)
@@ -708,10 +708,10 @@ Adds (registers) the given listener object to the list of objects on which callb
 
 ###AddTurnBasedRoomRequestListener
 
-Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendMove request. The object must implement the [TurnBasedRoomRequestListener](C%23-API-Reference#turnbasedroomrequestlistener) interface.
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendMove request. The object must implement the [TurnBasedRoomListener](C%23-API-Reference#turnbasedroomlistener) interface.
 
 ```
-    public void AddTurnBasedRoomRequestListener(TurnBasedRoomRequestListener listener)
+    public void AddTurnBasedRoomRequestListener(TurnBasedRoomListener listener)
 ```
 
 **Parameters**
@@ -1147,7 +1147,7 @@ public RoomData[] getRoomsData();
 	void onSendPrivateChatDone(byte result);       
 ```
 
-###TurnBasedRoomRequestListener
+###TurnBasedRoomListener
 ```
 	/// <summary>
 	/// Invoked when a response for a sendMove request is received.
