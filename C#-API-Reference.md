@@ -48,7 +48,7 @@ Before going through the below API reference, it is recommended to take a quick 
 * [AddNotificationListener](C%23-API-Reference#addnotificationlistener)
 * [AddUpdateRequestListener](C%23-API-Reference#addupdaterequestlistener)
 * [AddChatRequestListener](C%23-API-Reference#addchatrequestlistener)
-
+* [AddTurnBasedRoomRequestListener](C%23-API-Reference#addturnbasedroomrequestlistener)
 
 ###Initialize
 ```
@@ -300,7 +300,7 @@ turnTime - the time (in seconds) allowed for a user to complete its turn and sen
 
 ###SendMove
 
-Sends a move to the server for the joined turn based room.Result of the request is provided in the onSendMoveDone callback of the registered [TurnBasedRoomListener](C%23-API-Reference#turnbasedroomlistener) objects. If the joined user is not a turn based room or if its not the users turn, this request will fail. If successful, this will result in onMoveCompleted notification for all the subscribed users on the registered NotifyListener(C%23-API-Reference#notifylistener) objects.
+Sends a move to the server for the joined turn based room.Result of the request is provided in the onSendMoveDone callback of the registered [TurnBasedRoomListener](C%23-API-Reference#turnbasedroomrequestlistener) objects. If the joined user is not a turn based room or if its not the users turn, this request will fail. If successful, this will result in onMoveCompleted notification for all the subscribed users on the registered [NotifyListener](C%23-API-Reference#notifylistener) objects.
 
 ```
     public void sendMove(String moveData)
@@ -706,10 +706,27 @@ Adds (registers) the given listener object to the list of objects on which callb
 
 `void`
 
+###AddTurnBasedRoomRequestListener
+
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendMove request. The object must implement the [TurnBasedRoomRequestListener](C%23-API-Reference#turnbasedroomrequestlistener) interface.
+
+```
+    public void AddTurnBasedRoomRequestListener(TurnBasedRoomRequestListener listener)
+```
+
+**Parameters**
+
+``listener - listener object``
+
+**Returns**
+
+`void`
+
 ## WarpClient Events
 * [AllRoomsEvent] (C%23-API-Reference#allroomsevent)
 * [AllUsersEvent](C%23-API-Reference#allusersevent)
 * [ChatEvent](C%23-API-Reference#chatevent)
+* [MoveEvent](C%23-API-Reference#moveevent)
 * [ConnectEvent](C%23-API-Reference#connectevent)
 * [LiveRoomInfoEvent](C%23-API-Reference#liveroominfoevent)
 * [LiveUserInfoEvent](C%23-API-Reference#liveuserinfoevent)
@@ -763,6 +780,25 @@ public String getMessage();
 public String getLocationId();
 
 public bool isLocationLobby();
+```
+
+###MoveEvent
+
+This event is raised when a move completed notification is received from a subscribed turn based room. It is passed in registered NotifyListener's onMoveCompleted method. It exposes the following properties
+
+* String moveData - The associated move data.
+* String sender - The sender of the move.
+* String RoomId - The id of the room in which the move was sent
+* String nextTurn - The username of the user whose turn it is now
+
+```
+public String getSender();
+
+public String getMoveData();
+
+public String getRoomId();
+
+public bool getNextTurn();
 ```
 
 ###ConnectEvent
@@ -921,6 +957,7 @@ public RoomData[] getRoomsData();
 * [NotifyListener](C%23-API-Reference#notifylistener)
 * [UpdateRequestListener](C%23-API-Reference#updaterequestlistener)
 * [ChatRequestListener](C%23-API-Reference#chatrequestlistener)
+* [TurnBasedRoomRequestListener](C%23-API-Reference#turnbasedroomrequestlistener)
 
 ###ConnectionRequestListener
 ```
@@ -1108,6 +1145,15 @@ public RoomData[] getRoomsData();
 	/// </summary>
 	/// <param name="result"></param>
 	void onSendPrivateChatDone(byte result);       
+```
+
+###TurnBasedRoomRequestListener
+```
+	/// <summary>
+	/// Invoked when a response for a sendMove request is received.
+	/// </summary>
+	/// <param name="result"></param>
+	void onSendMoveDone(byte result);
 ```
 
 ## WarpClient Event Result Codes
