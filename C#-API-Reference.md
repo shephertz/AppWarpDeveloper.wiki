@@ -17,6 +17,8 @@ Before going through the below API reference, it is recommended to take a quick 
 * [UnSubscribeLobby](C%23-API-Reference#unsubscribelobby)
 * [JoinRoom](C%23-API-Reference#joinroom)
 * [JoinRoomWithNUser](C%23-API-Reference#joinroomwithnuser)
+* [JoinRoomInRange](C%23-API-Reference#joinroominrange)
+* [GetRoomsInRange](C%23-API-Reference#getroomsinRange)
 * [JoinRoomWithProperties](C%23-API-Reference#joinroomwithproperties)
 * [LeaveRoom](C%23-API-Reference#leaveroom)
 * [CreateRoom](C%23-API-Reference#createroom)
@@ -158,6 +160,41 @@ Sends a join room request to the server. Result of the request is provided in th
 **Parameters**
 
 `roomId - Id of the room to be joined`
+
+**Returns**
+
+`void`
+
+###JoinRoomInRange
+
+Sends a join room request to the server with the given range of joined users. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener) objects. A user can only be joined in one location (room or lobby) at a time. If a user joins a room, it will automatically be removed from its current location. This enables developers to easily add quick-play scenarios.
+
+```
+    public void JoinRoomInRange(int minUserCount, int maxUserCount, bool maxPreferred)
+```
+
+**Parameters**
+
+`minUserCount - minimum users in the room`
+`maxUserCount - maximum users in the room`
+`maxPreferred - prefer joining a room with more users`
+
+**Returns**
+
+`void`
+
+###GetRoomsInRange
+
+Sends a request to the server to fetch a list of rooms with the given range of joined users. Result of the request is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) objects. 
+
+```
+    public void GetRoomsInRange(int minUserCount, int maxUserCount)
+```
+
+**Parameters**
+
+`minUserCount - minimum users in the room`
+`maxUserCount - maximum users in the room`
 
 **Returns**
 
