@@ -479,7 +479,7 @@ lockedProperties - dictionary of keys and their values to be locked for the user
 Unlocks the given room properties associated with the currently joined room on the server. Result is provided in the onUnlockPropertiesDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener) objects. If any property is currently locked by another user, this request will fail. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](C%23-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room. 
 
 ```
-    public void UnlockProperties(Dictionary<String, Object> lockedProperties)
+    public void UnlockProperties(List<String> properties)
 ```
 
 **Parameters**
@@ -739,9 +739,10 @@ This event is raised in response to the getLiveRoomInfo or getLiveLobbyInfo requ
 
 * String[] joinedUsers - Array of usernames who are joined in the room
 * String customData - Custom data associated with the room
-* Hashtable<String,Object> properties - Properties associated with the room (empty for lobby).
+* Dictionary<String,Object> properties - Properties associated with the room (empty for lobby).
 * RoomData data - The static information structure of the room (or lobby).
 * byte result - [Result](C%23-API-Reference#warpclient-event-result-codes) status of the request.
+* Dictionary<String,String> lockTable - Locked properties table associated with the room (empty for lobby).
 
 ```
 public RoomData getData();
@@ -912,6 +913,16 @@ public RoomData[] getRoomsData();
         /// Invoked when the response for UpdateRoomProperties request is received.
         /// <param name="eventObj"></param>
         void onUpdatePropertyDone(LiveRoomInfoEvent lifeLiveRoomInfoEvent);
+	/// <summary>
+	/// Invoked when the response for LockProperties request is received.
+	/// </summary>
+	/// <param name="result"></param>
+	void onLockPropertiesDone(byte result);
+	/// <summary>
+	/// Invoked when the response for UnlockProperties request is received.
+	/// </summary>
+	/// <param name="result"></param>
+	void onUnlockPropertiesDone(byte result);
 ```
 
 ###ZoneRequestListener
@@ -978,6 +989,7 @@ public RoomData[] getRoomsData();
         /// <param name="eventObj"></param>
         /// <param name="username"></param>
         void onUserLeftRoom(RoomData eventObj, String username);
+     
         /// <summary>
         /// Invoked when a user joins a room.
         /// </summary>
@@ -991,6 +1003,7 @@ public RoomData[] getRoomsData();
         /// <param name="eventObj"></param>
         /// <param name="username"></param>
         void onUserLeftLobby(LobbyData eventObj, String username);
+
         /// <summary>
         /// Invoked when a user joins the lobby.
         /// </summary>
@@ -1010,11 +1023,27 @@ public RoomData[] getRoomsData();
         /// <param name="eventObj"></param>
         void onUpdatePeersReceived(UpdateEvent eventObj);
 
-        /// <summary>
-        /// Invoked when a user changes the properties of a subscribed rooms.
-        /// </summary>
-        /// <param name="eventObj"></param>
-        void onUserChangeRoomProperty(RoomData roomData, string sender, Dictionary<String,Object> properties);
+	/// <summary>
+	/// Invoked when a updatePeers request is sent in one of the subscribed rooms.
+	/// </summary>
+	/// <param name="roomData"></param>
+	/// <param name="sender"></param>
+	/// <param name="properties"></param>
+	/// <param name="lockedPropertiesTable"></param>
+	void onUserChangeRoomProperty(RoomData roomData, string sender, Dictionary<String, Object> properties, Dictionary<String, String> lockedPropertiesTable);
+
+	/// <summary>
+	/// Invoked when a private chat is received from the given sender.
+	/// </summary>
+	/// <param name="sender"></param>
+	/// <param name="message"></param>
+	void onPrivateChatReceived(String sender, String message);
+
+	/// <summary>
+	/// Invoked when a user's move is completed in a turn based room
+	/// </summary>
+	/// <param name="?"></param>
+	void onMoveCompleted(MoveEvent moveEvent);
 ```
 ###UpdateRequestListener
 ```
@@ -1029,7 +1058,14 @@ public RoomData[] getRoomsData();
         /// Invoked when a response for sendChat is received. Result of the
         /// operation is passed as an argument of value WarpResponseResultCode.
         /// <param name="result"></param>
-         void onSendChatDone(byte result);         
+         void onSendChatDone(byte result);  
+
+	/// <summary>
+	/// Invoked when a response for sendPrivateChat is received. Result of the
+	/// operation is passed as an argument of value WarpResponseResultCode.
+	/// </summary>
+	/// <param name="result"></param>
+	void onSendPrivateChatDone(byte result);       
 ```
 
 ## WarpClient Event Result Codes
@@ -1039,8 +1075,8 @@ public RoomData[] getRoomsData();
         public  const byte RESOURCE_NOT_FOUND = 2;
         public  const byte RESOURCE_MOVED = 3;
         public  const byte BAD_REQUEST = 4;
-        public  const byte UNKNOWN_ERROR = 5;
-        public  const byte CONNECTION_ERR = 6;
+        public  const byte CONNECTION_ERR = 5;
+        public  const byte UNKNOWN_ERROR = 6;
         public  const byte RESULT_SIZE_ERROR = 7;
 ```
 
