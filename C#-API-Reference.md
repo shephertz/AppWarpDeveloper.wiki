@@ -210,7 +210,7 @@ Sends a request to the server to fetch a list of rooms with the given range of j
 
 ###JoinRoomWithNUser
 
-Sends a join room request to the server with the condition that the room must have at least the given number of users. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener). This is useful is supporting quick play modes.  
+Sends a join room request to the server with the condition that the room must have at least the given number of users. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](C%23-API-Reference#roomrequestlistener). This is _**deprecated**_ and developers should use the JoinRoomInRange API instead.  
 
 ```
     public void JoinRoomWithNUser(int userCount)
@@ -583,7 +583,7 @@ Retrieves the room ids of all the rooms on the server. Result is provided in the
 
 ###GetRoomWithNUser
 
-Retrieves information of the rooms that contain at least _n_ users in them. Result is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) objects. This is useful in building a filtered list of rooms.
+Retrieves information of the rooms that contain at least _n_ users in them. Result is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) objects. This is _**deprecated**_ and developers should use the GetRoomsInRange API instead.  
 
 ```
     public void GetRoomWithNUser(int userCount)
