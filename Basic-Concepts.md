@@ -30,7 +30,7 @@ There are two kinds of rooms in appwarp cloud (differ in their lifetime).
 
 * **Static room**
 
-These are the rooms that the developer can create from inside [AppHQ](http://apphq.shephertz.com) console (developer dashboard). Such rooms will **never get automatically destroyed** unless the developer deletes them through the console. The properties of the rooms are also fixed and can't be edited once a room is created. These are particularly useful when you have a fixed number of rooms in your game.
+These are the rooms that the developer can create from inside [AppHQ](http://apphq.shephertz.com) console (developer dashboard). Such rooms will **never get automatically destroyed** unless the developer deletes them through the console. These are particularly useful when you have a fixed number of rooms in your game. AppHq console will display the properties that the room was created with and not necessarily the current properties of the room as they can be changed through client SDKs.
 
 * **Dynamic room**
 
