@@ -88,26 +88,24 @@ Sends a join room match making request to the server with the criterion being th
 
 ### Locking Properties
 
-Appwarp gives api to user to lock specific property with his name. This is helpful when user want 
-some right to do update in the game play. if any user take lock on some property then no other user can update/remove/unlock same 
-property. User can lock properties after joining the room. For locked properties there is a table in the room which maintain all locked
-properties with the owner name. If user leaves the room then locked properties by that user are automatically unlocked.
+Appwarp gives developers APIs that allow a user to place a lock on a property. While a property is locked by a user, any other client request to update or lock that property will fail. Only users who are currently inside the room can lock it's properties. For locked properties there is a table in the room which maintain all locked properties and the lock owner's name. If a user leaves the room then the properties locked by that user are automatically unlocked. This is extremely useful in solving distributed synchronization issues.
 
 Lets take an easy arbitration game example:
 
 Rules are: every room has max n(4 here) users.
 To play the game every user have to select an avatar.
 If any user have selected an avatar no other user can select the same.
-if any user leaves the room then this avatar again open to all.
+If any user leaves the room then his avatar is again available.
 
 This problem can be easily solved using lock property concept of appwarp.
 
 1. Create room with max four users.
-2. Define four properties corresponding to the avatar.
-3. If user select any avatar then lock this property for this user.
-4. When user leaves room then locked property by this user will automatically be unlocked.
+2. Define four properties corresponding to the avatars.
+3. User joins the room and is presented with the list of available avatars (unlocked properties).
+3. If a user selects any avatar then lock this property for this user.
+4. When a user leaves room then locked property by this user will automatically be unlocked.
 
-API call
+API calls
 
 **lockProperties**
 
@@ -115,7 +113,7 @@ API call
 
 * **Returns** `void`
 
-Sends a lockProperties request to the server. Result of the request is provided in the onLockPropertiesDone callback of the RoomListener.
+Sends a lockProperties request to the server. Result of the request is provided in the onLockPropertiesDone callback of the RoomRequestListener.
 
 **unlockProperties**
 
@@ -123,7 +121,7 @@ Sends a lockProperties request to the server. Result of the request is provided 
 
 * **Returns** `void`
 
-Sends a unlockProperties request to the server. Result of the request is provided in the onunlockPropertiesDone callback of the RoomListener.
+Sends a unlockProperties request to the server. Result of the request is provided in the onunlockPropertiesDone callback of the RoomRequestListener.
 
 ### Constraints
 * A room has property limit of 2048 bytes (calculated by consider properties as a JsonObject) If the developers add more properties and exceeds this limit, it will result in a failure with 
