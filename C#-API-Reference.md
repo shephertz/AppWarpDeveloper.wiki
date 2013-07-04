@@ -22,6 +22,8 @@ Before going through the below API reference, it is recommended to take a quick 
 * [JoinRoomWithProperties](C%23-API-Reference#joinroomwithproperties)
 * [LeaveRoom](C%23-API-Reference#leaveroom)
 * [CreateRoom](C%23-API-Reference#createroom)
+* [CreateTurnRoom](C%23-API-Reference#createturnroom)
+* [SendMove](C%23-API-Reference#sendmove)
 * [DeleteRoom](C%23-API-Reference#deleteroom)
 * [SubscribeRoom](C%23-API-Reference#subscriberoom)
 * [UnSubscribeRoom](C%23-API-Reference#unsubscriberoom)
@@ -268,6 +270,46 @@ name - name of the room
 owner - owner of the room (behavior and usage of this meta property is up to the developer)
 maxUsers - number of maximum users allowed in the room
 tableProperties - properties of room (can be null)
+```
+
+**Returns**
+
+`void`
+
+###CreateTurnRoom
+
+Sends a create turn based room request to the server with the given meta data. Result of the request is provided in the onCreateRoomDone callback of the registered [ZoneRequestListener](C%23-API-Reference#zonerequestlistener) objects. If successful, this will create a dynamic turn based room at the server. These rooms lifetime is limited till the time users are inside it. Read more about [Rooms here](Basic-Concepts#rooms).
+
+```
+    public void CreateTurnRoom(String name, String owner, int maxUsers, Dictionary<String, Object> tableProperties, int turnTime)
+```
+
+**Parameters**
+
+```
+name - name of the room
+owner - owner of the room (behavior and usage of this meta property is up to the developer)
+maxUsers - number of maximum users allowed in the room
+tableProperties - properties of room (can be null)
+turnTime - the time (in seconds) allowed for a user to complete its turn and send a move.
+```
+
+**Returns**
+
+`void`
+
+###SendMove
+
+Sends a move to the server for the joined turn based room.Result of the request is provided in the onSendMoveDone callback of the registered [TurnBasedRoomListener](C%23-API-Reference#turnbasedroomlistener) objects. If the joined user is not a turn based room or if its not the users turn, this request will fail. If successful, this will result in onMoveCompleted notification for all the subscribed users on the registered NotifyListener(C%23-API-Reference#notifylistener) objects.
+
+```
+    public void sendMove(String moveData)
+```
+
+**Parameters**
+
+```
+moveData - any meta data associated with the move
 ```
 
 **Returns**
