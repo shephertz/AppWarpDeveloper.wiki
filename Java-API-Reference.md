@@ -25,6 +25,7 @@ Before going through the below API reference, it is recommended to take a quick 
 * [subscribeRoom](Java-API-Reference#subscriberoom)
 * [unsubscribeRoom](Java-API-Reference#unsubscriberoom)
 * [sendChat](Java-API-Reference#sendchat)
+* [SendPrivateChat](Java-API-Reference#sendprivatechat)
 * [sendUpdatePeers](Java-API-Reference#sendupdatePeers)
 * [getLiveRoomInfo](Java-API-Reference#getliveroominfo)
 * [getLiveUserInfo](Java-API-Reference#getliveuserinfo)
@@ -281,6 +282,24 @@ Sends a unsubscribe room request to the server. Result of the request is provide
 Sends a chat message to the room (or lobby) in which the user is currently joined. Result of the request is provided in the onSendChatDone callback of the registered [ChatRequestListener](Java-API-Reference#chatrequestlistener) objects. All users who are subscribed to the location in which the message is sent will get a onChatReceived event on their registered [NotifyListener](Java-API-Reference#notifylistener) objects.
 
 **Parameters**
+
+`message - message to be send`
+
+**Returns**
+
+`void`
+
+###SendPrivateChat
+
+Sends a private message to the given user if its online. Result of the request is provided in the onSendPrivateChatDone callback of the registered [ChatRequestListener](Java-API-Reference#chatrequestlistener) objects. The sender and receiver don't need to be in the same room or lobby for the private message to be delivered. This is useful in building invite/challenge friend like scenarios. If successful, the receiver will get a onPrivateChatReceived event on its registered [NotifyListener](Java-API-Reference#notifylistener) objects.
+
+```
+    public void sendPrivateChat(String username, String message)
+```
+
+**Parameters**
+
+`username - recipient of the message`
 
 `message - message to be send`
 
@@ -1022,10 +1041,16 @@ public RoomData[] getRoomsData();
      */
     public void onChatReceived(ChatEvent event);
     /**
-     * Invoked when a joined user sends a updatePeers request. Rooms subscribers 
+     * Invoked when a joined user sends a chat request. Rooms subscribers 
      * will receive this.
      * @param event
      */
+    public void onPrivateChatReceived(String sender, String message);
+    /**
+     * Invoked when a private chat is received from the given sender.
+     * @param sender
+     * @param message
+     */ 
     public void onUpdatePeersReceived(UpdateEvent event);
     /**
      * Invoked when a user changes the properties of a subscribed room property. 
@@ -1035,6 +1060,14 @@ public RoomData[] getRoomsData();
      * @param lockProperties
      */
     public void onUserChangeRoomProperty(RoomData event, String username, Hashtable<String, Object> properties, Hashtable<String, String> lockProperties);
+```
+
+###TurnBasedRoomListener
+```
+	/**
+	* Invoked when a response for a sendMove request is received.
+	*/ @param result
+	void onSendMoveDone(byte result);
 ```
 
 ## WarpClient Event Result Codes
