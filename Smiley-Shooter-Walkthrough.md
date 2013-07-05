@@ -7,7 +7,7 @@ The demo itself is quite simple. The user first needs to click on the "Start Gam
 [You can also watch the game video here](http://www.youtube.com/watch?v=4Mh2psso8AY)
 
 
-Now lets understand how the game code works by examining the key code snippets. Entire source code is available and can be downloaded or viewed from our [git repo](https://github.com/shephertz/AppWarpAS3Library). 
+Now lets understand how the game code works by examining the key code snippets. Entire source code is available and can be downloaded or viewed from our [git repo](https://github.com/shephertz/AppWarpAS3Library/tree/master/SpriteMoveDemo). 
 
 First we specify the AppWarp constants that will be used in SpriteMoveDemo.as file
 
