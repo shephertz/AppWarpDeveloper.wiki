@@ -241,7 +241,7 @@ tableProperties - properties of room for matchmaking (pass null if not required)
 Sends a create turn based room request to the server with the given meta data. Result of the request is provided in the onCreateRoomDone callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects. If successful, this will create a dynamic turn based room at the server. These rooms lifetime is limited till the time users are inside it. Read more about [Rooms here](Basic-Concepts#rooms).
 
 ```
-    public void CreateTurnRoom(String name, String owner, int maxUsers, Dictionary<String, Object> tableProperties, int turnTime)
+    public void createTurnRoom(String name, String owner, int maxUsers, Dictionary<String, Object> tableProperties, int turnTime)
 ```
 
 **Parameters**
@@ -422,7 +422,7 @@ customData - custom data that will be set for the user
 
 `void`
 
-###SetCustomRoomData
+###setCustomRoomData
 
 Updates the custom data associated with the given room on the server. The result is provided in the onSetCustomRoomDataDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener) objects. It is recommended you use the room's properties where ever possible. Use this when you need to associate data with a room which can not be represented as key value pairs.
 
@@ -1076,6 +1076,12 @@ public bool getNextTurn();
      * @param result
      */
     public void onSendChatDone(byte result);
+    /**
+     * Invoked when a response for sendPrivateChat is received. Result of the 
+operation is passed as an argument of value WarpResponseResultCode.
+     * @param result
+     */
+    public void onSendPrivateChatDone(byte result);
 ```
 
 ###NotifyListener
