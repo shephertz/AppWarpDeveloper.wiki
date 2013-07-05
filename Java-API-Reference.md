@@ -21,6 +21,8 @@ Before going through the below API reference, it is recommended to take a quick 
 * [joinRoomWithProperties](Java-API-Reference#joinroomwithproperties)
 * [leaveRoom](Java-API-Reference#leaveroom)
 * [createRoom](Java-API-Reference#createroom)
+* [CreateTurnRoom](Java-API-Reference#createturnroom)
+* [SendMove](Java-API-Reference#sendmove)
 * [deleteRoom](Java-API-Reference#deleteroom)
 * [subscribeRoom](Java-API-Reference#subscriberoom)
 * [unsubscribeRoom](Java-API-Reference#unsubscriberoom)
@@ -47,6 +49,7 @@ Before going through the below API reference, it is recommended to take a quick 
 * [addNotificationListener](Java-API-Reference#addnotificationlistener)
 * [addUpdateRequestListener](Java-API-Reference#addupdaterequestlistener)
 * [getConnectionState](Java-API-Reference#getconnectionstate)
+* [addTurnBasedRoomRequestListener](Java-API-Reference#addturnbasedroomrequestlistener)
 
 ###initialize
 ```javascript
@@ -668,6 +671,23 @@ int DISCONNECTED = 2;
 **Returns**
 
 `int`
+
+###AddTurnBasedRoomRequestListener
+
+Adds (registers) the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendMove request. The object must implement the [TurnBasedRoomListener](C%23-API-Reference#turnbasedroomlistener) interface.
+
+```
+    public void AddTurnBasedRoomRequestListener(TurnBasedRoomListener listener)
+```
+
+**Parameters**
+
+``listener - listener object``
+
+**Returns**
+
+`void`
+
 
 ## WarpClient Events
 * [AllRoomsEvent](Java-API-Reference#allroomsevent)
