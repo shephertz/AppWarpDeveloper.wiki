@@ -1078,7 +1078,7 @@ public bool getNextTurn();
     public void onSendChatDone(byte result);
     /**
      * Invoked when a response for sendPrivateChat is received. Result of the 
-operation is passed as an argument of value WarpResponseResultCode.
+     * operation is passed as an argument of value WarpResponseResultCode.
      * @param result
      */
     public void onSendPrivateChatDone(byte result);
