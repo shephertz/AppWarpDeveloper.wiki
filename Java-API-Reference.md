@@ -1041,15 +1041,14 @@ public RoomData[] getRoomsData();
      */
     public void onChatReceived(ChatEvent event);
     /**
-     * Invoked when a joined user sends a chat request. Rooms subscribers 
-     * will receive this.
-     * @param event
-     */
-    public void onPrivateChatReceived(String sender, String message);
-    /**
      * Invoked when a private chat is received from the given sender.
      * @param sender
      * @param message
+     */
+    public void onPrivateChatReceived(String sender, String message);
+    /**
+     * Invoked when a updatePeers request is sent in one of the subscribed rooms.
+     * @param event
      */ 
     public void onUpdatePeersReceived(UpdateEvent event);
     /**
