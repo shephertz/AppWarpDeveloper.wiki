@@ -702,6 +702,7 @@ Adds (registers) the given listener object to the list of objects on which callb
 * [RoomData](Java-API-Reference#roomdata)
 * [UpdateEvent](Java-API-Reference#updateevent)
 * [MatchedRoomEvent](Java-API-Reference#matchedroomevent)
+* [MoveEvent](Java-API-Reference#moveevent)
 
 ###AllRoomsEvent
 
@@ -1071,7 +1072,7 @@ public bool getNextTurn();
 ###ChatRequestListener
 ```
     /**
-     * Result of SendChat request. The result value maps to a WarpResponseResultCode
+     * Result of sendChat request. The result value maps to a WarpResponseResultCode
      * @param result
      */
     public void onSendChatDone(byte result);
@@ -1140,6 +1141,11 @@ public bool getNextTurn();
      * @param lockProperties
      */
     public void onUserChangeRoomProperty(RoomData event, String username, Hashtable<String, Object> properties, Hashtable<String, String> lockProperties);
+    /**
+     * Invoked when a user's move is completed in a turn based room
+     * @param moveEvent
+     */
+    public void onMoveCompleted(MoveEvent moveEvent);
 ```
 
 ###TurnBasedRoomListener
