@@ -21,8 +21,8 @@ Before going through the below API reference, it is recommended to take a quick 
 * [joinRoomWithProperties](Java-API-Reference#joinroomwithproperties)
 * [leaveRoom](Java-API-Reference#leaveroom)
 * [createRoom](Java-API-Reference#createroom)
-* [CreateTurnRoom](Java-API-Reference#createturnroom)
-* [SendMove](Java-API-Reference#sendmove)
+* [createTurnRoom](Java-API-Reference#createturnroom)
+* [sendMove](Java-API-Reference#sendmove)
 * [deleteRoom](Java-API-Reference#deleteroom)
 * [subscribeRoom](Java-API-Reference#subscriberoom)
 * [unsubscribeRoom](Java-API-Reference#unsubscriberoom)
@@ -241,7 +241,7 @@ tableProperties - properties of room for matchmaking (pass null if not required)
 Sends a create turn based room request to the server with the given meta data. Result of the request is provided in the onCreateRoomDone callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects. If successful, this will create a dynamic turn based room at the server. These rooms lifetime is limited till the time users are inside it. Read more about [Rooms here](Basic-Concepts#rooms).
 
 ```
-    public void createTurnRoom(String name, String owner, int maxUsers, Dictionary<String, Object> tableProperties, int turnTime)
+    public void createTurnRoom(String name, String owner, int maxUsers, Hashtable<String, Object> tableProperties, int turnTime)
 ```
 
 **Parameters**
