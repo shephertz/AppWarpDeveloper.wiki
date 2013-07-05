@@ -233,6 +233,47 @@ tableProperties - properties of room for matchmaking (pass null if not required)
 
 `void`
 
+###CreateTurnRoom
+
+Sends a create turn based room request to the server with the given meta data. Result of the request is provided in the onCreateRoomDone callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects. If successful, this will create a dynamic turn based room at the server. These rooms lifetime is limited till the time users are inside it. Read more about [Rooms here](Basic-Concepts#rooms).
+
+```
+    public void CreateTurnRoom(String name, String owner, int maxUsers, Dictionary<String, Object> tableProperties, int turnTime)
+```
+
+**Parameters**
+
+```
+name - name of the room
+owner - owner of the room (behavior and usage of this meta property is up to the developer)
+maxUsers - number of maximum users allowed in the room
+tableProperties - properties of room (can be null)
+turnTime - the time (in seconds) allowed for a user to complete its turn and send a move.
+```
+
+**Returns**
+
+`void`
+
+###SendMove
+
+Sends a move to the server for the joined turn based room.Result of the request is provided in the onSendMoveDone callback of the registered [TurnBasedRoomListener](Java-API-Reference#turnbasedroomlistener) objects. If the joined user is not a turn based room or if its not the users turn, this request will fail. If successful, this will result in onMoveCompleted notification for all the subscribed users on the registered [NotifyListener](Java-API-Reference#notifylistener) objects.
+
+```
+    public void sendMove(String moveData)
+```
+
+**Parameters**
+
+```
+moveData - any meta data associated with the move
+```
+
+**Returns**
+
+`void`
+
+
 ###deleteRoom
 ```javascript
     public void deleteRoom(String roomId)
@@ -835,6 +876,26 @@ public byte getResult();
 
 public RoomData[] getRoomsData();
 ```
+
+###MoveEvent
+
+This event is raised when a move completed notification is received from a subscribed turn based room. It is passed in registered NotifyListener's onMoveCompleted method. It exposes the following properties
+
+* String moveData - The associated move data.
+* String sender - The sender of the move.
+* String RoomId - The id of the room in which the move was sent
+* String nextTurn - The username of the user whose turn it is now
+
+```
+public String getSender();
+
+public String getMoveData();
+
+public String getRoomId();
+
+public bool getNextTurn();
+```
+
 
 ## WarpClient Listeners
 * [ConnectionRequestListener](Java-API-Reference#connectionrequestlistener)
