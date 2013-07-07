@@ -276,7 +276,7 @@ Sends a unsubscribe room request to the server. Result of the request is provide
 
 ###sendChat
 
-Sends a chat message to the room (or lobby) in which the user is currently joined. Result of the request is provided in the onSendChatDone callback of the registered [ChatRequestListener](Objective-C-API-Reference#chatrequestlistener) objects. All users who are subscribed to the location in which the message is sent will get a onChatReceived event on their registered [NotifyListener](Objective-C-API-Reference#notifylistener) objects.
+Sends a chat message to the room (or lobby) in which the user is currently joined. Result of the request is provided in the onSendChatDone callback of the registered [ChatRequestListener](Objective-C-API-Reference#chatrequestlistener) objects. The size of each chat message is limited to 500 bytes. All users who are subscribed to the location in which the message is sent will get a onChatReceived event on their registered [NotifyListener](Objective-C-API-Reference#notifylistener) objects.
 
 ```
     -(void)sendChat:(NSString*)message
