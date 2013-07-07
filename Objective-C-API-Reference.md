@@ -24,7 +24,7 @@ Before going through the below API reference, it is recommended to take a quick 
 * [subscribeRoom](Objective-C-API-Reference#subscriberoom)
 * [unsubscribeRoom](Objective-C-API-Reference#unsubscriberoom)
 * [sendChat](Objective-C-API-Reference#sendchat)
-* [sendUpdate](Objective-C-API-Reference#sendupdate)
+* [sendUpdatePeers](Objective-C-API-Reference#sendupdatepeers)
 * [getLiveRoomInfo](Objective-C-API-Reference#getliveroominfo)
 * [getLiveUserInfo](Objective-C-API-Reference#getliveuserinfo)
 * [getLiveLobbyInfo](Objective-C-API-Reference#getlivelobbyinfo)
