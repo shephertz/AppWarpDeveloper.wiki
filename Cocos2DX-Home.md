@@ -4,13 +4,10 @@ Cocos2d-X is a popular cross-platform game engine. Using [**AppWarp**](http://ap
 
 AppWarp library is available as a simple source folder that can be added to your project and allows you to use the **C++ APIs**.
 
-*  <a href="http://blogs.shephertz.com/2013/04/30/make-real-time-multiplayer-games-using-unity3d/" target="_blank">Introduction Blog Post</a>
 *  [Registering and getting your Application keys](Using-AppHQ)
 *  [Understand AppWarp Concepts](Basic-Concepts)
-*  [**Adding leaderboard and other backend services**](Together-with-App42-Cloud)
-*  [Download Unity Asset](https://github.com/shephertz/AppWarpUnity/)
+*  [Download AppWarp Cocos2dx SDK source](https://github.com/shephertz/AppWarpUnity/)
 *  [Complete Sample Walkthrough](Unity-Sample-WalkThrough)
-*  [Watch Video Tutorial](http://www.youtube.com/watch?v=GZmVBDOO-eg)
 *  [Matchmaking and Room Properties Concepts](Match-Making-Basic-concept)
-*  [Using AppWarp C# SDK](C%23-Getting-Started)
-*  [AppWarp C# API Reference](C%23-API-Reference)
+*  [Using AppWarp C++ SDK](Cpp-Getting-Started)
+*  [AppWarp C++ API Reference](Cpp-API-Reference)
