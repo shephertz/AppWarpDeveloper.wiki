@@ -79,6 +79,5 @@ void setNotificationListener(NotificationListener *listener);
     AppWarp::ResultCode::api_not_found = 8;
 ```
 
-Appwarp also allows you to set custom data for users and rooms through the methods setCustomUserData() and setCustomRoomData(). To retrieve the custom data and other information WarpClient comprises getLiveUserInfo() and getLiveRoomInfo() methods.
 
 [**Back to Developer Home**](http://shephertz.github.io/AppWarpDeveloper/)
