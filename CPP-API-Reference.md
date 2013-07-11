@@ -15,7 +15,8 @@
 * [unsubscribeLobby](CPP-API-Reference#unsubscribelobby)
 * [joinRoom](CPP-API-Reference#joinroom)
 * [joinRoomWithNUser](CPP-API-Reference#joinroomwithnuser)
-* [joinRoomWithProperties](CPP-API-Reference#joinroomwithproperties)
+* [joinRoomWithNUser](CPP-API-Reference#joinroomwithnuser)
+* [joinRoomInUserRange](CPP-API-Reference#joinroominuserrange)
 * [leaveRoom](CPP-API-Reference#leaveroom)
 * [createRoom](CPP-API-Reference#createroom)
 * [deleteRoom](CPP-API-Reference#deleteroom)
@@ -32,6 +33,7 @@
 * [getOnlineUsers](CPP-API-Reference#getonlineusers)
 * [getAllRooms](CPP-API-Reference#getallrooms)
 * [getRoomWithNUser](CPP-API-Reference#getroomwithnuser)
+* [getRoomsInUserRange](CPP-API-Reference#getroomsinuserrange)
 * [getRoomWithProperties](CPP-API-Reference#getroomwithproperties)
 * [setZoneRequestListener](CPP-API-Reference#setzonerequestlistener)
 * [setRoomRequestListener](CPP-API-Reference#setroomrequestlistener)
@@ -178,7 +180,22 @@ Sends a join room request to the server. Result of the request is provided in th
 ```c++
     void joinRoomWithNUser(int userCount);
 ```
+_**Deprecate**_ 
 Sends a join room request to the server with the condition that the room must have at least the given number of users. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](CPP-API-Reference#roomrequestlistener). This is useful is supporting quick play modes.  
+
+**Parameters**
+
+`userCount- number of users in room to be joined`
+
+**Returns**
+
+`void`
+
+###joinRoomInUserRange
+```c++
+    void joinRoomInUserRange(int minJoinedUsers, int maxJoinedUsers, bool maxPreferred);
+```
+sends a join room request to the server for any room that currently has joined users in the range given. maxPreferred indicates the preference in the case that multiple rooms with the desired params are found. The result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](CPP-API-Reference#roomrequestlistener). This is useful is supporting quick play modes.  
 
 **Parameters**
 
@@ -433,6 +450,23 @@ Retrieves information of the rooms that contain at least _n_ users in them. Resu
 **Parameters**
 
 `userCount- number of users in room to be joined`
+
+**Returns**
+
+`void`
+
+###getRoomsInUserRange
+```c++
+    void getRoomsInUserRange(int minJoinedUsers, int maxJoinedUsers);
+```
+Retrieves information of the rooms that contain currently have joined users in the range given. Result is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](CPP-API-Reference#zonerequestlistener) objects. This is useful in building a filtered list of rooms.
+
+
+**Parameters**
+
+`minJoinedUsers- minimum number of users in room to be joined`
+
+`maxJoinedUsers- maximum number of users in room to be joined`
 
 **Returns**
 
