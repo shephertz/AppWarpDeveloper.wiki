@@ -30,6 +30,8 @@
 * [setCustomUserData](CPP-API-Reference#setcustomuserdata)
 * [setCustomRoomData](CPP-API-Reference#setcustomroomdata)
 * [updateRoomProperties](CPP-API-Reference#updateroomproperties)
+* [lockProperties](CPP-API-Reference#lockproperties)
+* [unlockProperties](CPP-API-Reference#unlockproperties)
 * [getOnlineUsers](CPP-API-Reference#getonlineusers)
 * [getAllRooms](CPP-API-Reference#getallrooms)
 * [getRoomWithNUser](CPP-API-Reference#getroomwithnuser)
@@ -428,6 +430,40 @@ Updates the properties associated with the given room on the server. Result is p
 roomId - Id of the room
 tableProperties - properties that will be set for the room
 removeArray - properties that will be removed for the room
+```
+
+**Returns**
+
+`void`
+
+###lockProperties
+```c++
+   void lockProperties(std::map<std::string, std::string> properties);
+```
+
+Lock the properties associated with the joined room on the server for requested user. Result is provided in the onLockPropertyDone callback of the registered [RoomRequestListener](CPP-API-Reference#roomrequestlistener) objects. Lock properties will fail if any other user has lock on same property, otherwise property will be added in lockTable with owner name. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](CPP-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room.
+
+**Parameters**
+
+```
+properties - properties and their values to be locked
+```
+
+**Returns**
+
+`void`
+
+###unlockProperties
+```c++
+   void unlockProperties(std::vector<std::string> properties);
+```
+
+Unlock the properties associated with the joined room on the server for requested user. Result is provided in the onUnlockPropertyDone callback of the registered [RoomRequestListener](CPP-API-Reference#roomrequestlistener) objects. Unlock properties will fail if any other user has lock on same property, otherwise property will be removed from lock table. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](CPP-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room.
+
+**Parameters**
+
+```
+properties - vector of properties to be unlocked
 ```
 
 **Returns**
@@ -1017,7 +1053,7 @@ This event is raised in response to requests for matchmaking request(getRoomwith
      * @param username
 	 * @param properties
      */
-    public void onUserChangeRoomProperty(AppWarp::room event, std::string username,std::map<std::string, std::string> properties);
+    public void onUserChangeRoomProperty(AppWarp::room event, std::string username,std::map<std::string, std::string> properties, std::map<std::string, std::string> lockTable);
 ```
 
 ## WarpClient Event Result Codes
