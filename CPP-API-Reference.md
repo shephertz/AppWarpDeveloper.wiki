@@ -22,6 +22,7 @@
 * [subscribeRoom](CPP-API-Reference#subscriberoom)
 * [unsubscribeRoom](CPP-API-Reference#unsubscriberoom)
 * [sendChat](CPP-API-Reference#sendchat)
+* [sendPrivateChat](CPP-API-Reference#sendprivatechat)
 * [sendUpdatePeers](CPP-API-Reference#sendupdatePeers)
 * [getLiveRoomInfo](CPP-API-Reference#getliveroominfo)
 * [getLiveUserInfo](CPP-API-Reference#getliveuserinfo)
@@ -301,6 +302,23 @@ Sends a chat message to the room (or lobby) in which the user is currently joine
 
 **Parameters**
 
+`message - message to be send`
+
+**Returns**
+
+`void`
+
+###sendPrivateChat
+```c++
+    void sendPrivateChat(std::string toUser, std::string message)
+```
+
+Sends a private message to the given user if its online. Result of the request is provided in the onSendPrivateChatDone callback of the registered [ChatRequestListener](CPP-API-Reference#chatrequestlistener) objects. The sender and receiver don't need to be in the same room or lobby for the private message to be delivered. This is useful in building invite/challenge friend like scenarios. If successful, the receiver will get a onPrivateChatReceived event on its registered NotifyListener objects.
+
+
+**Parameters**
+
+`toUser - the recipient of the private chat`
 `message - message to be send`
 
 **Returns**
@@ -931,6 +949,12 @@ This event is raised in response to requests for matchmaking request(getRoomwith
      * @param result
      */
     public void onSendChatDone(int result);
+
+    /**
+     * Result of SendPrivateChat request. The result value maps to a WarpResponseResultCode
+     * @param result
+     */
+    public void onSendPrivateChatDone(int result);
 ```
 
 ###NotifyListener
