@@ -6,7 +6,7 @@ AppWarp library is available as a simple source folder that can be added to your
 
 *  [Registering and getting your Application keys](Using-AppHQ)
 *  [Understand AppWarp Concepts](Basic-Concepts)
-*  [AppWarp Cocos2dx SDK and project setup](https://github.com/shephertz/AppWarpCocos2DX)
+*  [**AppWarp Cocos2dx SDK and project setup**](https://github.com/shephertz/AppWarpCocos2DX)
 *  [Complete Sample Walkthrough](Cocos2dx-Sample-WalkThrough)
 *  [Matchmaking and Room Properties Concepts](Match-Making-Basic-concept)
 *  [Using AppWarp C++ SDK](Cpp-Getting-Started)
