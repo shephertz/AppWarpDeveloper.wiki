@@ -179,7 +179,7 @@ Sends a join room request to the server. Result of the request is provided in th
 ```c++
     void joinRoomWithNUser(int userCount);
 ```
-_**Deprecate**_ 
+_**Deprecated**_ 
 Sends a join room request to the server with the condition that the room must have at least the given number of users. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](CPP-API-Reference#roomrequestlistener). This is useful is supporting quick play modes.  
 
 **Parameters**
@@ -443,6 +443,7 @@ Retrieves the room ids of all the rooms on the server. Result is provided in the
 ```c++
     void getRoomWithNUser(int userCount);
 ```
+_**Deprecated**_ 
 Retrieves information of the rooms that contain at least _n_ users in them. Result is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](CPP-API-Reference#zonerequestlistener) objects. This is useful in building a filtered list of rooms.
 
 
