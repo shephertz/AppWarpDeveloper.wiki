@@ -319,6 +319,7 @@ Sends a private message to the given user if its online. Result of the request i
 **Parameters**
 
 `toUser - the recipient of the private chat`
+
 `message - message to be send`
 
 **Returns**
