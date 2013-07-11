@@ -15,7 +15,7 @@
 * [unsubscribeLobby](CPP-API-Reference#unsubscribelobby)
 * [joinRoom](CPP-API-Reference#joinroom)
 * [joinRoomWithNUser](CPP-API-Reference#joinroomwithnuser)
-* [joinRoomWithNUser](CPP-API-Reference#joinroomwithnuser)
+* [joinRoomInUserRange](CPP-API-Reference#joinroominuserrange)
 * [joinRoomInUserRange](CPP-API-Reference#joinroominuserrange)
 * [leaveRoom](CPP-API-Reference#leaveroom)
 * [createRoom](CPP-API-Reference#createroom)
