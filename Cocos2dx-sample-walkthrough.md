@@ -168,6 +168,7 @@ void HelloWorld::sendData(float x, float y, float duration)
 ``` 
 Here We are sending x and y values of the touch point according to the remote player's frame of reference as well as the duration in which the projectile need to go beyond the screen. The data is a string where characters "x" and "d"  are used as separators. This message is received by all players in the room and they can then update their UI in turn.
 When we receive remote messages we need to write some code to update the remote player's position or projectile depending on the message received. Here is the code snippet which handles it in the HelloWorldScene.cpp file
+
 ```
 void HelloWorld::onChatReceived(AppWarp::chat chatevent)
 {
@@ -205,8 +206,7 @@ void HelloWorld::updateEnemyStatus(CCPoint destination,float actualDuration)
     target->setTag(3);
     _targets->addObject(target);
 }
-
 ```
 
 That's it! We saw how you can simply integrate the AppWarp library and add real-time communication to your game.
-[Back to AppWarp Cocos2dx Home](https://github.com/shephertz/AppWarpDeveloper/wiki/AS3-Home)
+[Back to AppWarp Cocos2dx Home](https://github.com/shephertz/AppWarpDeveloper/wiki/Cocos2DX-Home)
