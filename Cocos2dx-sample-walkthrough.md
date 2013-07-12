@@ -164,8 +164,8 @@ void HelloWorld::sendData(float x, float y, float duration)
     str <<x << "x" <<y << "d" << duration;
     warpClientRef->sendChat(str.str());
 }
+```
 
-``` 
 Here We are sending x and y values of the touch point according to the remote player's frame of reference as well as the duration in which the projectile need to go beyond the screen. The data is a string where characters "x" and "d"  are used as separators. This message is received by all players in the room and they can then update their UI in turn.
 When we receive remote messages we need to write some code to update the remote player's position or projectile depending on the message received. Here is the code snippet which handles it in the HelloWorldScene.cpp file
 
@@ -185,7 +185,6 @@ void HelloWorld::onChatReceived(AppWarp::chat chatevent)
         updateEnemyStatus(ccp(x,y), dest);
     }
 }
-
 void HelloWorld::updateEnemyStatus(CCPoint destination,float actualDuration)
 {
     enemy->setOpacity(255);
