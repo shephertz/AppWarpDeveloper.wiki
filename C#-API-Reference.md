@@ -29,7 +29,7 @@ Before going through the below API reference, it is recommended to take a quick 
 * [UnSubscribeRoom](C%23-API-Reference#unsubscriberoom)
 * [SendChat](C%23-API-Reference#sendchat)
 * [SendPrivateChat](C%23-API-Reference#sendprivatechat)
-* [SendUpdate](C%23-API-Reference#sendupdate)
+* [SendUpdatePeers](C%23-API-Reference#sendupdatepeers)
 * [GetLiveRoomInfo](C%23-API-Reference#getliveroominfo)
 * [GetLiveUserInfo](C%23-API-Reference#getliveuserinfo)
 * [GetLiveLobbyInfo](C%23-API-Reference#getlivelobbyinfo)
