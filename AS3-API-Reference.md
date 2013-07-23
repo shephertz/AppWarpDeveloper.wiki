@@ -25,7 +25,7 @@ Before going through the below API reference, it is recommended to take a quick 
 * [subscribeRoom](AS3-API-Reference#subscriberoom)
 * [unsubscribeRoom](AS3-API-Reference#unsubscriberoom)
 * [sendChat](AS3-API-Reference#sendchat)
-* [sendUpdatePeers](AS3-API-Reference#sendupdatePeers)
+* [sendUpdate](AS3-API-Reference#sendupdate)
 * [getLiveRoomInfo](AS3-API-Reference#getliveroominfo)
 * [getLiveUserInfo](AS3-API-Reference#getliveuserinfo)
 * [getLiveLobbyInfo](AS3-API-Reference#getlivelobbyinfo)
@@ -278,9 +278,9 @@ Sends a chat message to the room (or lobby) in which the user is currently joine
 
 `void`
 
-###sendupdatePeers
+###sendupdate
 ```as3
-    public function sendUpdatePeers(update:ByteArray):void;
+    public function sendUpdate(update:ByteArray):void;
 ```
 Sends a byte array update message to room in which the user is currently joined. Result of the request is provided in the onSendUpdateDone callback of the registered [UpdateRequestListener](AS3-API-Reference#updaterequestlistener) objects. All users who are subscribed to the room in which the update is sent will get a onUpdatePeersReceived event on their registered [NotifyListener](AS3-API-Reference#notifylistener) objects. This is useful if developers want to send their own binary encoded data across and is useful in minimizing the payload exchanged between the clients and AppWarp cloud server. The frequency at which these messages can be processed is not restricted by the server. However, the latency involved is largely determined by the client's bandwidth.
 
@@ -510,7 +510,7 @@ Registers the given listener object to the list of objects on which callbacks wi
 
 ###setUpdateRequestListener
 
-Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendUpdatePeers request. The object must implement the [UpdateRequestListener](AS3-API-Reference#updaterequestlistener) interface.
+Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendUpdate request. The object must implement the [UpdateRequestListener](AS3-API-Reference#updaterequestlistener) interface.
 
 ```as3
     public function AddUpdateRequestListener(listener:UpdateRequestListener):void;
@@ -859,7 +859,7 @@ This event is raised in response to requests for matchmaking request(getRoomwith
 ###UpdateRequestListener
 ```as3
     /**
-     * Result of SendUpdatePeers request. The result value maps to a WarpResponseResultCode
+     * Result of SendUpdate request. The result value maps to a WarpResponseResultCode
      * @param result
      */
     public function onSendUpdateDone(result:int):void;
@@ -963,7 +963,7 @@ The resource for which the request was intended is not known to the server. For 
 
 **RESOURCE_MOVED**
 
-The resource for which the request was intended to has moved to a state where it can't process the request. For example, if a client sends a chat or updatePeers message and the connected user is not present in any room.
+The resource for which the request was intended to has moved to a state where it can't process the request. For example, if a client sends a chat or sendUpdate message and the connected user is not present in any room.
 
 **UNKNOWN_ERROR**
 
