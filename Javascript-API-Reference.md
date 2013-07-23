@@ -21,7 +21,7 @@
 * [unsubscribeRoom](Javascript-API-Reference#unsubscriberoom)
 * [sendChat](Javascript-API-Reference#sendchat)
 * [sendPrivateChat](Javascript-API-Reference#sendprivatechat)
-* [sendUpdatePeers](Javascript-API-Reference#sendupdatePeers)
+* [sendUpdate](Javascript-API-Reference#sendupdate)
 * [getLiveRoomInfo](Javascript-API-Reference#getliveroominfo)
 * [getLiveUserInfo](Javascript-API-Reference#getliveuserinfo)
 * [getLiveLobbyInfo](Javascript-API-Reference#getlivelobbyinfo)
@@ -298,7 +298,7 @@ Sends a private message to the given user if its online. Result of the request i
 
 `void`
 
-###sendupdatePeers
+###sendUpdate
 ```javascript
     WarpClient.sendUpdate(update);
 ```
@@ -584,7 +584,7 @@ Registers the given listener object to the list of objects on which callbacks wi
 
 ###addUpdateRequestListener
 
-Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a SendUpdatePeers request. The object must implement the [UpdateRequestListener](Javascript-API-Reference#updaterequestlistener) interface.
+Registers the given listener object to the list of objects on which callbacks will be invoked when a response from the server is received for a sendUpdate request. The object must implement the [UpdateRequestListener](Javascript-API-Reference#updaterequestlistener) interface.
 
 ```javascript
     WarpClient.AddUpdateRequestListener(listener)
