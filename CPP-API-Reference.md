@@ -23,7 +23,7 @@
 * [unsubscribeRoom](CPP-API-Reference#unsubscriberoom)
 * [sendChat](CPP-API-Reference#sendchat)
 * [sendPrivateChat](CPP-API-Reference#sendprivatechat)
-* [sendUpdatePeers](CPP-API-Reference#sendupdatePeers)
+* [sendUpdatePeers](CPP-API-Reference#sendupdatepeers)
 * [getLiveRoomInfo](CPP-API-Reference#getliveroominfo)
 * [getLiveUserInfo](CPP-API-Reference#getliveuserinfo)
 * [getLiveLobbyInfo](CPP-API-Reference#getlivelobbyinfo)
@@ -328,7 +328,7 @@ Sends a private message to the given user if its online. Result of the request i
 
 `void`
 
-###sendupdatePeers
+###sendUpdatePeers
 ```c++
     void sendUpdatePeers(byte* update, int updateLength);
 ```
