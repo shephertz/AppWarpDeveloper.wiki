@@ -262,7 +262,7 @@ Sends a chat message to room in which the user is currently joined. Result of th
 ```C++
     void sendUpdatePeers(byte* update, int updateLength);
 ```
-Sends a custom update message to room in which the user is currently joined. Result of the request is provided in the onSendUpdateDone callback of the UpdateListener.
+Sends a custom update message to room in which the user is currently joined. Result of the request is provided in the onSendUpdateDone callback of the UpdateListener. The frequency at which these messages can be processed is not restricted by the server. However, the latency involved is largely determined by the client's bandwidth.
 
 **Parameters**
 
