@@ -351,7 +351,7 @@ Sends a private message to the given user if its online. Result of the request i
 
 `void`
 
-###sendupdatePeers
+###sendUpdatePeers
 ```javascript
     public void sendUpdatePeers(byte[] update)
 ```
