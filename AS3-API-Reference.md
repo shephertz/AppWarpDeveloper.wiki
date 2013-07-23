@@ -278,7 +278,7 @@ Sends a chat message to the room (or lobby) in which the user is currently joine
 
 `void`
 
-###sendupdate
+###sendUpdate
 ```as3
     public function sendUpdate(update:ByteArray):void;
 ```
