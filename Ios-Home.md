@@ -6,6 +6,7 @@ Using [AppWarp](http://appwarp.shephertz.com), developers can now add realtime c
 *  [Registering and getting your Application keys](Using-AppHQ)
 *  [**Adding leaderboard and other backend services**](Together-with-App42-Cloud)
 *  [Basic Concepts](Basic-Concepts)
+*  [Room Properties and Matchmaking](Match-Making-Basic-concept)
 *  [Real-time turn based gaming](Turn-based-gaming)
 *  [Using iOS SDK](Objective-C-Getting-Started)
 *  [iOS API Reference](Objective-C-API-Reference)
