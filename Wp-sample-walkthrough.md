@@ -38,7 +38,7 @@ JoinPage.xaml
 1. This is Home page of Game.
 2. User click on Join Game on this page and settings related to game are updated.
 
-   [Home Or Join Game Page](https://github.com/shephertz/Tutorials_WP_7_8/blob/master/TicTacToeAppWarp/Images/SampleWalk-Through/JoinGame.jpg)
+   ![Home Or Join Game Page](https://raw.github.com/shephertz/Tutorials_WP_7_8/master/TicTacToeAppWarp/Images/SampleWalk-Through/JoinGame.jpg)
 
 3. It initializes the SDK with your applications credentials.
 ```
@@ -250,7 +250,7 @@ public class MoveMessage
 
     }
 ```
-[Game Over Scenario](https://github.com/shephertz/Tutorials_WP_7_8/blob/master/TicTacToeAppWarp/Images/SampleWalk-Through/GameOver.jpg)
+[Game Over Scenario](https://raw.github.com/shephertz/Tutorials_WP_7_8/master/TicTacToeAppWarp/Images/SampleWalk-Through/GameOver.jpg)
 
 **BasePage**
 
