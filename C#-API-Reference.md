@@ -102,7 +102,7 @@ Disconnects the connection with the AppWarp server. The result for this request 
 
 ###GetConnectionState
 
-Queries the connection state of the client with the server. The returned byte value should be interpreted as  [WarpConnectionState](C%23-API-Reference#warpclient-connection-state).
+Queries the connection state of the client with the server. The returned byte value should be interpreted as  [WarpConnectionState](C%23-API-Reference#warpclient-connection-states).
 
 ```
     public byte GetConnectionState()
