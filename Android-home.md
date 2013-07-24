@@ -6,6 +6,7 @@ Using [AppWarp](http://appwarp.shephertz.com), developers can now add realtime c
 *  [**Basic Concepts**](Basic-Concepts)
 *  [Adding leaderboard and other backend services](Together-with-App42-Cloud)
 *  [Room Properties and Matchmaking](Match-Making-Basic-concept)
+*  [Real-time turn based gaming](Turn-based-gaming)
 *  [Using Android Java SDK](Java-Getting-Started)
 *  [Android Java API Reference](Java-API-Reference)
 *  [**Download SDK**](https://github.com/shephertz/AppWarp_Android_SDK_JAR/)
