@@ -250,7 +250,7 @@ public class MoveMessage
 
     }
 ```
-[Game Over Scenario](https://raw.github.com/shephertz/Tutorials_WP_7_8/master/TicTacToeAppWarp/Images/SampleWalk-Through/GameOver.jpg)
+![Game Over Scenario](https://raw.github.com/shephertz/Tutorials_WP_7_8/master/TicTacToeAppWarp/Images/SampleWalk-Through/GameOver.jpg)
 
 **BasePage**
 
