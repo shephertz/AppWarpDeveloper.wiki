@@ -5,7 +5,7 @@ Using [AppWarp](http://appwarp.shephertz.com), developers can now add realtime c
 *  [Registering and getting your Application keys](Using-AppHQ)
 *  [**Basic Concepts**](Basic-Concepts)
 *  [**Adding leaderboard and other backend services**](Together-with-App42-Cloud)
-*  [Matchmaking Concepts in AppWarp](Match-Making-Basic-concept)
+*  [Room Properties and Matchmaking](Match-Making-Basic-concept)
 *  [Using Android Java SDK](Java-Getting-Started)
 *  [Android Java API Reference](Java-API-Reference)
 *  [**Download SDK**](https://github.com/shephertz/AppWarp_Android_SDK_JAR/)
