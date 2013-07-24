@@ -17,6 +17,7 @@ Before going through the below API reference, it is recommended to take a quick 
 * [unsubscribeLobby](Reference#unsubscribelobby)
 * [joinRoom](Objective-C-API-Reference#joinroom)
 * [joinRoomWithNUser](Objective-C-API-Reference#joinroomwithnuser)
+* [joinRoomInRange](Objective-C-API-Reference#joinroominrange)
 * [joinRoomWithProperties](Objective-C-API-Reference#joinroomwithproperties)
 * [leaveRoom](Objective-C-API-Reference#leaveroom)
 * [createRoom](Objective-C-API-Reference#createroom)
@@ -174,6 +175,26 @@ Sends a join room request to the server with the condition that the room must ha
 **Returns**
 
 `void`
+
+
+###joinRoomInRange
+```
+    -(void)joinRoomInRangeBetweenMinUsers:(int)minUsers andMaxUsers:(int)maxUsers maxPrefered:(BOOL)maxPrefered
+```
+Sends a join room request to the server with the condition that the room must have at least minUsers and at Most maxUsers. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener). This is useful is supporting quick play modes.  
+
+**Parameters**
+
+`minUsers- number of minimum users in room to be joined`
+
+`maxUsers- number of maximum users in room to be joined`
+
+`maxPreferred- flag to specify search priority for room to be joined`
+
+**Returns**
+
+`void`
+
 
 ###joinRoomWithProperties
 
