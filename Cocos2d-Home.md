@@ -5,6 +5,7 @@ Cocos2D is a popular open source framework for building iPhone games. Its quite 
 *  <a href="http://blogs.shephertz.com/2013/01/20/make-realtime-multiplayer-games-using-cocos2d/" target="_blank">Introduction Blog Post</a>
 *  [Registering and getting your Application keys](Using-AppHQ)
 *  [Basic Concepts](Basic-Concepts)
+*  [Real-time turn based gaming](Turn-based-gaming)
 *  [**Adding leaderboard and other backend services**](Together-with-App42-Cloud)
 *  [Using iOS SDK](Objective-C-Getting-Started)
 *  [iOS API Reference](Objective-C-API-Reference)
