@@ -25,7 +25,7 @@ This API is used to send the player's move and will result in onMoveCompleted no
 
 This is the event raised on the registered notification listener when a player successfully makes a move or a turn expires. The move event object contains the following information
 
-String moveData - The associated move data.
-String sender - The sender of the move.
-String RoomId - The id of the room in which the move was sent
-String nextTurn - The username of the user whose turn it is now
+*moveData - The associated move data.
+*sender - The sender of the move.
+*RoomId - The id of the room in which the move was sent
+*nextTurn - The username of the user whose turn it is now
