@@ -12,6 +12,7 @@ Before going through the below API reference, it is recommended to take a quick 
 * [Initialize](C%23-API-Reference#initialize)
 * [Connect](C%23-API-Reference#connect)
 * [Disconnect](C%23-API-Reference#disconnect)
+* [GetConnectionState](C%23-API-Reference#getconnectionstate)
 * [JoinLobby](C%23-API-Reference#joinlobby)
 * [LeaveLobby](C%23-API-Reference#leavelobby) 
 * [SubscribeLobby](C%23-API-Reference#subscribelobby)
@@ -98,6 +99,20 @@ Disconnects the connection with the AppWarp server. The result for this request 
 
 `void`
 
+
+###GetConnectionState
+
+Queries the connection state of the client with the server. The returned byte value should be interpreted as  [WarpConnectionState](C%23-API-Reference#warpclient-connection-state).
+
+```
+    public byte GetConnectionState()
+```
+
+**Parameters**
+
+**Returns**
+
+`byte`
 
 ###JoinLobby
 
