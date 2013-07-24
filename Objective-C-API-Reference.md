@@ -36,6 +36,7 @@ Before going through the below API reference, it is recommended to take a quick 
 * [getAllRooms](Objective-C-API-Reference#getallrooms)
 * [getRoomWithNUser](Objective-C-API-Reference#getroomwithnuser)
 * [getRoomWithProperties](Objective-C-API-Reference#getroomwithproperties)
+* [getRoomInRange](Objective-C-API-Reference#getroominrange)
 * [updateRoom](Objective-C-API-Reference#updateroom)
 * [lockRoomProperties](Objective-C-API-Reference#lockroomproperties)
 * [unlockRoomProperties](Objective-C-API-Reference#unlockroomproperties)
@@ -492,6 +493,23 @@ properties - properties of the room to be joined.
 
 `void`
 
+###getRoomInRange
+```
+    -(void)getRoomInRangeBetweenMinUser:(int)minUsers andMaxUser:(int)maxUsers
+```
+Retrieves information of the rooms that contain at least minUsers and at most maxUsers in them. Result is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](Objective-C-API-Reference#zonerequestlistener) objects. This is useful in building a filtered list of rooms.
+
+**Parameters**
+
+`minUsers- number of minimun users in room to be joined`
+
+`maxUsers- number of maximum users in room to be joined`
+
+**Returns**
+
+`void`
+
+
 ###updateRoom
 
 Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the registered [RoomRequestListener](Objective-C-API-Reference#roomrequestlistener) objects. Properties which are not found on the server, will be added while properties which are already present will simply be updated with the new values. You can also specify the list of properties that you want to remove from the remove. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](Objective-C-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room. 
@@ -912,6 +930,19 @@ This event is raised in response to requests for matchmaking request (getRoomwit
    * @param event
    */
   -(void)onUpdatePropertyDone:(LiveRoomInfoEvent*)event;
+
+  /*
+   * Invoked in response to lock room property to any room.
+   * @param result
+   */
+  -(void)onLockPropertiesDone:(Byte)result;
+
+ /*
+  * Invoked in response to unlock room property to any room.
+  * @param result
+  */
+  -(void)onUnlockPropertiesDone:(Byte)result;
+
 ```
 
 ###ZoneRequestListener
@@ -1004,6 +1035,13 @@ This event is raised in response to requests for matchmaking request (getRoomwit
      * @param result
      */
     -(void)onSendChatDone:(Byte)result;
+
+    /**
+     * Invoked when a response for sendPrivateChat is received. Result of the 
+     * operation is passed as an argument of value WarpResponseResultCode.
+     * @param result
+     */
+    -(void)onSendPrivateChatDone:(Byte)result;
 ```
 
 ###NotifyListener
@@ -1051,6 +1089,14 @@ This event is raised in response to requests for matchmaking request (getRoomwit
      * @param event
      */
     -(void)onChatReceived:(ChatEvent*)chatEvent;
+
+    /**
+     * Invoked when a private chat is received from the given sender.
+     * @param sender
+     * @param message
+     */
+    -(void)onPrivateChatReceived:(NSString*)message fromUser:(NSString*)senderName;
+
     /**
      * Invoked when a joined user sends a updatePeers request. Rooms subscribers 
      * will receive this.
@@ -1058,12 +1104,15 @@ This event is raised in response to requests for matchmaking request (getRoomwit
      */
     -(void)onUpdatePeersReceived:(UpdateEvent*)updateEvent;
     /**
-     * Invoked when a user change room property. Lobby and the concerned room subscribers 
+     * Invoked when a user change room property. Lobby and the concerned room subscribers
      * will receive this.
      * @param event
      * @param username
+     * @param properties
+     * @param lockedProperties
      */
-    -(void)onUserChangeRoomProperty:(RoomData*)event username:(NSString*)username properties:(NSDictionary*)properties;
+    -(void)onUserChangeRoomProperty:(RoomData*)event username:(NSString*)username properties:
+      (NSDictionary*)properties lockedProperties:(NSDictionary*)lockedProperties;
 
 ```
 
