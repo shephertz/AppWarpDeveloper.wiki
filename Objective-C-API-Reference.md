@@ -37,6 +37,8 @@ Before going through the below API reference, it is recommended to take a quick 
 * [getRoomWithNUser](Objective-C-API-Reference#getroomwithnuser)
 * [getRoomWithProperties](Objective-C-API-Reference#getroomwithproperties)
 * [updateRoom](Objective-C-API-Reference#updateroom)
+* [lockRoomProperties](Objective-C-API-Reference#lockroomproperties)
+* [unlockRoomProperties](Objective-C-API-Reference#unlockroomproperties)
 * [addConnectionRequestListener](Objective-C-API-Reference#addconnectionrequestlistener)
 * [addZoneRequestListener](Objective-C-API-Reference#addzonerequestlistener)
 * [addRoomRequestListener](Objective-C-API-Reference#addroomrequestlistener)
@@ -182,7 +184,7 @@ Sends a join room request to the server with the condition that the room must ha
 ```
     -(void)joinRoomInRangeBetweenMinUsers:(int)minUsers andMaxUsers:(int)maxUsers maxPrefered:(BOOL)maxPrefered
 ```
-Sends a join room request to the server with the condition that the room must have at least minUsers and at Most maxUsers. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener). This is useful is supporting quick play modes.  
+Sends a join room request to the server with the condition that the room must have at least minUsers and at Most maxUsers. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](Objective-C-API-Reference#roomrequestlistener). This is useful is supporting quick play modes.  
 
 **Parameters**
 
@@ -541,6 +543,41 @@ Adds (registers) the given listener object to the list of objects on which callb
 **Returns**
 
 `void`
+
+###lockRoomProperties
+```
+   -(void)lockRoomProperties:(NSDictionary*)lockProperties
+```
+Lock the properties associated with the joined room on the server for requested user. Result is provided in the onLockPropertyDone callback of the registered [RoomRequestListener](Objective-C-API-Reference#roomrequestlistener) objects. Lock properties will fail if any other user has lock on same property, otherwise property will be added in lockTable with owner name. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](Objective-C-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room. 
+
+
+**Parameters**
+
+```
+lockProperties - properties to be lock for the room
+```
+
+**Returns**
+
+`void`
+
+###unlockRoomProperties
+```
+   -(void)unlockRoomProperties:(NSArray*) unlockProperties
+```
+Unlock the properties associated with the joined room on the server for requested user. Result is provided in the onUnlockPropertyDone callback of the registered [RoomRequestListener](Objective-C-API-Reference#roomrequestlistener) objects. Unlock properties will fail if any other user has lock on same property, otherwise property will be removed from lock table. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](Objective-C-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room. 
+
+
+**Parameters**
+
+```
+unlockProperties - properties to be unlock for the room
+```
+
+**Returns**
+
+`void`
+
 
 ###addRoomRequestListener
 
