@@ -6,6 +6,7 @@ Before going through the below API reference, it is recommended to take a quick 
 * [**WarpClient Events**](C%23-API-Reference#warpclient-events)
 * [**WarpClient Listeners**](C%23-API-Reference#warpclient-listeners)
 * [**WarpClient Event Result Codes**](C%23-API-Reference#warpclient-event-result-codes)
+* [**WarpClient Connection States**](C%23-API-Reference#warpclient-connection-states)
 
 ## WarpClient APIs
 * [Initialize](C%23-API-Reference#initialize)
@@ -1215,3 +1216,22 @@ This occurs if the parameters passed to the request are invalid. For example if 
 **CONNECTION_ERR**
 
 This occurs if the underlying TCP connection with AppWarp cloud service got broken. The client will need to reconnect to the service and retry the operation. 
+
+## WarpClient Connection States
+```csharp
+        public const byte DISCONNECTED = 0;
+        public const byte CONNECTED = 1;
+        public const byte CONNECTING = 2;
+```
+
+**DISCONNECTED**
+
+This state indicates that the client is disconnected from the server. It can happen if the client looses internet connectivity or if the application calls disconnect. In this state, the application is allowed to call connect.
+
+**CONNECTED**
+
+The state indicates that the client is connected to the appwarp server. A call to connect in this state will fail. The application must call disconnect first if it wants to (re)connect with a different name for example. 
+
+**CONNECTING**
+
+This is a transient state the client is in just after calling connect and before moving to either a connected or disconnected state. A call to (re)connect in this state will fail.
