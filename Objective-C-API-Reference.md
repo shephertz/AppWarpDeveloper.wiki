@@ -25,6 +25,7 @@ Before going through the below API reference, it is recommended to take a quick 
 * [subscribeRoom](Objective-C-API-Reference#subscriberoom)
 * [unsubscribeRoom](Objective-C-API-Reference#unsubscriberoom)
 * [sendChat](Objective-C-API-Reference#sendchat)
+* [sendPrivateChat](Objective-C-API-Reference#sendprivatechat)
 * [sendUpdatePeers](Objective-C-API-Reference#sendupdatepeers)
 * [getLiveRoomInfo](Objective-C-API-Reference#getliveroominfo)
 * [getLiveUserInfo](Objective-C-API-Reference#getliveuserinfo)
@@ -310,6 +311,25 @@ Sends a chat message to the room (or lobby) in which the user is currently joine
 **Returns**
 
 `void`
+
+###SendPrivateChat
+
+Sends a private message to the given user if its online. Result of the request is provided in the onSendPrivateChatDone callback of the registered [ChatRequestListener](Objective-C-API-Reference#chatrequestlistener) objects. The sender and receiver don't need to be in the same room or lobby for the private message to be delivered. This is useful in building invite/challenge friend like scenarios. If successful, the receiver will get a onPrivateChatReceived event on its registered [NotifyListener](Objective-C-API-Reference#notifylistener) objects.
+
+```
+    -(void)sendPrivateChat:(NSString*)message toUser:(NSString*)userName
+```
+
+**Parameters**
+
+`username - recipient of the message`
+
+`message - message to be send`
+
+**Returns**
+
+`void`
+
 
 ###sendUpdatePeers
 
