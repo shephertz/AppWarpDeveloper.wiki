@@ -5,6 +5,7 @@ Using [AppWarp](http://appwarp.shephertz.com), developers can now add realtime c
 *  [Registering and getting your Application keys](Using-AppHQ)
 *  [Basic Concepts](Basic-Concepts)
 *  [Room Properties and Matchmaking](Match-Making-Basic-concept)
+*  [Real-time turn based gaming](Turn-based-gaming)
 *  [AS3 Getting Started](AS3-Getting-Started)
 *  [ActionScript3 API Reference](AS3-API-Reference)
 *  [Download SDK](https://github.com/shephertz/AppWarpAS3Library)
