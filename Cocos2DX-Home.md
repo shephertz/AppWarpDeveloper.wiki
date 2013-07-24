@@ -9,6 +9,5 @@ AppWarp library is available as a simple source folder that can be added to your
 *  [**AppWarp Cocos2dx SDK and project setup**](https://github.com/shephertz/AppWarpCocos2DX)
 *  [Complete Sample Walkthrough](Cocos2dx-Sample-WalkThrough)
 *  [Matchmaking and Room Properties Concepts](Match-Making-Basic-concept)
-*  [Real-time turn based gaming](Turn-based-gaming)
 *  [Using AppWarp C++ SDK](Cpp-Getting-Started)
 *  [AppWarp C++ API Reference](Cpp-API-Reference)
