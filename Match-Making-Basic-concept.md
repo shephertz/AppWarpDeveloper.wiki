@@ -58,22 +58,6 @@ Lets say you are developing a game and the game can only start once all _n_ play
 
 This can be solved using a single match-making APIs call
 
-**joinRoomWithNUser**
-
-* **userCount** Number of users in room to be joined`
-
-* **Returns** `void`
-
-Sends a join room match making request to the server with the criterion being that at least N users must be present in the room to be joined. Result of the request is provided in the onJoinRoomDone callback of the RoomListener or user want all room with specific number if users
-
-**getRoomWithNUser**
-
-* **userCount** Number of users in room to be joined`
-
-* **Returns** `void`
-
-Retrieves information of all the rooms that have at least N joined users. Result is provided in the onGetMatchedRoomsDone callback of the ZoneListener.
-
 **joinRoomInRange**
 
 * **minUsers** Number of minimum users in room to be joined`
@@ -84,7 +68,17 @@ Retrieves information of all the rooms that have at least N joined users. Result
 
 * **Returns** `void`
 
-Sends a join room match making request to the server with the criterion being that at least minUsers and atMost maxUsers must be present in the room to be joined. Result of the request is provided in the onJoinRoomDone callback of the RoomListener.
+Sends a join room match making request to the server with the criterion being that at least minUsers and at most maxUsers must be present in the room to be joined. Result of the request is provided in the onJoinRoomDone callback of the RoomListener.
+
+**getRoomInRange**
+
+* **minUsers** minimum number of users in the rooms`
+
+* **maxUsers** maximum number of users in the rooms`
+
+* **Returns** `void`
+
+Retrieves information of the rooms that contain at least minUsers and at most maxUsers in them. Result is provided in the onGetMatchedRoomsDone callback and is useful in fetching a filtered list of rooms.
 
 ### Locking Properties
 
