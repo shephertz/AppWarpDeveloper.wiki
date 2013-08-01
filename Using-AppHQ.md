@@ -28,9 +28,7 @@ Enter your username and password
 
 ### Creating an App
 
-Once inside AppHQ console, click on the _**App Create**_ tab on the left as shown below and 
-
-![AppHQ sign up](https://dl.dropboxusercontent.com/u/61084350/AppHQ/AppHqStep1.png)
+Once inside AppHQ console, click on the _**App Create**_ tab from the menu on the left side. 
 
 Enter your applications name and select the desired _**App Type**_ For AppWarp, select **"Warp Cloud API App"** as shown below. It is **important** you select the correct application type in this step. Click next at the bottom of the screen.
 
