@@ -30,9 +30,11 @@ Enter your username and password
 
 Once inside AppHQ console, click on the _**App Create**_ tab from the menu on the left side. 
 
+![AppHQ create app](https://dl.dropboxusercontent.com/u/61084350/AppHQ/AppHqStep1.png)
+
 Enter your applications name and select the desired _**App Type**_ For AppWarp, select **"Warp Cloud API App"** as shown below. It is **important** you select the correct application type in this step. Click next at the bottom of the screen.
 
-![AppHQ sign up](https://dl.dropboxusercontent.com/u/61084350/AppHQ/AppHqStep2.png)
+![AppHQ select type](https://dl.dropboxusercontent.com/u/61084350/AppHQ/AppHqStep2.png)
 
 Congratulations! You have successfully created an app on our platform. Note down the API Key and Secret Key of your newly created app.
 
