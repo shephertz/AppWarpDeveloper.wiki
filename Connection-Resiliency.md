@@ -102,3 +102,26 @@ An **example** of how to handle this event is given below.
 	    });		
 	}
 ```
+
+The NotifyListener interface has been provided with two new events to indicate when a user gets paused or resumed.
+
+```java
+public interface NotifyListener {
+    /**
+     * Invoked to indicate that a user has lost connectivity. Subscribers of the users location 
+     * will receive this.
+     * @param locid
+     * @param isLobby
+     * @param username
+     */
+    public void onUserPaused(String locid, boolean isLobby, String username);
+    /**
+     * Invoked when a user's connectivity is restored. Subscribers of the users location 
+     * will receive this.
+     * @param locid
+     * @param isLobby 
+     * @param username
+     */
+    public void onUserResumed(String locid, boolean isLobby, String username);    
+}
+```
