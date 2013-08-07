@@ -7,6 +7,15 @@ We have introduced our **Connection Resiliency** feature to offer developers an 
 Some of the relevant APIs are described below
 
 ```java
+public static void setRecoveryAllowance(int maxRecoveryTime)
+```
+
+Sets the connection recovery time (seconds) allowed that will be negotiated with the server. By default it is 0 so there is no connection recovery and the SDK behavior will be as before. Recommended values are between 60 to 120 i.e. 1 minute to 2 minutes. eg:
+```java
+WarpClient.setRecoveryAllowance(120);
+```
+
+```java
 public void connectWithUserName(String userName)
 ```
 
