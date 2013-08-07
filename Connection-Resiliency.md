@@ -27,7 +27,7 @@ This attempts to establish a **new connection** being initiated with the given u
 public void RecoverConnection()
 ```
 
-This attempts to **restore the previous connection** if it was broken and a recoverable connection error event was raised. If connectivity is not there at the time of calling, it will again raise a recoverable connection error event (**guaranteed within 6 seconds**). and the application can choose to recover again immediately or after a while. See the towards the end below on how to use this.
+This attempts to **restore the previous connection** if it was broken and a recoverable connection error event was raised. If connectivity is not there at the time of calling, it will again raise a recoverable connection error event (**guaranteed within 6 seconds**). and the application can choose to recover again immediately or after a while. See the example towards the end below on how to use this.
 
 ```java
 public void disconnect()
