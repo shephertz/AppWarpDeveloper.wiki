@@ -10,8 +10,10 @@ Some of the relevant APIs are described below
 public static void setRecoveryAllowance(int maxRecoveryTime)
 ```
 
-Sets the connection recovery time (seconds) allowed that will be negotiated with the server. By default it is 0 so there is no connection recovery and the SDK behavior will be as before. Recommended values are between 60 to 120 i.e. 1 minute to 2 minutes. eg:
+Sets the connection recovery time (seconds) allowed that will be negotiated with the server. By default it is 0 so there is no connection recovery and the SDK behavior will be as before. It is important you invoke this right after you initialize the WarpClient and before you make your first call to connect. Recommended values are between 60 to 120 i.e. 1 minute to 2 minutes. See **example below**
+
 ```java
+WarpClient.initialize(Constants.apiKey, Constants.secretKey);
 WarpClient.setRecoveryAllowance(120);
 ```
 
@@ -19,19 +21,19 @@ WarpClient.setRecoveryAllowance(120);
 public void connectWithUserName(String userName)
 ```
 
-This attempts to establish a new connection being initiated with the given username.
+This attempts to establish a **new connection** being initiated with the given username.
 
 ```java
 public void RecoverConnection()
 ```
 
-This attempts to restore the previous connection if it was broken and a recoverable connection error event was raised. If connectivity is not there at the time of calling, it will again raise a recoverable connection error event and the application can choose to recover again immediately or after a while.
+This attempts to **restore the previous connection** if it was broken and a recoverable connection error event was raised. If connectivity is not there at the time of calling, it will again raise a recoverable connection error event and the application can choose to recover again immediately or after a while.
 
 ```java
 public void disconnect()
 ```
 
-This will disconnect the current session with the server. Once disconnected, the session can't be recovered and a new connection will need to be established.
+This will disconnect the current session with the server. Once disconnected, the session **can't be recovered** and a new connection will need to be established.
 
 ```java
 public interface ConnectionRequestListener {
