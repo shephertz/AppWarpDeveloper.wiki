@@ -658,6 +658,8 @@ Returns the current connection state of the WarpClient instance. The values retu
 int CONNECTED = 0;
 int CONNECTING = 1;
 int DISCONNECTED = 2;
+int DISCONNECTING = 3;
+int RECOVERING = 4;
 ```
 
 ```
