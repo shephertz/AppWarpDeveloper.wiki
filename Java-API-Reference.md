@@ -1154,6 +1154,23 @@ public bool getNextTurn();
      * @param moveEvent
      */
     public void onMoveCompleted(MoveEvent moveEvent);
+
+    /**
+     * Invoked to indicate that a user has lost connectivity. Subscribers of the users location 
+     * will receive this.
+     * @param locid
+     * @param isLobby
+     * @param username
+     */
+    public void onUserPaused(String locid, boolean isLobby, String username);
+    /**
+     * Invoked when a user's connectivity is restored. Subscribers of the users location 
+     * will receive this.
+     * @param locid
+     * @param isLobby 
+     * @param username
+     */
+    public void onUserResumed(String locid, boolean isLobby, String username); 
 ```
 
 ###TurnBasedRoomListener
