@@ -9,12 +9,14 @@ Before going through the below API reference, it is recommended to take a quick 
 
 ## WarpClient APIs
 * [initWarp](Objective-C-API-Reference#initwarp)
+* [setRecoveryAllowance](Objective-C-API-Reference#setrecoveryallowance)
 * [connectWithUserName](Objective-C-API-Reference#connectwithusername)
+* [recoverConnection](Objective-C-API-Reference#recoverconnection)
 * [disconnect](Objective-C-API-Reference#disconnect)
 * [joinLobby](Objective-C-API-Reference#joinlobby)
 * [leaveLobby](Objective-C-API-Reference#leavelobby) 
 * [subscribeLobby](Objective-C-API-Reference#subscribelobby)
-* [unsubscribeLobby](Reference#unsubscribelobby)
+* [unsubscribeLobby](Objective-C-API-Reference#unsubscribelobby)
 * [joinRoom](Objective-C-API-Reference#joinroom)
 * [joinRoomWithNUser](Objective-C-API-Reference#joinroomwithnuser)
 * [joinRoomInRange](Objective-C-API-Reference#joinroominrange)
@@ -68,6 +70,22 @@ secretKey - The secret key corresponding to the application key given when the a
 
 `void`
 
+###setRecoveryAllowance
+```
+-(void)setRecoveryAllowance:(int) maxRecoveryTime
+```
+Sets the connection recovery time (seconds) allowed that will be negotiated with the server. By default it is 0 so there is no connection recovery. During this time, the state of the user on the server will be paused and if the connection is not recovered in this period, it will be considered disconnected and will be removed from the room.  It is important you invoke this right after you initialize the WarpClient and before you make your first call to connect. Recommended values are between 60 to 120 i.e. 1 minute to 2 minutes.
+
+**Parameters**
+
+`maxRecoveryTime- time in seconds allowed for the client to recover`
+
+**Returns**
+
+`void`
+
+
+
 ###connectWithUserName
 
 Sets up your connection with the AppWarp cloud server. The username passed in this method must be unique across all other concurrently connected users. If two users with the same name try to connect at the same time, then the last one will win and the older one will get disconnected. The result of the operation is provided in the onConnectDone callback of the [ConnectionRequestListener](Objective-C-API-Reference#connectionrequestlistener).
@@ -79,6 +97,18 @@ Sets up your connection with the AppWarp cloud server. The username passed in th
 **Parameters**
 
 `username - name of the player`
+
+**Returns**
+
+`void`
+
+###recoverConnection
+```
+-(void)recoverConnection
+```
+Attempts to recover the previous connection if it was broken with a recoverable connection error event was raised. If connectivity is not there at the time of calling, it will again raise a recoverable connection error event ( guaranteed within 6 seconds ) and the application can choose to recover again immediately or after a while (back off period). The server may reject the recover request if received after the recovery allowance time negotiated. The result of the operation is provided in the onConnectDone callback of the [ConnectionRequestListener](Objective-C-API-Reference#connectionrequestlistener). If successful, the result code is SUCCESS_RECOVERED.
+
+**Parameters**
 
 **Returns**
 
@@ -1114,6 +1144,24 @@ This event is raised in response to requests for matchmaking request (getRoomwit
     -(void)onUserChangeRoomProperty:(RoomData*)event username:(NSString*)username properties:
       (NSDictionary*)properties lockedProperties:(NSDictionary*)lockedProperties;
 
+    /**
+     * Invoked to indicate that a user has lost connectivity. Subscribers of the users location 
+     * will receive this.
+     * @param locid
+     * @param isLobby
+     * @param username
+     */
+     -(void) onUserPaused:(NSString*)userName withLocation:(NSString*)locId isLobby:(BOOL)isLobby;
+
+    /**
+     * Invoked when a user's connectivity is restored. Subscribers of the users location 
+     * will receive this.
+     * @param locid
+     * @param isLobby 
+     * @param username
+     */
+     -(void) onUserResumed:(NSString*)userName withLocation:(NSString*)locId isLobby:(BOOL)isLobby;
+
 ```
 
 ## WarpClient Event Result Codes
@@ -1125,6 +1173,10 @@ This event is raised in response to requests for matchmaking request (getRoomwit
     static const Byte BAD_REQUEST = 4;
     static const Byte CONNECTION_ERR = 5;
     static const Byte UNKNOWN_ERROR = 6;
+    static const Byte RESULT_SIZE_ERROR = 7;
+    static const Byte SUCCESS_RECOVERED = 8;
+    static const Byte CONNECTION_ERROR_RECOVERABLE = 9;
+
 ```
 
 **SUCCESS**
@@ -1155,3 +1207,10 @@ This occurs if the parameters passed to the request are invalid. For example if 
 **CONNECTION_ERR**
 
 This occurs if the underlying TCP connection with AppWarp cloud service got broken. The client will need to reconnect to the service and retry the operation. 
+**SUCCESS_RECOVERED**
+
+This indicates that the user connection has been successfully restored.
+
+**CONNECTION_ERROR_RECOVERABLE**
+
+This occurs if the underlying TCP connection with AppWarp cloud service got broken. But also indicates that it is possible to recover the connection if the application requires by calling the RecoverConnection API.
