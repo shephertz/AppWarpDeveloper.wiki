@@ -9,6 +9,7 @@ Before going through the below API reference, it is recommended to take a quick 
 
 ## WarpClient APIs
 * [initialize](Java-API-Reference#initialize)
+* [setRecoveryAllowance](Java-API-Reference#setrecoveryallowance)
 * [connectWithUserName](Java-API-Reference#connectwithusername)
 * [disconnect](Java-API-Reference#disconnect)
 * [joinLobby](Java-API-Reference#joinlobby)
@@ -63,6 +64,20 @@ Initializes the singleton instance of WarpClient with the developer credentials
 apiKey - The Application key given when the application was created.
 secretKey - The secret key corresponding to the application key given when the application was created.
 ```
+
+**Returns**
+
+`void`
+
+###setRecoveryAllowance
+```javascript
+public static void setRecoveryAllowance(int maxRecoveryTime)
+```
+Sets the connection recovery time (seconds) allowed that will be negotiated with the server. By default it is 0 so there is no connection recovery. During this time, the state of the user on the server will be paused and if the connection is not recovered in this period, it will be considered disconnected and will be removed from the room.
+
+**Parameters**
+
+`maxRecoveryTime- time in seconds allowed for the client to recover`
 
 **Returns**
 
