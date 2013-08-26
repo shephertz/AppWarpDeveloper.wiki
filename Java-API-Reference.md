@@ -102,7 +102,7 @@ Sets up your connection with the AppWarp cloud server. The username passed in th
 ```javascript
 public void RecoverConnection()
 ```
-Attempts to recover the previous connection if it was broken with a recoverable connection error event was raised. If connectivity is not there at the time of calling, it will again raise a recoverable connection error event ( guaranteed within 6 seconds ) and the application can choose to recover again immediately or after a while (back off period). The server may reject the recover request if received after the recovery allowance time negotiated.
+Attempts to recover the previous connection if it was broken with a recoverable connection error event was raised. If connectivity is not there at the time of calling, it will again raise a recoverable connection error event ( guaranteed within 6 seconds ) and the application can choose to recover again immediately or after a while (back off period). The server may reject the recover request if received after the recovery allowance time negotiated. The result of the operation is provided in the onConnectDone callback of the [ConnectionRequestListener](Java-API-Reference#connectionrequestlistener). If successful, the result code is SUCCESS_RECOVERED.
 
 **Parameters**
 
@@ -1219,6 +1219,8 @@ public bool getNextTurn();
     public static final byte CONNECTION_ERR = 5;
     public static final byte UNKNOWN_ERROR = 6;
     public static final byte RESULT_SIZE_ERROR = 7;
+    public static final byte SUCCESS_RECOVERED = 8;
+    public static final byte CONNECTION_ERROR_RECOVERABLE = 9;
 ```
 
 **SUCCESS**
@@ -1249,3 +1251,11 @@ This occurs if the parameters passed to the request are invalid. For example if 
 **CONNECTION_ERR**
 
 This occurs if the underlying TCP connection with AppWarp cloud service got broken. The client will need to reconnect to the service and retry the operation. 
+
+**SUCCESS_RECOVERED**
+
+This indicates that the user connection has been successfully restored.
+
+**CONNECTION_ERROR_RECOVERABLE**
+
+This occurs if the underlying TCP connection with AppWarp cloud service got broken. But also indicates that it is possible to recover the connection if the application requires by calling the RecoverConnection API.
