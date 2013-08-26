@@ -11,6 +11,7 @@ Before going through the below API reference, it is recommended to take a quick 
 * [initialize](Java-API-Reference#initialize)
 * [setRecoveryAllowance](Java-API-Reference#setrecoveryallowance)
 * [connectWithUserName](Java-API-Reference#connectwithusername)
+* [RecoverConnection](Java-API-Reference#recoverconnection)
 * [disconnect](Java-API-Reference#disconnect)
 * [joinLobby](Java-API-Reference#joinlobby)
 * [leaveLobby](Java-API-Reference#leavelobby) 
@@ -73,7 +74,7 @@ secretKey - The secret key corresponding to the application key given when the a
 ```javascript
 public static void setRecoveryAllowance(int maxRecoveryTime)
 ```
-Sets the connection recovery time (seconds) allowed that will be negotiated with the server. By default it is 0 so there is no connection recovery. During this time, the state of the user on the server will be paused and if the connection is not recovered in this period, it will be considered disconnected and will be removed from the room.
+Sets the connection recovery time (seconds) allowed that will be negotiated with the server. By default it is 0 so there is no connection recovery. During this time, the state of the user on the server will be paused and if the connection is not recovered in this period, it will be considered disconnected and will be removed from the room.  It is important you invoke this right after you initialize the WarpClient and before you make your first call to connect. Recommended values are between 60 to 120 i.e. 1 minute to 2 minutes.
 
 **Parameters**
 
@@ -92,6 +93,18 @@ Sets up your connection with the AppWarp cloud server. The username passed in th
 **Parameters**
 
 `username - Username of the player`
+
+**Returns**
+
+`void`
+
+###RecoverConnection
+```javascript
+public void RecoverConnection()
+```
+Attempts to recover the previous connection if it was broken with a recoverable connection error event was raised. If connectivity is not there at the time of calling, it will again raise a recoverable connection error event ( guaranteed within 6 seconds ) and the application can choose to recover again immediately or after a while (back off period). The server may reject the recover request if received after the recovery allowance time negotiated.
+
+**Parameters**
 
 **Returns**
 
