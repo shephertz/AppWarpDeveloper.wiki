@@ -57,3 +57,5 @@ function mOnChatReceivedFunc(sender, message)
 end
 appWarpClient.addNotificationListener("onChatReceived", mOnChatReceivedFunc)
 ```
+
+That's about it. We recommend you now try out and play with the samples given.
