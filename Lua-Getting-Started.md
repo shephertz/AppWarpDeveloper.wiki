@@ -38,3 +38,19 @@ appWarpClient.addRequestListener("onConnectDone", myOnConnectDoneFunc)
 ```
 
 When a response is received for a request, the SDK checks if the corresponding listener is present. If so it will be invoked. These are case sensitive as everything in Lua so ensure that the name of the listener (i.e. the first argument) you are registering is correct else the SDK will not invoke the callback.
+
+Similarly all other APIs require a corresponding listener to be registered. Some examples 
+
+```html
+appWarpClient.addRequestListener("onJoinRoomDone", myOnJoinRoomDoneFunc)  
+appWarpClient.addRequestListener("onSubscribeRoomDone", myOnSubscribeRoomDoneFunc)  
+
+appWarpClient.joinRoom("14556235")
+appWarpClient.subscribeRoom("14556235")
+```
+
+Notification callback functions are also similarly required to be registered by the application. Notifications are callbacks that are invoked when some activity takes place that the client has subscribed to receive. For instance if you subscribe to a room, you will get notifications when a user joins or leaves the room, sends chat messages in it etc. Following is an example of how to register for chat notifications
+
+```html
+
+```
