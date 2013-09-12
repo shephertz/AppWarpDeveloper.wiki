@@ -52,5 +52,8 @@ appWarpClient.subscribeRoom("14556235")
 Notification callback functions are also similarly required to be registered by the application. Notifications are callbacks that are invoked when some activity takes place that the client has subscribed to receive. For instance if you subscribe to a room, you will get notifications when a user joins or leaves the room, sends chat messages in it etc. Following is an example of how to register for chat notifications
 
 ```html
-
+function mOnChatReceivedFunc(sender, message)
+  print("received " .. message .. " from "..sender)
+end
+appWarpClient.addNotificationListener("onChatReceived", mOnChatReceivedFunc)
 ```
