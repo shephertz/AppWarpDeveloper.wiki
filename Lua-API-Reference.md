@@ -49,20 +49,6 @@ secretKey - The secret key corresponding to the application key given when the a
 
 `void`
 
-###setRecoveryAllowance
-```javascript
-public static void setRecoveryAllowance(int maxRecoveryTime)
-```
-Sets the connection recovery time (seconds) allowed that will be negotiated with the server. By default it is 0 so there is no connection recovery. During this time, the state of the user on the server will be paused and if the connection is not recovered in this period, it will be considered disconnected and will be removed from the room.  It is important you invoke this right after you initialize the WarpClient and before you make your first call to connect. Recommended values are between 60 to 120 i.e. 1 minute to 2 minutes.
-
-**Parameters**
-
-`maxRecoveryTime- time in seconds allowed for the client to recover`
-
-**Returns**
-
-`void`
-
 ###connectWithUserName
 ```javascript
   public void connectWithUserName(String username)
@@ -72,18 +58,6 @@ Sets up your connection with the AppWarp cloud server. The username passed in th
 **Parameters**
 
 `username - Username of the player`
-
-**Returns**
-
-`void`
-
-###RecoverConnection
-```javascript
-public void RecoverConnection()
-```
-Attempts to recover the previous connection if it was broken with a recoverable connection error event was raised. If connectivity is not there at the time of calling, it will again raise a recoverable connection error event ( guaranteed within 6 seconds ) and the application can choose to recover again immediately or after a while (back off period). The server may reject the recover request if received after the recovery allowance time negotiated. The result of the operation is provided in the onConnectDone callback of the [ConnectionRequestListener](Java-API-Reference#connectionrequestlistener). If successful, the result code is SUCCESS_RECOVERED.
-
-**Parameters**
 
 **Returns**
 
@@ -164,20 +138,6 @@ Sends a join room request to the server. Result of the request is provided in th
 
 `void`
 
-###joinRoomWithNUser
-```javascript
-    public void joinRoomWithNUser(int userCount)
-```
-Sends a join room request to the server with the condition that the room must have at least the given number of users. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener). This is useful is supporting quick play modes.  
-
-**Parameters**
-
-`userCount- number of users in room to be joined`
-
-**Returns**
-
-`void`
-
 ###joinRoomInRange
 ```javascript
     public void joinRoomInRange(int minUesrs, int maxUesrs, boolean maxPreferred)
@@ -242,47 +202,6 @@ tableProperties - properties of room for matchmaking (pass null if not required)
 **Returns**
 
 `void`
-
-###createTurnRoom
-
-Sends a create turn based room request to the server with the given meta data. Result of the request is provided in the onCreateRoomDone callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects. If successful, this will create a dynamic turn based room at the server. These rooms lifetime is limited till the time users are inside it. Read more about [Rooms here](Basic-Concepts#rooms).
-
-```
-    public void createTurnRoom(String name, String owner, int maxUsers, Hashtable<String, Object> tableProperties, int turnTime)
-```
-
-**Parameters**
-
-```
-name - name of the room
-owner - owner of the room (behavior and usage of this meta property is up to the developer)
-maxUsers - number of maximum users allowed in the room
-tableProperties - properties of room (can be null)
-turnTime - the time (in seconds) allowed for a user to complete its turn and send a move.
-```
-
-**Returns**
-
-`void`
-
-###sendMove
-
-Sends a move to the server for the joined turn based room.Result of the request is provided in the onSendMoveDone callback of the registered [TurnBasedRoomListener](Java-API-Reference#turnbasedroomlistener) objects. If the joined user is not a turn based room or if its not the users turn, this request will fail. If successful, this will result in onMoveCompleted notification for all the subscribed users on the registered [NotifyListener](Java-API-Reference#notifylistener) objects.
-
-```
-    public void sendMove(String moveData)
-```
-
-**Parameters**
-
-```
-moveData - any meta data associated with the move
-```
-
-**Returns**
-
-`void`
-
 
 ###deleteRoom
 ```javascript
@@ -521,20 +440,6 @@ Retrieves usernames of all the users connected (online) to the server. Result is
 Retrieves the room ids of all the rooms on the server. Result is provided in the onGetAllRoomsDone callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects. To get a filtered list of rooms, use the [GetRoomWithNUser](Java-API-Reference#getroomwithnuser) or [GetRoomWithProperties](Java-API-Reference#getroomwithproperties) APIs.
 
 **Parameters**
-
-**Returns**
-
-`void`
-
-###getRoomWithNUser
-```javascript
-    public void getRoomWithNUser(int userCount)
-```
-Retrieves information of the rooms that contain at least _n_ users in them. Result is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects. This is useful in building a filtered list of rooms.
-
-**Parameters**
-
-`userCount- number of users in room to be joined`
 
 **Returns**
 
