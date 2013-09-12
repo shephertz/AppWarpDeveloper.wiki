@@ -475,3 +475,119 @@ Retrieves information of the room that contain properties which match with the g
 **Returns**
 
 `void`
+
+###NotifyListener
+```
+    /**
+     * Invoked when a room is created. Lobby subscribers will receive this.
+     * @param event
+     */
+    public void onRoomCreated(RoomData event);
+    /**
+     * Invoked when a room is deleted. Lobby subscribers will receive this.
+     * @param event
+     */
+    public void onRoomDestroyed(RoomData event);
+    /**
+     * Invoked when a user leaves a room. Lobby and the concerned room subscribers 
+     * will receive this.
+     * @param event
+     * @param username
+     */
+    public void onUserLeftRoom(RoomData event, String username);
+    /**
+     * Invoked when a user joins a room. Lobby and the concerned room subscribers 
+     * will receive this.
+     * @param event
+     * @param username
+     */
+    public void onUserJoinedRoom(RoomData event, String username);
+
+    /**
+     * Invoked when a user leaves a lobby. Lobby subscribers will receive this.
+     * @param event
+     * @param username
+     */
+    public void onUserLeftLobby(LobbyData event, String username);
+    /**
+     * Invoked when a user joins a lobby. Lobby subscribers will receive this.
+     * @param event
+     * @param username
+     */
+    public void onUserJoinedLobby(LobbyData event, String username);    
+    /**
+     * Invoked when a joined user sends a chat. Rooms subscribers will receive this.
+     * @param event
+     */
+    public void onChatReceived(ChatEvent event);
+    /**
+     * Invoked when a private chat is received from the given sender.
+     * @param sender
+     * @param message
+     */
+    public void onPrivateChatReceived(String sender, String message);
+    /**
+     * Invoked when a updatePeers request is sent in one of the subscribed rooms.
+     * @param event
+     */ 
+    public void onUpdatePeersReceived(UpdateEvent event);
+    /**
+     * Invoked when a user changes the properties of a subscribed room property. 
+     * @param event
+     * @param username
+     * @param properties
+     * @param lockProperties
+     */
+    public void onUserChangeRoomProperty(RoomData event, String username, Hashtable<String, Object> properties, Hashtable<String, String> lockProperties);
+```
+
+## WarpClient Event Result Codes
+```java
+    public static final byte SUCCESS = 0;    
+    public static final byte AUTH_ERROR = 1;    
+    public static final byte RESOURCE_NOT_FOUND = 2;    
+    public static final byte RESOURCE_MOVED = 3;     
+    public static final byte BAD_REQUEST = 4;
+    public static final byte CONNECTION_ERROR = 5;
+    public static final byte UNKNOWN_ERROR = 6;
+    public static final byte RESULT_SIZE_ERROR = 7;
+    public static final byte SUCCESS_RECOVERED = 8;
+    public static final byte CONNECTION_ERROR_RECOVERABLE = 9;
+```
+
+**SUCCESS**
+
+The request was successfully received and processed by the server.
+
+**AUTH_ERROR**
+
+The session id sent in the request was incorrect. This can happen if the client connects without 
+initializing with the correct keys.
+
+**RESOURCE_NOT_FOUND**
+
+The resource for which the request was intended is not known to the server. For example a bad room id is given to a joinRoom request.
+
+**RESOURCE_MOVED**
+
+The resource for which the request was intended to has moved to a state where it can't process the request. For example, if a client sends a chat or updatePeers message and the connected user is not present in any room.
+
+**UNKNOWN_ERROR**
+
+This is an unexpected error. Retrying the request is recommended if this happens.
+
+**BAD_REQUEST**
+
+This occurs if the parameters passed to the request are invalid. For example if null or empty string is passed in the roomId parameter of a joinRoom request.
+
+**CONNECTION_ERR**
+
+This occurs if the underlying TCP connection with AppWarp cloud service got broken. The client will need to reconnect to the service and retry the operation. 
+
+**SUCCESS_RECOVERED**
+
+This indicates that the user connection has been successfully restored.
+
+**CONNECTION_ERROR_RECOVERABLE**
+
+This occurs if the underlying TCP connection with AppWarp cloud service got broken. But also indicates that it is possible to recover the connection if the application requires by calling the RecoverConnection API.
