@@ -34,9 +34,9 @@ Please go through the [getting started](Lua-Getting-Started) page before going t
 
 ###initialize
 ```javascript
-   public static void initialize(String apiKey, String privateKey)
+   initialize(apiKey, secretKey)
 ```
-Initializes the singleton instance of WarpClient with the developer credentials
+Initializes the instance of WarpClient with the developer credentials
 
 **Parameters**
 
@@ -51,9 +51,9 @@ secretKey - The secret key corresponding to the application key given when the a
 
 ###connectWithUserName
 ```javascript
-  public void connectWithUserName(String username)
+connectWithUserName(username)
 ```
-Sets up your connection with the AppWarp cloud server. The username passed in this method must be unique across all other concurrently connected users. If two users with the same name try to connect at the same time, then the last one will win and the older one will get disconnected. The result of the operation is provided in the onConnectDone callback of the [ConnectionRequestListener](Java-API-Reference#connectionrequestlistener).
+Sets up your connection with the AppWarp cloud server. The username passed in this method must be unique across all other concurrently connected users. If two users with the same name try to connect at the same time, then the last one will win and the older one will get disconnected.
 
 **Parameters**
 
@@ -63,59 +63,84 @@ Sets up your connection with the AppWarp cloud server. The username passed in th
 
 `void`
 
+The result of the operation is provided in the registered "onConnectDone" request listener defined as
+```
+onConnectDone(resultCode)
+```
+
 ###disconnect
 ```javascript
-    public void disconnect()
+disconnect()
 ```
-Disconnects the connection with the AppWarp server. The result for this request will be provided in the onDisConnectDone callback of the [ConnectionRequestListener](Java-API-Reference#connectionrequestlistener).
+Disconnects the connection with the AppWarp server.
 
 **Parameters**
 
 **Returns**
 
 `void`
+
+The result of the operation is provided in the registered "onDisconnectDone" request listener defined as
+```
+onDisconnectDone(resultCode)
+```
 
 ###joinLobby
 ```javascript
-   public void joinLobby()
+joinLobby()
 ```
-Sends a join lobby request to the server. Result of the request is provided in the onJoinLobbyDone callback of the registered [LobbyRequestListener](Java-API-Reference#lobbyrequestlistener) objects.
+Sends a join lobby request to the server.
 
 **Parameters**
 
 **Returns**
 
 `void`
+
+Result of the request is provided in the "onJoinLobbyDone" callback of the registered RequestListener defined as
+```
+onJoinLobbyDone(resultCode)
+```
 
 ###leaveLobby
 ```javascript
-    public void leaveLobby()
+leaveLobby()
 ```
-Sends a leave lobby request to the server. Result of the request is provided in the onLeaveLobbyDone callback of the registered [LobbyRequestListener](Java-API-Reference#lobbyrequestlistener) objects.
+Sends a leave lobby request to the server.
 
 **Parameters**
 
 **Returns**
 
 `void`
+
+Result of the request is provided in the "onLeaveLobbyDone" callback of the registered RequestListener defined as
+```
+onLeaveLobbyDone(resultCode)
+```
 
 ###subscribeLobby
 ```javascript
-    public void subscribeLobby()
+subscribeLobby()
 ```
-Sends a subscribe lobby request to the server. Result of the request is provided in the onSubscribeLobbyDone callback of the registered [LobbyRequestListener](Java-API-Reference#lobbyrequestlistener) objects. Users which have subscribed to the lobby receive chat events from other users in the lobby as well as join/leave notifications about all players to and fro the lobby and all the rooms. In addition, lobby subscribers get notifications when a new room is created or deleted. All these notification events are given in the registered [NotifyListener](Java-API-Reference#notifylistener) objects.
+Sends a subscribe lobby request to the server. Users which have subscribed to the lobby receive chat events from other users in the lobby as well as join/leave notifications about all players to and fro the lobby and all the rooms. In addition, lobby subscribers get notifications when a new room is created or deleted. All these notification events are given in the registered [NotifyListener](Lua-API-Reference#notificationlisteners).
 
 **Parameters**
 
 **Returns**
 
 `void`
+
+Result of the request is provided in the "onSubscribeLobbyDone" callback of the registered RequestListener defined as
+```
+onSubscribeLobbyDone(resultCode)
+```
 
 ###unsubscribeLobby
 ```javascript
-    public void unsubscribeLobby()
+unsubscribeLobby()
 ```
-Sends a unsubscribe lobby request to the server. Result of the request is provided in the onUnsubscribeLobbyDone callback of the [LobbyRequestListener](Java-API-Reference#lobbyrequestlistener).
+Sends a unsubscribe lobby request to the server.
 
 **Parameters**
 
@@ -123,12 +148,16 @@ Sends a unsubscribe lobby request to the server. Result of the request is provid
 
 `void`
 
+Result of the request is provided in the "onUnsubscribeLobbyDone" callback of the registered RequestListener defined as
+```
+onUnsubscribeLobbyDone(resultCode)
+```
+
 ###joinRoom
 ```javascript
-    public void joinRoom(String roomId)
+joinRoom(String roomId)
 ```
-Sends a join room request to the server. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener) objects. A user can only be joined in one location (room or lobby) at a time. If a user joins a room, it will automatically be removed from its current location.
-
+Sends a join room request to the server. A user can only be joined in one location (room or lobby) at a time. If a user joins a room, it will automatically be removed from its current location.
 
 **Parameters**
 
@@ -138,11 +167,16 @@ Sends a join room request to the server. Result of the request is provided in th
 
 `void`
 
+Result of the request is provided in the "onJoinRoomDone" callback of the registered RequestListener defined as
+```
+onJoinRoomDone(resultCode, roomid)
+```
+
 ###joinRoomInRange
 ```javascript
-    public void joinRoomInRange(int minUesrs, int maxUesrs, boolean maxPreferred)
+joinRoomInRange(minUesrs, maxUesrs, maxPreferred)
 ```
-Sends a join room request to the server with the condition that the room must have at least minUsers and at Most maxUsers. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener). This is useful is supporting quick play modes.  
+Sends a join room request to the server with the condition that the room must have at least minUsers and at Most maxUsers. This is useful is supporting quick play modes.  
 
 **Parameters**
 
@@ -156,11 +190,16 @@ Sends a join room request to the server with the condition that the room must ha
 
 `void`
 
+Result of the request is provided in the "onJoinRoomDone" callback of the registered RequestListener defined as
+```
+onJoinRoomDone(resultCode, roomid)
+```
+
 ###joinRoomWithProperties
 ```javascript
-    public void joinRoomWithProperties(Hashtable<String,Object> tableProperties)
+joinRoomWithProperties(tableProperties)
 ```
-Sends a join room request to the server with the condition that the room must have a matching set of property value pairs associated with it. This is useful in match making. Result of the request is provided in the onJoinRoomDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener). 
+Sends a join room request to the server with the condition that the room must have a matching set of property value pairs associated with it. This is useful in match making.
 
 **Parameters**
 
@@ -169,6 +208,11 @@ Sends a join room request to the server with the condition that the room must ha
 **Returns**
 
 `void`
+
+Result of the request is provided in the "onJoinRoomDone" callback of the registered RequestListener defined as
+```
+onJoinRoomDone(resultCode, roomid)
+```
 
 ###leaveRoom
 ```javascript
