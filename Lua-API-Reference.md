@@ -216,9 +216,9 @@ onJoinRoomDone(resultCode, roomid)
 
 ###leaveRoom
 ```javascript
-    public void leaveRoom(String roomId)
+leaveRoom(String roomId)
 ```
-Sends a leave room request to the server. Result of the request is provided in the onLeaveRoomDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener).
+Sends a leave room request to the server. 
 
 **Parameters**
 
@@ -228,11 +228,16 @@ Sends a leave room request to the server. Result of the request is provided in t
 
 `void`
 
+Result of the request is provided in the "onLeaveRoomDone" callback of the registered RequestListener defined as
+```
+onLeaveRoomDone(resultCode, roomid)
+```
+
 ###createRoom
 ```javascript
-    public void createRoom(String name, String owner, int maxUsers,Hashtable<String,Object> tableProperties)
+createRoom(name, owner, maxUsers, tableProperties)
 ```
-Sends a create room request to the server with the given meta data. Result of the request is provided in the onCreateRoomDone callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects. If successful, this will create a dynamic room at the server. These rooms lifetime is limited till the time users are inside it. Read more about [Rooms here](Basic-Concepts#rooms).
+Sends a create room request to the server with the given meta data. If successful, this will create a dynamic room at the server. These rooms lifetime is limited till the time users are inside it. Read more about [Rooms here](Basic-Concepts#rooms).
 
 **Parameters**
 
@@ -247,11 +252,16 @@ tableProperties - properties of room for matchmaking (pass null if not required)
 
 `void`
 
+Result of the request is provided in the "onCreateRoomDone" callback of the registered RequestListener defined as
+```
+onCreateRoomDone(resultCode, roomid, name)
+```
+
 ###deleteRoom
 ```javascript
-    public void deleteRoom(String roomId)
+deleteRoom(roomId)
 ```
-Sends a delete room request to the server. Result of the request is provided in the onDeleteRoomDone callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects. Only dynamic rooms can be deleted through this API. Static rooms (created from AppHQ) can not be deleted through this. Read more about [Rooms here](Basic-Concepts#rooms).
+Sends a delete room request to the server. Only dynamic rooms can be deleted through this API. Static rooms (created from AppHQ) can not be deleted through this. Read more about [Rooms here](Basic-Concepts#rooms).
 
 **Parameters**
 
@@ -261,11 +271,16 @@ Sends a delete room request to the server. Result of the request is provided in 
 
 `void`
 
+Result of the request is provided in the "onDeleteRoomDone" callback of the registered RequestListener defined as
+```
+onDeleteRoomDone(resultCode, roomid, name)
+```
+
 ###subscribeRoom
 ```javascript
-    public void subscribeRoom(String roomId)
+subscribeRoom(roomId)
 ```
-Sends a subscribe room request to the server. Result of the request is provided in the onSubscribeRoomDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener) objects. Once subscribed, the client will receive all notifications from the room such as chat, update and property change events. In addition the client will also receive notifications when a user joins or leaves the subscribed room. These notifications are given in the registered [NotifyListener](Java-API-Reference#notifylistener) objects.
+Sends a subscribe room request to the server. Once subscribed, the client will receive all notifications from the room such as chat, update and property change events. In addition the client will also receive notifications when a user joins or leaves the subscribed room. These notifications are given in the registered [notificationlisteners](Lua-API-Reference#notificationlisteners) objects.
 
 **Parameters**
 
@@ -275,11 +290,16 @@ Sends a subscribe room request to the server. Result of the request is provided 
 
 'void'
 
+Result of the request is provided in the "onSubscribeRoomDone" callback of the registered RequestListener defined as
+```
+onSubscribeRoomDone(resultCode, roomid)
+```
+
 ###unsubscribeRoom
 ```javascript
-    public void unsubscribeRoom(String roomId)
+unsubscribeRoom(roomId)
 ```
-Sends a unsubscribe room request to the server. Result of the request is provided in the onUnSubscribeRoomDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener) objects.
+Sends a unsubscribe room request to the server. 
 
 **Parameters**
 
@@ -289,11 +309,16 @@ Sends a unsubscribe room request to the server. Result of the request is provide
 
 `void`
 
+Result of the request is provided in the "onSubscribeRoomDone" callback of the registered RequestListener defined as
+```
+onSubscribeRoomDone(resultCode, roomid)
+```
+
 ###sendChat
 ```javascript
-    public void sendChat(String message)
+sendChat(message)
 ```
-Sends a chat message to the room (or lobby) in which the user is currently joined. Result of the request is provided in the onSendChatDone callback of the registered [ChatRequestListener](Java-API-Reference#chatrequestlistener) objects. All users who are subscribed to the location in which the message is sent will get a onChatReceived event on their registered [NotifyListener](Java-API-Reference#notifylistener) objects.
+Sends a chat message to the room (or lobby) in which the user is currently joined. All users who are subscribed to the location in which the message is sent will get a "onChatReceived" event on their registered [notificationlistener](Lua-API-Reference#notification) objects.
 
 **Parameters**
 
@@ -303,12 +328,17 @@ Sends a chat message to the room (or lobby) in which the user is currently joine
 
 `void`
 
+Result of the request is provided in the "onSendChatDone" callback of the registered RequestListener defined as
+```
+onSendChatDone(resultCode)
+```
+
 ###SendPrivateChat
 
-Sends a private message to the given user if its online. Result of the request is provided in the onSendPrivateChatDone callback of the registered [ChatRequestListener](Java-API-Reference#chatrequestlistener) objects. The sender and receiver don't need to be in the same room or lobby for the private message to be delivered. This is useful in building invite/challenge friend like scenarios. If successful, the receiver will get a onPrivateChatReceived event on its registered [NotifyListener](Java-API-Reference#notifylistener) objects.
+Sends a private message to the given user if its online. The sender and receiver don't need to be in the same room or lobby for the private message to be delivered. This is useful in building invite/challenge friend like scenarios. If successful, the receiver will get a "onPrivateChatReceived" event on its registered [notificationlistener](Lua-API-Reference#notificationlistener) objects.
 
 ```
-    public void sendPrivateChat(String username, String message)
+    public void sendPrivateChat(username, message)
 ```
 
 **Parameters**
@@ -321,11 +351,16 @@ Sends a private message to the given user if its online. Result of the request i
 
 `void`
 
+Result of the request is provided in the "onSendPrivateChatDone" callback of the registered RequestListener defined as
+```
+onSendPrivateChatDone(resultCode)
+```
+
 ###sendUpdatePeers
 ```javascript
-    public void sendUpdatePeers(byte[] update)
+sendUpdatePeers(update)
 ```
-Sends a byte array update message to room in which the user is currently joined. Result of the request is provided in the onSendUpdateDone callback of the registered [UpdateRequestListener](Java-API-Reference#updaterequestlistener) objects. All users who are subscribed to the room in which the update is sent will get a onUpdatePeersReceived event on their registered [NotifyListener](Java-API-Reference#notifylistener) objects. This is useful if developers want to send their own binary encoded data across and is useful in minimizing the payload exchanged between the clients and AppWarp cloud server. The size of each message should be limited to 1000 bytes. The frequency at which these messages can be processed is not restricted by the server. However, the latency involved is largely determined by the client's bandwidth. The corresponding UDP flavor of this API is sendUdpUpdatePeers, which is unreliable and may not work over cellular data connections - hence no result callback should be expected from it. The behavior is otherwise similar.
+Sends a byte array update message to room in which the user is currently joined. All users who are subscribed to the room in which the update is sent will get a "onUpdatePeersReceived" event on their registered [notificationlistener](Lua-API-Reference#notificationlistener) objects. This is useful if developers want to send their own binary encoded data across and is useful in minimizing the payload exchanged between the clients and AppWarp cloud server. The size of each message should be limited to 1000 bytes. The frequency at which these messages can be processed is not restricted by the server. However, the latency involved is largely determined by the client's bandwidth. 
 
 **Parameters**
 
@@ -335,11 +370,16 @@ Sends a byte array update message to room in which the user is currently joined.
 
 `void`
 
+Result of the request is provided in the "onSendUpdatePeersDone" callback of the registered RequestListener defined as
+```
+onSendUpdatePeersDone(resultCode)
+```
+
 ###getLiveRoomInfo
 ```javascript
-    public void getLiveRoomInfo(String roomId)
+getLiveRoomInfo(roomId)
 ```
-Retrieves the live information of the given room from the server. Result is provided in the onGetLiveRoomInfoDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener) objects. The information includes the names of the currently joined users, the rooms properties and any associated customData. This is useful in getting a snapshot of a rooms state. 
+Retrieves the live information of the given room from the server. The information includes the names of the currently joined users, the rooms properties and any associated customData. This is useful in getting a snapshot of a rooms state. 
 
 **Parameters**
 
@@ -349,11 +389,16 @@ Retrieves the live information of the given room from the server. Result is prov
 
 `void`
 
+Result of the request is provided in the "onGetLiveRoomInfoDone" callback of the registered RequestListener defined as
+```
+onGetLiveRoomInfoDone(resultCode, roomTable)
+```
+
 ###getLiveUserInfo
 ```javascript
-    public void getLiveUserInfo(String username)
+getLiveUserInfo(username)
 ```
-Retrieves the live information of the user from the server. Result is provided in the onGetLiveUserInfo callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects. The information (if user is online) includes the current location of the user and any associated custom data. It is useful in building scenarios where you want to find if a users friends are online or not and then join their room if found online.
+Retrieves the live information of the user from the server. The information (if user is online) includes the current location of the user and any associated custom data. It is useful in building scenarios where you want to find if a users friends are online or not and then join their room if found online.
 
 **Parameters**
 
@@ -363,11 +408,16 @@ Retrieves the live information of the user from the server. Result is provided i
 
 `void`
 
+Result of the request is provided in the "onGetLiveUserInfoDone" callback of the registered RequestListener defined as
+```
+onGetLiveUserInfoDone(resultCode, name, customData, locid, isLobby)
+```
+
 ###getLiveLobbyInfo
 ```javascript
-    public void getLiveLobbyInfo()
+getLiveLobbyInfo()
 ```
-Retrieves live information of the lobby from the server. Result is provided in the onGetLiveLobbyInfo callback of the registered [LobbyRequestListener](Java-API-Reference#lobbyrequestlistener) objects. The information returned includes the names of the users who are currently joined in the lobby.
+Retrieves live information of the lobby from the server. The information returned includes the names of the users who are currently joined in the lobby.
 
 **Parameters**
 
@@ -375,11 +425,16 @@ Retrieves live information of the lobby from the server. Result is provided in t
 
 `void`
 
+Result of the request is provided in the "onGetLiveLobbyInfoDone" callback of the registered RequestListener defined as
+```
+onGetLiveLobbyInfoDone(resultCode, lobbyTable)
+```
+
 ###setCustomUserData
 ```javascript
-    public void setCustomUserData(String userName, String customData)
+setCustomUserData(userName, customData)
 ```
-Updates the custom data associated with the given user on the server (if the given user is online). Result is provided in the onSetCustomUserDataDone callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects. It can be useful in setting status messages or avatar url's etc for online users.
+Updates the custom data associated with the given user on the server (if the given user is online). It can be useful in setting status messages or avatar url's etc for online users.
 
 **Parameters**
 
@@ -392,12 +447,17 @@ customData - custom data that will be set for the user
 
 `void`
 
+Result of the request is provided in the "onSetCustomUserDataDone" callback of the registered RequestListener defined as
+```
+onSetCustomUserDataDone(resultCode, name, custom, locid, isLobby)
+```
+
 ###setCustomRoomData
 
-Updates the custom data associated with the given room on the server. The result is provided in the onSetCustomRoomDataDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener) objects. It is recommended you use the room's properties where ever possible. Use this when you need to associate data with a room which can not be represented as key value pairs.
+Updates the custom data associated with the given room on the server. It is recommended you use the room's properties where ever possible. Use this when you need to associate data with a room which can not be represented as key value pairs.
 
 ```
-    public void SetCustomRoomData(String roomId, String customRoomData)
+SetCustomRoomData(roomId, customRoomData)
 ```
 
 **Parameters**
@@ -411,13 +471,16 @@ customRoomData - custom data that will be set for the room
 
 `void`
 
+Result of the request is provided in the "onSetCustomRoomDataDone" callback of the registered RequestListener defined as
+```
+ onSetCustomRoomDataDone(resultCode, roomTable)
+```
 
 ###updateRoomProperties
 ```javascript
-   public void updateRoomProperties(String roomID, Hashtable<String,Object> tableProperties, String[] removeArray)
+updateRoomProperties(roomID, tableProperties, removeArray)
 ```
-Updates the properties associated with the given room on the server. Result is provided in the onUpdatePropertyDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener) objects. Properties which are not found on the server, will be added while properties which are already present will simply be updated with the new values. You can also specify the list of properties that you want to remove from the remove. Update property will fail if any other user has lock on same property that you are going to update or remove. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](Java-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room. 
-
+Updates the properties associated with the given room on the server. Properties which are not found on the server, will be added while properties which are already present will simply be updated with the new values. You can also specify the list of properties that you want to remove from the remove. Update property will fail if any other user has lock on same property that you are going to update or remove. This request (if successful) will also result in an "onUserChangedRoomProperty" notification on the registered [notificationlistener](Lua-API-Reference#notificationlisteners) objects to be triggered for all subscribed users of the room. 
 
 **Parameters**
 
@@ -431,12 +494,16 @@ removeArray - properties that will be removed for the room
 
 `void`
 
+Result of the request is provided in the "onUpdateRoomProperties" callback of the registered RequestListener defined as
+```
+ onUpdateRoomProperties(resultCode, roomTable)
+```
+
 ###lockProperties
 ```javascript
-   public void lockProperties(Hashtable<String,Object> tableProperties)
+lockProperties(tableProperties)
 ```
-Lock the properties associated with the joined room on the server for requested user. Result is provided in the onLockPropertyDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener) objects. Lock properties will fail if any other user has lock on same property, otherwise property will be added in lockTable with owner name. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](Java-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room. 
-
+Lock the properties associated with the joined room on the server for requested user. Lock properties will fail if any other user has lock on same property, otherwise property will be added in lockTable with owner name. This request (if successful) will also result in an "onUserChangedRoomProperty" notification on the registered [notificationlistener](Lua-API-Reference#notificationlistener) objects to be triggered for all subscribed users of the room. 
 
 **Parameters**
 
@@ -448,12 +515,16 @@ lockProperties - properties to be lock for the room
 
 `void`
 
+Result of the request is provided in the "onLockPropertiesDone" callback of the registered RequestListener defined as
+```
+ onLockPropertiesDone(resultCode)
+```
+
 ###unlockProperties
 ```javascript
-   public void lockProperties(String[] unlockProperties)
+lockProperties(unlockPropertiesArray)
 ```
-Unlock the properties associated with the joined room on the server for requested user. Result is provided in the onUnlockPropertyDone callback of the registered [RoomRequestListener](Java-API-Reference#roomrequestlistener) objects. Unlock properties will fail if any other user has lock on same property, otherwise property will be removed from lock table. This request (if successful) will also result in an onUserChangeRoomProperty notification on the registered [NotifyListener](Java-API-Reference#notifylistener) objects to be triggered for all subscribed users of the room. 
-
+Unlock the properties associated with the joined room on the server for requested user. Unlock properties will fail if any other user has lock on same property, otherwise property will be removed from lock table. This request (if successful) will also result in an "onUserChangedRoomProperty" notification on the registered [notificationlistener](Lua-API-Reference#notificationlistener) objects to be triggered for all subscribed users of the room. 
 
 **Parameters**
 
@@ -464,6 +535,11 @@ unlockProperties - properties to be unlock for the room
 **Returns**
 
 `void`
+
+Result of the request is provided in the "onUnlockPropertiesDone" callback of the registered RequestListener defined as
+```
+ onUnlockPropertiesDone(resultCode)
+```
 
 ###getOnlineUsers
 ```javascript
