@@ -504,7 +504,7 @@ Following are the notification listeners that can be registered with AppWarp ins
 -- Invoked when a joined user sends a chat. 
 ```javascript
 function onChatReceived(sender, message, roomid, isLobby)
-```javascript
+```
  
 * onUpdatePeersReceieved
 
