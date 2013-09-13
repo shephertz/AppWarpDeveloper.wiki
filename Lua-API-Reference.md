@@ -495,6 +495,47 @@ Result of the request is provided in the "onGetMatchedRoomsDone" callback of the
 onGetMatchedRoomsDone(resultCode, roomsTable) 
 ```
 
+## NotificationListeners
+
+Following are the notification listeners that can be registered with AppWarp instance. These are invoked if an event is received from the server for a subscribed resource.
+
+* onChatReceived
+
+function onChatReceived(sender, message, roomid, isLobby)
+ 
+* onUpdatePeersReceieved
+
+ function onUpdatePeersReceieved(message)
+
+* onRoomCreated
+ 
+ function onRoomCreated(roomid, name, maxUsers)
+
+* onRoomDeleted
+ 
+ function onRoomDeleted(roomid, name)
+
+* onUserJoinedRoom 
+ function onUserJoinedRoom(username, roomid)
+ 
+* onUserLeftRoom
+ function onUserLeftRoom(username, roomid)
+ 
+* onUserLeftLobby
+
+ function onUserLeftLobby(username)
+
+* onUserJoinedLobby
+ 
+ function onUserJoinedLobby(username)
+
+* onPrivateChatReceived
+
+ function onPrivateChatReceived(sender, message)
+ 
+* onUserChangedRoomProperty
+ function onUserChangedRoomProperty(username, roomid, propertyTable, lockTable)
+
 ###NotifyListener
 ```
     /**
@@ -562,16 +603,16 @@ onGetMatchedRoomsDone(resultCode, roomsTable)
 
 ## WarpClient Event Result Codes
 ```java
-    public static final byte SUCCESS = 0;    
-    public static final byte AUTH_ERROR = 1;    
-    public static final byte RESOURCE_NOT_FOUND = 2;    
-    public static final byte RESOURCE_MOVED = 3;     
-    public static final byte BAD_REQUEST = 4;
-    public static final byte CONNECTION_ERROR = 5;
-    public static final byte UNKNOWN_ERROR = 6;
-    public static final byte RESULT_SIZE_ERROR = 7;
-    public static final byte SUCCESS_RECOVERED = 8;
-    public static final byte CONNECTION_ERROR_RECOVERABLE = 9;
+SUCCESS = 0;    
+AUTH_ERROR = 1;    
+RESOURCE_NOT_FOUND = 2;    
+RESOURCE_MOVED = 3;     
+BAD_REQUEST = 4;
+CONNECTION_ERROR = 5;
+UNKNOWN_ERROR = 6;
+RESULT_SIZE_ERROR = 7;
+SUCCESS_RECOVERED = 8;
+CONNECTION_ERROR_RECOVERABLE = 9;
 ```
 
 **SUCCESS**
@@ -602,11 +643,3 @@ This occurs if the parameters passed to the request are invalid. For example if 
 **CONNECTION_ERR**
 
 This occurs if the underlying TCP connection with AppWarp cloud service got broken. The client will need to reconnect to the service and retry the operation. 
-
-**SUCCESS_RECOVERED**
-
-This indicates that the user connection has been successfully restored.
-
-**CONNECTION_ERROR_RECOVERABLE**
-
-This occurs if the underlying TCP connection with AppWarp cloud service got broken. But also indicates that it is possible to recover the connection if the application requires by calling the RecoverConnection API.
