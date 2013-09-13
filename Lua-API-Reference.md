@@ -103,7 +103,7 @@ onLeaveLobbyDone(resultCode)
 ```javascript
 subscribeLobby()
 ```
-Sends a subscribe lobby request to the server. Users which have subscribed to the lobby receive chat events from other users in the lobby as well as join/leave notifications about all players to and fro the lobby and all the rooms. In addition, lobby subscribers get notifications when a new room is created or deleted. All these notification events are given in the registered [NotifyListener](Lua-API-Reference#notificationlisteners).
+Sends a subscribe lobby request to the server. Users which have subscribed to the lobby receive chat events from other users in the lobby as well as join/leave notifications about all players to and fro the lobby and all the rooms. In addition, lobby subscribers get notifications when a new room is created or deleted. All these notification events are given in the registered [notificationlisteners](Lua-API-Reference#notificationlisteners).
 
 **Parameters**
 
@@ -258,7 +258,7 @@ onSubscribeRoomDone(resultCode, roomid)
 ```javascript
 sendChat(message)
 ```
-Sends a chat message to the room (or lobby) in which the user is currently joined. All users who are subscribed to the location in which the message is sent will get a "onChatReceived" event on their registered [notificationlistener](Lua-API-Reference#notification) objects.
+Sends a chat message to the room (or lobby) in which the user is currently joined. All users who are subscribed to the location in which the message is sent will get a "onChatReceived" event on their registered [notificationlisteners](Lua-API-Reference#notificationlisteners) objects.
 
 **Parameters**
 
@@ -271,7 +271,7 @@ onSendChatDone(resultCode)
 
 ###SendPrivateChat
 
-Sends a private message to the given user if its online. The sender and receiver don't need to be in the same room or lobby for the private message to be delivered. This is useful in building invite/challenge friend like scenarios. If successful, the receiver will get a "onPrivateChatReceived" event on its registered [notificationlistener](Lua-API-Reference#notificationlistener) objects.
+Sends a private message to the given user if its online. The sender and receiver don't need to be in the same room or lobby for the private message to be delivered. This is useful in building invite/challenge friend like scenarios. If successful, the receiver will get a "onPrivateChatReceived" event on its registered [notificationlisteners](Lua-API-Reference#notificationlisteners) objects.
 
 ```
     public void sendPrivateChat(username, message)
@@ -292,7 +292,7 @@ onSendPrivateChatDone(resultCode)
 ```javascript
 sendUpdatePeers(update)
 ```
-Sends a byte array update message to room in which the user is currently joined. All users who are subscribed to the room in which the update is sent will get a "onUpdatePeersReceived" event on their registered [notificationlistener](Lua-API-Reference#notificationlistener) objects. This is useful if developers want to send their own binary encoded data across and is useful in minimizing the payload exchanged between the clients and AppWarp cloud server. The size of each message should be limited to 1000 bytes. The frequency at which these messages can be processed is not restricted by the server. However, the latency involved is largely determined by the client's bandwidth. 
+Sends a byte array update message to room in which the user is currently joined. All users who are subscribed to the room in which the update is sent will get a "onUpdatePeersReceived" event on their registered [notificationlisteners](Lua-API-Reference#notificationlisteners) objects. This is useful if developers want to send their own binary encoded data across and is useful in minimizing the payload exchanged between the clients and AppWarp cloud server. The size of each message should be limited to 1000 bytes. The frequency at which these messages can be processed is not restricted by the server. However, the latency involved is largely determined by the client's bandwidth. 
 
 **Parameters**
 
@@ -388,7 +388,7 @@ Result of the request is provided in the "onSetCustomRoomDataDone" callback of t
 ```javascript
 updateRoomProperties(roomID, tableProperties, removeArray)
 ```
-Updates the properties associated with the given room on the server. Properties which are not found on the server, will be added while properties which are already present will simply be updated with the new values. You can also specify the list of properties that you want to remove from the remove. Update property will fail if any other user has lock on same property that you are going to update or remove. This request (if successful) will also result in an "onUserChangedRoomProperty" notification on the registered [notificationlistener](Lua-API-Reference#notificationlisteners) objects to be triggered for all subscribed users of the room. 
+Updates the properties associated with the given room on the server. Properties which are not found on the server, will be added while properties which are already present will simply be updated with the new values. You can also specify the list of properties that you want to remove from the remove. Update property will fail if any other user has lock on same property that you are going to update or remove. This request (if successful) will also result in an "onUserChangedRoomProperty" notification on the registered [notificationlisteners](Lua-API-Reference#notificationlisteners) objects to be triggered for all subscribed users of the room. 
 
 **Parameters**
 
@@ -407,7 +407,7 @@ Result of the request is provided in the "onUpdateRoomProperties" callback of th
 ```javascript
 lockProperties(tableProperties)
 ```
-Lock the properties associated with the joined room on the server for requested user. Lock properties will fail if any other user has lock on same property, otherwise property will be added in lockTable with owner name. This request (if successful) will also result in an "onUserChangedRoomProperty" notification on the registered [notificationlistener](Lua-API-Reference#notificationlistener) objects to be triggered for all subscribed users of the room. 
+Lock the properties associated with the joined room on the server for requested user. Lock properties will fail if any other user has lock on same property, otherwise property will be added in lockTable with owner name. This request (if successful) will also result in an "onUserChangedRoomProperty" notification on the registered [notificationlisteners](Lua-API-Reference#notificationlisteners) objects to be triggered for all subscribed users of the room. 
 
 **Parameters**
 
@@ -424,7 +424,7 @@ Result of the request is provided in the "onLockPropertiesDone" callback of the 
 ```javascript
 lockProperties(unlockPropertiesArray)
 ```
-Unlock the properties associated with the joined room on the server for requested user. Unlock properties will fail if any other user has lock on same property, otherwise property will be removed from lock table. This request (if successful) will also result in an "onUserChangedRoomProperty" notification on the registered [notificationlistener](Lua-API-Reference#notificationlistener) objects to be triggered for all subscribed users of the room. 
+Unlock the properties associated with the joined room on the server for requested user. Unlock properties will fail if any other user has lock on same property, otherwise property will be removed from lock table. This request (if successful) will also result in an "onUserChangedRoomProperty" notification on the registered [notificationlisteners](Lua-API-Reference#notificationlisteners) objects to be triggered for all subscribed users of the room. 
 
 **Parameters**
 
