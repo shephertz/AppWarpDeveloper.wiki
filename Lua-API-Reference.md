@@ -501,54 +501,73 @@ Following are the notification listeners that can be registered with AppWarp ins
 
 * onChatReceived
 
--- Invoked when a joined user sends a chat. Rooms subscribers will receive this.
+-- Invoked when a joined user sends a chat. 
+```javascript
 function onChatReceived(sender, message, roomid, isLobby)
+```javascript
  
 * onUpdatePeersReceieved
 
 -- Invoked when a updatePeers request is sent in one of the subscribed rooms.
+```javascript
  function onUpdatePeersReceieved(message)
+```
 
 * onRoomCreated
  
 -- Invoked when a room is created. Lobby subscribers will receive this.
+```javascript
  function onRoomCreated(roomid, name, maxUsers)
+```
 
 * onRoomDeleted
 
 -- Invoked when a room is deleted. Lobby subscribers will receive this. 
+```javascript
  function onRoomDeleted(roomid, name)
+```
 
 * onUserJoinedRoom 
 
 -- Invoked when a user joins a room. Lobby and the concerned room subscribers will receive this.
+```javascript
  function onUserJoinedRoom(username, roomid)
+```
  
 * onUserLeftRoom
 
 -- Invoked when a user leaves a room. Lobby and the concerned room subscribers will receive this.
+```javascript
  function onUserLeftRoom(username, roomid)
+```
  
 * onUserLeftLobby
 
 -- Invoked when a user leaves the lobby. Lobby subscribers will receive this.
+```javascript
  function onUserLeftLobby(username)
+```
 
 * onUserJoinedLobby
 
 -- Invoked when a user joins the lobby. Lobby subscribers will receive this. 
+```javascript
  function onUserJoinedLobby(username)
+```
 
 * onPrivateChatReceived
 
 -- Invoked when a private chat is received from the given sender.
+```javascript
  function onPrivateChatReceived(sender, message)
- 
+```
+
 * onUserChangedRoomProperty
 
 -- Invoked when a user changes the properties of a subscribed room property. 
+```javascript
  function onUserChangedRoomProperty(username, roomid, propertyTable, lockTable)
-
+```
 
 ## WarpClient Event Result Codes
 ```java
