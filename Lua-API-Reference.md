@@ -1,5 +1,9 @@
 Please go through the [getting started](Lua-Getting-Started) page before going through this complete API reference.
 
+* [**WarpClient APIs**](Lua-API-Reference#warpclient-apis)
+* [**WarpClient Notifications**](Lua-API-Reference#notificationlisteners)
+* [**WarpClient Event Result Codes**](Lua-API-Reference#warpclient-event-result-codes)
+
 ## WarpClient APIs
 * [initialize](Lua-API-Reference#initialize)
 * [connectWithUserName](Lua-API-Reference#connectwithusername)
