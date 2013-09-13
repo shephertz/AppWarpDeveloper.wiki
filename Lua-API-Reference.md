@@ -501,105 +501,54 @@ Following are the notification listeners that can be registered with AppWarp ins
 
 * onChatReceived
 
+-- Invoked when a joined user sends a chat. Rooms subscribers will receive this.
 function onChatReceived(sender, message, roomid, isLobby)
  
 * onUpdatePeersReceieved
 
+-- Invoked when a updatePeers request is sent in one of the subscribed rooms.
  function onUpdatePeersReceieved(message)
 
 * onRoomCreated
  
+-- Invoked when a room is created. Lobby subscribers will receive this.
  function onRoomCreated(roomid, name, maxUsers)
 
 * onRoomDeleted
- 
+
+-- Invoked when a room is deleted. Lobby subscribers will receive this. 
  function onRoomDeleted(roomid, name)
 
 * onUserJoinedRoom 
+
+-- Invoked when a user joins a room. Lobby and the concerned room subscribers will receive this.
  function onUserJoinedRoom(username, roomid)
  
 * onUserLeftRoom
+
+-- Invoked when a user leaves a room. Lobby and the concerned room subscribers will receive this.
  function onUserLeftRoom(username, roomid)
  
 * onUserLeftLobby
 
+-- Invoked when a user leaves the lobby. Lobby subscribers will receive this.
  function onUserLeftLobby(username)
 
 * onUserJoinedLobby
- 
+
+-- Invoked when a user joins the lobby. Lobby subscribers will receive this. 
  function onUserJoinedLobby(username)
 
 * onPrivateChatReceived
 
+-- Invoked when a private chat is received from the given sender.
  function onPrivateChatReceived(sender, message)
  
 * onUserChangedRoomProperty
+
+-- Invoked when a user changes the properties of a subscribed room property. 
  function onUserChangedRoomProperty(username, roomid, propertyTable, lockTable)
 
-###NotifyListener
-```
-    /**
-     * Invoked when a room is created. Lobby subscribers will receive this.
-     * @param event
-     */
-    public void onRoomCreated(RoomData event);
-    /**
-     * Invoked when a room is deleted. Lobby subscribers will receive this.
-     * @param event
-     */
-    public void onRoomDestroyed(RoomData event);
-    /**
-     * Invoked when a user leaves a room. Lobby and the concerned room subscribers 
-     * will receive this.
-     * @param event
-     * @param username
-     */
-    public void onUserLeftRoom(RoomData event, String username);
-    /**
-     * Invoked when a user joins a room. Lobby and the concerned room subscribers 
-     * will receive this.
-     * @param event
-     * @param username
-     */
-    public void onUserJoinedRoom(RoomData event, String username);
-
-    /**
-     * Invoked when a user leaves a lobby. Lobby subscribers will receive this.
-     * @param event
-     * @param username
-     */
-    public void onUserLeftLobby(LobbyData event, String username);
-    /**
-     * Invoked when a user joins a lobby. Lobby subscribers will receive this.
-     * @param event
-     * @param username
-     */
-    public void onUserJoinedLobby(LobbyData event, String username);    
-    /**
-     * Invoked when a joined user sends a chat. Rooms subscribers will receive this.
-     * @param event
-     */
-    public void onChatReceived(ChatEvent event);
-    /**
-     * Invoked when a private chat is received from the given sender.
-     * @param sender
-     * @param message
-     */
-    public void onPrivateChatReceived(String sender, String message);
-    /**
-     * Invoked when a updatePeers request is sent in one of the subscribed rooms.
-     * @param event
-     */ 
-    public void onUpdatePeersReceived(UpdateEvent event);
-    /**
-     * Invoked when a user changes the properties of a subscribed room property. 
-     * @param event
-     * @param username
-     * @param properties
-     * @param lockProperties
-     */
-    public void onUserChangeRoomProperty(RoomData event, String username, Hashtable<String, Object> properties, Hashtable<String, String> lockProperties);
-```
 
 ## WarpClient Event Result Codes
 ```java
