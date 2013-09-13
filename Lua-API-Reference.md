@@ -127,7 +127,7 @@ onUnsubscribeLobbyDone(resultCode)
 
 ###joinRoom
 ```javascript
-joinRoom(String roomId)
+joinRoom(roomId)
 ```
 Sends a join room request to the server. A user can only be joined in one location (room or lobby) at a time. If a user joins a room, it will automatically be removed from its current location.
 
@@ -176,7 +176,7 @@ onJoinRoomDone(resultCode, roomid)
 
 ###leaveRoom
 ```javascript
-leaveRoom(String roomId)
+leaveRoom(roomId)
 ```
 Sends a leave room request to the server. 
 
