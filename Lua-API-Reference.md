@@ -29,8 +29,8 @@ Please go through the [getting started](Lua-Getting-Started) page before going t
 * [unlockProperties](Lua-API-Reference#unlockproperties)
 * [getOnlineUsers](Lua-API-Reference#getonlineusers)
 * [getAllRooms](Lua-API-Reference#getallrooms)
-* [getRoomInRange](Lua-API-Reference#getroominrange)
-* [getRoomWithProperties](Lua-API-Reference#getroomwithproperties)
+* [getRoomsInRange](Lua-API-Reference#getroomsinrange)
+* [getRoomsWithProperties](Lua-API-Reference#getroomswithproperties)
 
 ###initialize
 ```javascript
@@ -454,7 +454,7 @@ onGetOnlineUsersDone(resultCode, usersTable)
 ```javascript
     public void getAllRooms()
 ```
-Retrieves the room ids of all the rooms on the server. To get a filtered list of rooms, use the [GetRoomsInRange](Java-API-Reference#getroomsinrange) or [GetRoomWithProperties](Lua-API-Reference#getroomwithproperties) APIs.
+Retrieves the room ids of all the rooms on the server. To get a filtered list of rooms, use the [getRoomsInRange](Lua-API-Reference#getroomsinrange) or [getRoomsWithProperties](Lua-API-Reference#getroomswithproperties) APIs.
 
 **Parameters**
 
@@ -480,9 +480,9 @@ Result of the request is provided in the "onGetMatchedRoomsDone" callback of the
 onGetMatchedRoomsDone(resultCode, roomsTable) 
 ```
 
-###getRoomWithProperties
+###getRoomsWithProperties
 ```javascript
-getRoomWithProperties(properties)
+getRoomsWithProperties(properties)
 ```
 Retrieves information of the room that contain properties which match with the given properties. This is useful in building a filtered list of rooms.
 
