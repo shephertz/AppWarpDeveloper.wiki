@@ -45,10 +45,6 @@ apiKey - The Application key given when the application was created.
 secretKey - The secret key corresponding to the application key given when the application was created.
 ```
 
-**Returns**
-
-`void`
-
 ###connectWithUserName
 ```javascript
 connectWithUserName(username)
@@ -58,10 +54,6 @@ Sets up your connection with the AppWarp cloud server. The username passed in th
 **Parameters**
 
 `username - Username of the player`
-
-**Returns**
-
-`void`
 
 The result of the operation is provided in the registered "onConnectDone" request listener defined as
 ```
@@ -76,10 +68,6 @@ Disconnects the connection with the AppWarp server.
 
 **Parameters**
 
-**Returns**
-
-`void`
-
 The result of the operation is provided in the registered "onDisconnectDone" request listener defined as
 ```
 onDisconnectDone(resultCode)
@@ -92,10 +80,6 @@ joinLobby()
 Sends a join lobby request to the server.
 
 **Parameters**
-
-**Returns**
-
-`void`
 
 Result of the request is provided in the "onJoinLobbyDone" callback of the registered RequestListener defined as
 ```
@@ -110,10 +94,6 @@ Sends a leave lobby request to the server.
 
 **Parameters**
 
-**Returns**
-
-`void`
-
 Result of the request is provided in the "onLeaveLobbyDone" callback of the registered RequestListener defined as
 ```
 onLeaveLobbyDone(resultCode)
@@ -127,10 +107,6 @@ Sends a subscribe lobby request to the server. Users which have subscribed to th
 
 **Parameters**
 
-**Returns**
-
-`void`
-
 Result of the request is provided in the "onSubscribeLobbyDone" callback of the registered RequestListener defined as
 ```
 onSubscribeLobbyDone(resultCode)
@@ -143,10 +119,6 @@ unsubscribeLobby()
 Sends a unsubscribe lobby request to the server.
 
 **Parameters**
-
-**Returns**
-
-`void`
 
 Result of the request is provided in the "onUnsubscribeLobbyDone" callback of the registered RequestListener defined as
 ```
@@ -162,10 +134,6 @@ Sends a join room request to the server. A user can only be joined in one locati
 **Parameters**
 
 `roomId - Id of the room to be joined`
-
-**Returns**
-
-`void`
 
 Result of the request is provided in the "onJoinRoomDone" callback of the registered RequestListener defined as
 ```
@@ -186,10 +154,6 @@ Sends a join room request to the server with the condition that the room must ha
 
 `maxPreferred- flag to specify search priority for room to be joined`
 
-**Returns**
-
-`void`
-
 Result of the request is provided in the "onJoinRoomDone" callback of the registered RequestListener defined as
 ```
 onJoinRoomDone(resultCode, roomid)
@@ -205,10 +169,6 @@ Sends a join room request to the server with the condition that the room must ha
 
 `tableProperties- properties of the room to be joined`
 
-**Returns**
-
-`void`
-
 Result of the request is provided in the "onJoinRoomDone" callback of the registered RequestListener defined as
 ```
 onJoinRoomDone(resultCode, roomid)
@@ -223,10 +183,6 @@ Sends a leave room request to the server.
 **Parameters**
 
 `roomId - Id of the room to be left`
-
-**Returns**
-
-`void`
 
 Result of the request is provided in the "onLeaveRoomDone" callback of the registered RequestListener defined as
 ```
@@ -248,10 +204,6 @@ maxUsers - number of maximum users allowed in the room
 tableProperties - properties of room for matchmaking (pass null if not required)
 ```
 
-**Returns**
-
-`void`
-
 Result of the request is provided in the "onCreateRoomDone" callback of the registered RequestListener defined as
 ```
 onCreateRoomDone(resultCode, roomid, name)
@@ -266,10 +218,6 @@ Sends a delete room request to the server. Only dynamic rooms can be deleted thr
 **Parameters**
 
 `roomId - Id of the room to be deleted`
-
-**Returns**
-
-`void`
 
 Result of the request is provided in the "onDeleteRoomDone" callback of the registered RequestListener defined as
 ```
@@ -286,10 +234,6 @@ Sends a subscribe room request to the server. Once subscribed, the client will r
 
 `roomId - Id of the room to be subscribed`
 
-**Returns**
-
-'void'
-
 Result of the request is provided in the "onSubscribeRoomDone" callback of the registered RequestListener defined as
 ```
 onSubscribeRoomDone(resultCode, roomid)
@@ -305,10 +249,6 @@ Sends a unsubscribe room request to the server.
 
 `roomId - Id of the room to be subscribed`
 
-**Returns**
-
-`void`
-
 Result of the request is provided in the "onSubscribeRoomDone" callback of the registered RequestListener defined as
 ```
 onSubscribeRoomDone(resultCode, roomid)
@@ -323,10 +263,6 @@ Sends a chat message to the room (or lobby) in which the user is currently joine
 **Parameters**
 
 `message - message to be send`
-
-**Returns**
-
-`void`
 
 Result of the request is provided in the "onSendChatDone" callback of the registered RequestListener defined as
 ```
@@ -347,10 +283,6 @@ Sends a private message to the given user if its online. The sender and receiver
 
 `message - message to be send`
 
-**Returns**
-
-`void`
-
 Result of the request is provided in the "onSendPrivateChatDone" callback of the registered RequestListener defined as
 ```
 onSendPrivateChatDone(resultCode)
@@ -365,10 +297,6 @@ Sends a byte array update message to room in which the user is currently joined.
 **Parameters**
 
 `update - binary data to be send`
-
-**Returns**
-
-`void`
 
 Result of the request is provided in the "onSendUpdatePeersDone" callback of the registered RequestListener defined as
 ```
@@ -385,10 +313,6 @@ Retrieves the live information of the given room from the server. The informatio
 
 `roomId - Id of the room`
 
-**Returns**
-
-`void`
-
 Result of the request is provided in the "onGetLiveRoomInfoDone" callback of the registered RequestListener defined as
 ```
 onGetLiveRoomInfoDone(resultCode, roomTable)
@@ -404,10 +328,6 @@ Retrieves the live information of the user from the server. The information (if 
 
 `username - user who's information is requested`
 
-**Returns**
-
-`void`
-
 Result of the request is provided in the "onGetLiveUserInfoDone" callback of the registered RequestListener defined as
 ```
 onGetLiveUserInfoDone(resultCode, name, customData, locid, isLobby)
@@ -420,10 +340,6 @@ getLiveLobbyInfo()
 Retrieves live information of the lobby from the server. The information returned includes the names of the users who are currently joined in the lobby.
 
 **Parameters**
-
-**Returns**
-
-`void`
 
 Result of the request is provided in the "onGetLiveLobbyInfoDone" callback of the registered RequestListener defined as
 ```
@@ -442,10 +358,6 @@ Updates the custom data associated with the given user on the server (if the giv
 userName - user for whom custom data has to be update
 customData - custom data that will be set for the user
 ```
-
-**Returns**
-
-`void`
 
 Result of the request is provided in the "onSetCustomUserDataDone" callback of the registered RequestListener defined as
 ```
@@ -467,10 +379,6 @@ roomId - Id of the room
 customRoomData - custom data that will be set for the room
 ```
 
-**Returns**
-
-`void`
-
 Result of the request is provided in the "onSetCustomRoomDataDone" callback of the registered RequestListener defined as
 ```
  onSetCustomRoomDataDone(resultCode, roomTable)
@@ -490,10 +398,6 @@ tableProperties - properties that will be set for the room
 removeArray - properties that will be removed for the room
 ```
 
-**Returns**
-
-`void`
-
 Result of the request is provided in the "onUpdateRoomProperties" callback of the registered RequestListener defined as
 ```
  onUpdateRoomProperties(resultCode, roomTable)
@@ -510,10 +414,6 @@ Lock the properties associated with the joined room on the server for requested 
 ```
 lockProperties - properties to be lock for the room
 ```
-
-**Returns**
-
-`void`
 
 Result of the request is provided in the "onLockPropertiesDone" callback of the registered RequestListener defined as
 ```
@@ -532,10 +432,6 @@ Unlock the properties associated with the joined room on the server for requeste
 unlockProperties - properties to be unlock for the room
 ```
 
-**Returns**
-
-`void`
-
 Result of the request is provided in the "onUnlockPropertiesDone" callback of the registered RequestListener defined as
 ```
  onUnlockPropertiesDone(resultCode)
@@ -545,31 +441,33 @@ Result of the request is provided in the "onUnlockPropertiesDone" callback of th
 ```javascript
     public void getOnlineUsers()
 ```
-Retrieves usernames of all the users connected (online) to the server. Result is provided in the onGetOnlineUsers callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects.
+Retrieves usernames of all the users connected (online) to the server. 
 
 **Parameters**
 
-**Returns**
-
-`void`
+Result of the request is provided in the "onGetOnlineUsersDone" callback of the registered RequestListener defined as
+```
+onGetOnlineUsersDone(resultCode, usersTable)
+```
 
 ###getAllRooms
 ```javascript
     public void getAllRooms()
 ```
-Retrieves the room ids of all the rooms on the server. Result is provided in the onGetAllRoomsDone callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects. To get a filtered list of rooms, use the [GetRoomWithNUser](Java-API-Reference#getroomwithnuser) or [GetRoomWithProperties](Java-API-Reference#getroomwithproperties) APIs.
+Retrieves the room ids of all the rooms on the server. To get a filtered list of rooms, use the [GetRoomsInRange](Java-API-Reference#getroomsinrange) or [GetRoomWithProperties](Lua-API-Reference#getroomwithproperties) APIs.
 
 **Parameters**
 
-**Returns**
-
-`void`
-
-###getRoomInRange
-```javascript
-    public void getRoomInRange(int minUsers, int maxUsers)
+Result of the request is provided in the "onGetAllRoomsDone" callback of the registered RequestListener defined as
 ```
-Retrieves information of the rooms that contain at least minUsers and at most maxUsers in them. Result is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects. This is useful in building a filtered list of rooms.
+onGetAllRoomsDone(resultCode, roomsTable)
+```
+
+###getRoomsInRange
+```javascript
+getRoomsInRange(minUsers, maxUsers)
+```
+Retrieves information of the rooms that contain at least minUsers and at most maxUsers in them. This is useful in building a filtered list of rooms.
 
 **Parameters**
 
@@ -577,24 +475,25 @@ Retrieves information of the rooms that contain at least minUsers and at most ma
 
 `maxUsers- number of maximum users in room to be joined`
 
-**Returns**
-
-`void`
-
+Result of the request is provided in the "onGetMatchedRoomsDone" callback of the registered RequestListener defined as
+```
+onGetMatchedRoomsDone(resultCode, roomsTable) 
+```
 
 ###getRoomWithProperties
 ```javascript
-    public void getRoomWithProperties(Hashtable<String,Object> properties)
+getRoomWithProperties(properties)
 ```
-Retrieves information of the room that contain properties which match with the given properties. Result is provided in the onGetMatchedRoomsDone callback of the registered [ZoneRequestListener](Java-API-Reference#zonerequestlistener) objects. This is useful in building a filtered list of rooms.
+Retrieves information of the room that contain properties which match with the given properties. This is useful in building a filtered list of rooms.
 
 **Parameters**
 
 `properties- properties of the room to be joined`
 
-**Returns**
-
-`void`
+Result of the request is provided in the "onGetMatchedRoomsDone" callback of the registered RequestListener defined as
+```
+onGetMatchedRoomsDone(resultCode, roomsTable) 
+```
 
 ###NotifyListener
 ```
