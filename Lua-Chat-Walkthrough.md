@@ -79,19 +79,14 @@ function scene:enterScene( event )
   appWarpClient.addRequestListener("onJoinRoomDone", scene.onJoinRoomDone)  
   appWarpClient.addRequestListener("onSubscribeRoomDone", scene.onSubscribeRoomDone)  
 end
-```
 
-Here is how we can define and handle the callbacks
-
-```
 function scene.onConnectDone(resultCode)
   if(resultCode == WarpResponseResultCode.SUCCESS) then
     statusText.text = "Joining room.."    
     appWarpClient.joinRoom(STATIC_ROOM_ID)
   else
     statusText.text = "Connect failed.."
-  end
-  
+  end  
 end
 
 function scene.onJoinRoomDone(resultCode)
@@ -108,5 +103,82 @@ function scene.onSubscribeRoomDone(resultCode)
   else
     statusText.text = "subscribeRoom failed"
   end  
+end
+```
+
+Subscribing the room is important as it allows the client to receive notifications from the room such as users joining/leaving the room and chat messages. Once done, we move to the next scene i.e. the "ChatScene". We also hide the connect button so that its not visible in the chat scene.
+
+```
+-- Called when scene is about to move offscreen:
+function scene:exitScene( event )	
+  connectButton.isVisible = false
+end
+```
+
+**ChatScene.lua**
+
+In this scene we allow the user to send messages and show the last received message. We define some fixed messages which we will send. Developers can integrate native keyboards as well however that is not the goal of this sample so we will simply exchange some hard coded messages to illustrate appwarp client integration.
+
+This sends the message "Hello" to the room and it will be delivered by the server to all other subscribed users in that room.
+
+```
+  helloButton =  require("widget").newButton
+        {
+            left = (display.contentWidth-200)/2,
+            top = display.contentHeight - 70,
+            label = "Say Hello",
+            width = 200, height = 40,
+            cornerRadius = 4,
+            onEvent = function(event) 
+                if "ended" == event.phase then
+                    appWarpClient.sendChat("Hello")
+                end
+            end
+        } 	
+```
+
+When a chat message is received, we show it by updating the status text with it. You also need to register the chat notification listener with appwarp. 
+
+```
+appWarpClient.addNotificationListener("onChatReceived", scene.onChatReceived)
+```
+
+Here is how you define the callback.
+
+```
+function scene.onChatReceived(sender, message)
+  statusText.text = "new message: "..message
+end	
+```
+
+This callback contains both the sender of the message and the message itself. To disconnect from the server, developers call the disconnect API and register for its callback. If the user disconnects or the client's connection breaks due to external reasons, we navigate back to the connect scene.
+
+```
+function scene.onDisconnectDone(resultCode)
+  if(resultCode ~= WarpResponseResultCode.SUCCESS) then
+    statusText.text = "Disconnect failed.."
+  else
+    statusText.text = "Disconnected"
+    storyboard.gotoScene( "ConnectScene", "slideLeft", 800  )		
+  end  
+end
+
+function scene.onConnectDone(resultCode)
+  if(resultCode ~= WarpResponseResultCode.SUCCESS) then
+    statusText.text = "Connect failed.."
+    storyboard.gotoScene( "ConnectScene", "slideLeft", 800  )
+  end  
+end
+```
+
+Upon leaving this scene we hide the buttons made visible for this scene
+
+```
+-- Called when scene is about to move offscreen:
+function scene:exitScene( event )	
+  helloButton.isVisible = false
+  byeButton.isVisible = false
+  greetButton.isVisible = false
+  disconnectButton.isVisible = false
 end
 ```
