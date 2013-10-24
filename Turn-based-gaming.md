@@ -29,7 +29,7 @@ This tells the server that room is ready for game play and players will now star
 It informs the users of who sent the request, the id of the room concerned and whose turn it is now.
 
 ```
-public void startGame()
+public void stopGame()
 ```
 
 This tells the server that room is stopped. When a room is in stopped state, it will not accept sendMove requests and the turn timer will be suspended. It triggers the following notification to all subscribed clients
