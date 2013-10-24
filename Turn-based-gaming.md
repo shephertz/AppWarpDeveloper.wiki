@@ -20,7 +20,7 @@ This is similar to the creation of dynamic rooms with the addition of a turn tim
 public void startGame()
 ```
 
-This tells the server that room is ready for game play and players will now start getting turns in order and with the time allotted. It triggers the following notification to all subscribed clients
+This tells the server that room is ready for game play and players will now start getting turns in order and with the time allotted. The result of the request is provided in the onStartGameDone callback of the TurnBasedRoomListener. If successful, it also triggers the following notification to all subscribed clients
 
 ```
  public void onGameStarted(String sender, String roomid, String nextTurnUser);
@@ -32,7 +32,7 @@ It informs the users of who sent the request, the id of the room concerned and w
 public void stopGame()
 ```
 
-This tells the server that room is stopped. When a room is in stopped state, it will not accept sendMove requests and the turn timer will be suspended. It triggers the following notification to all subscribed clients
+This tells the server that room is stopped. The result of the request is provided in the onStopGameDone callback of the TurnBasedRoomListener. When a room is in stopped state, it will not accept sendMove requests and the turn timer will be suspended. It triggers the following notification to all subscribed clients
 
 ```
  public void onGameStopped(String sender, String roomid);
