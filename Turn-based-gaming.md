@@ -56,3 +56,9 @@ This is the event raised on the registered notification listener when a player s
 * sender - The sender of the move.
 * RoomId - The id of the room in which the move was sent
 * nextTurn - The username of the user whose turn it is now
+
+```
+getMoveHistory()
+```
+
+This sends a move history request to the server. The result will be available in the onGetMoveHistoryDone callback of the TurnBasedRoomListener object. The server will send up to the last 5 moves.
