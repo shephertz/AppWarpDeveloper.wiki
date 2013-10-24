@@ -14,8 +14,31 @@ Here is a summary of the APIs (Java for example below - similar APIs are availab
 public void createTurnRoom(String name, String owner, int maxUsers, Hashtable<String, Object> tableProperties, int turnTime)
 ```
 
-This is similar to the creation of dynamic rooms with the addition of a turn time. Once the room has two or more players joined, it will start sending notifications regarding moves and turn changes.
+This is similar to the creation of dynamic rooms with the addition of a turn time. 
 
+```
+public void startGame()
+```
+
+This tells the server that room is ready for game play and players will now start getting turns in order and with the time allotted. It triggers the following notification to all subscribed clients
+
+```
+ public void onGameStarted(String sender, String roomid, String nextTurnUser);
+```
+
+It informs the users of who sent the request, the id of the room concerned and whose turn it is now.
+
+```
+public void startGame()
+```
+
+This tells the server that room is stopped. When a room is in stopped state, it will not accept sendMove requests and the turn timer will be suspended. It triggers the following notification to all subscribed clients
+
+```
+ public void onGameStopped(String sender, String roomid);
+```
+
+It informs the users of who sent the request and the id of the room concerned.
 
 ```
 public void sendMove(String moveData)
