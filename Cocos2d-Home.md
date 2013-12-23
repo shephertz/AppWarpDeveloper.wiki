@@ -1,1 +1,1 @@
-This page has moved to our Cocos2d developer center [here](http://appwarp.shephertz.com/game-development-center/cocos2d-game-developers-home)
+**This page has moved to our Cocos2d developer center [here](http://appwarp.shephertz.com/game-development-center/cocos2d-game-developers-home)**
