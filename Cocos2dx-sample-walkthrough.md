@@ -1,4 +1,4 @@
-[Download Source Code](https://github.com/shephertz/AppWarpCocos2DX/tree/master/Ninja%20Fight%20MultiplayerDemo/AppWarpCocos2dxSample)
+[Download Source Code](https://github.com/shephertz/AppWarpCocos2DX/archive/master.zip)
 
 This wiki guides you through the code for Ninja Shoot Cocos2dx demo game.
 
@@ -10,7 +10,7 @@ The demo itself is quite simple. The user first needs to click on the "Start Gam
 
 ![AppWarp Cocos2dx iOS](https://dl.dropboxusercontent.com/u/61084350/NinjaCocos2dxiOS.png)
 
-Now lets understand how the game code works by examining the key code snippets. Entire source code is available and can be downloaded or viewed from our [git repo](https://github.com/shephertz/AppWarpCocos2DX/tree/master/Ninja%20Fight%20MultiplayerDemo/AppWarpCocos2dxSample). 
+Now lets understand how the game code works by examining the key code snippets. Entire source code is available and can be downloaded or viewed from our [git repo](https://github.com/shephertz/AppWarpCocos2DX/archive/master.zip). 
 
 First we specify the AppWarp constants that will be used in HelloWorldScene class,
 
